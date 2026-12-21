@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: toAbsoluteUrl("/study-abroad/admission-assistance"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/study-abroad/visa-guidance"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/study-abroad/student-resources"), lastModified: coreStableDate },
+    { url: toAbsoluteUrl("/mr/study-abroad"), lastModified: freshUpdateDate },
+    { url: toAbsoluteUrl("/mr/website-whatsapp"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/about"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/projects"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/portfolio"), lastModified: coreStableDate },

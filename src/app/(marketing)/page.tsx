@@ -25,9 +25,9 @@ import {
   buildWebSiteSchema,
 } from "@/lib/seo/schema";
 
-const HOME_TITLE = "DieVekter Tech | Software Solutions & Study Abroad Consultancy";
+const HOME_TITLE = "dieVekter | Software Solutions & Study Abroad Consultancy";
 const HOME_DESC =
-  "DieVekter Tech provides custom website development, mobile app development, AI agents, business automation and Study Abroad Consultancy across Kolhapur, Pune, Maharashtra, India and globally.";
+  "dieVekter provides custom website development, mobile app development, AI agents, business automation and Study Abroad Consultancy across Kolhapur, Pune, Maharashtra, India and globally.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/",

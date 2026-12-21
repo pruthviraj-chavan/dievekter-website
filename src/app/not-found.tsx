@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   path: "/404",
   title: "Page Not Found (404)",
-  description: "The page you are looking for does not exist or has been moved on DieVekter Tech.",
+  description: "The page you are looking for does not exist or has been moved on dieVekter.",
   noindex: true,
 });
 

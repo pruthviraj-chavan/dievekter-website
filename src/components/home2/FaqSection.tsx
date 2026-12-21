@@ -4,17 +4,17 @@ import { FaqAccordion } from "@/components/seo/FaqAccordion";
 
 export const HOME_FAQS: FaqSchemaItem[] = [
   {
-    question: "What technology services does DieVekter Tech build?",
+    question: "What technology services does dieVekter build?",
     answer:
-      "DieVekter Tech builds custom React and WordPress websites, e-commerce stores, cross-platform Android/iOS mobile apps, bespoke software and retail billing systems, multilingual AI agents (Hindi, Marathi, Hinglish and English), AI chatbots, CRM/workflow automation, API integrations and cloud backends.",
+      "dieVekter builds custom React and WordPress websites, e-commerce stores, cross-platform Android/iOS mobile apps, bespoke software and retail billing systems, multilingual AI agents (Hindi, Marathi, Hinglish and English), AI chatbots, CRM/workflow automation, API integrations and cloud backends.",
   },
   {
-    question: "Does DieVekter Tech offer Study Abroad Consultancy for Germany and other countries?",
+    question: "Does dieVekter offer Study Abroad Consultancy for Germany and other countries?",
     answer:
       "Yes. Alongside software engineering, we provide structured Study Abroad Consultancy supporting Indian students with country and university shortlisting, Study in Germany orientation, application document preparation, student visa checklist organisation and pre-departure guidance.",
   },
   {
-    question: "Where is DieVekter Tech located, and do you work with clients outside Kolhapur?",
+    question: "Where is dieVekter located, and do you work with clients outside Kolhapur?",
     answer:
       "DIEVEKTER (dieVekter) is registered in Radhanagari, Kolhapur, Maharashtra (UDYAM-MH-15-0320983) and works with clients and students across Kolhapur, Pune, Mumbai, across India, and internationally via remote collaboration.",
   },

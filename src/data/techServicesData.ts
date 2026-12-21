@@ -72,7 +72,7 @@ export const TECH_SERVICES_DATA: Record<TechServiceKey, ServiceDetailLayoutProps
       "Fast, mobile-first React, TypeScript and SEO-ready websites engineered for businesses in Kolhapur, Pune, Maharashtra and globally.",
     overviewHeading: "Clean web engineering built for search visibility and conversion",
     overviewBody:
-      "Your website is often the first place prospective clients evaluate your credibility. DieVekter Tech builds custom React, Vite and static-prerendered websites that load rapidly on mobile networks, present clear service structure to search engines, and guide visitors cleanly to enquiry actions.",
+      "Your website is often the first place prospective clients evaluate your credibility. dieVekter builds custom React, Vite and static-prerendered websites that load rapidly on mobile networks, present clear service structure to search engines, and guide visitors cleanly to enquiry actions.",
     problemsSolved: [
       "Slow template websites that lose mobile visitors and rank poorly on Google",
       "Generic designs that fail to differentiate regional and B2B brands",
@@ -242,7 +242,7 @@ export const TECH_SERVICES_DATA: Record<TechServiceKey, ServiceDetailLayoutProps
       "Tailored internal portals, retail billing and inventory platforms, SaaS applications and multi-branch business systems built around how you operate.",
     overviewHeading: "Purpose-built software where off-the-shelf SaaS falls short",
     overviewBody:
-      "Spreadsheets break as order volume and staff headcount grow, while bloated enterprise tools force teams into rigid habits. DieVekter Tech engineers bespoke web portals, billing & stock platforms and custom operations software aligned to your exact business rules.",
+      "Spreadsheets break as order volume and staff headcount grow, while bloated enterprise tools force teams into rigid habits. dieVekter engineers bespoke web portals, billing & stock platforms and custom operations software aligned to your exact business rules.",
     problemsSolved: [
       "Fragile multi-tab spreadsheets causing stock discrepancies or billing errors",
       "Paying recurring per-seat SaaS fees for tools you barely use 20% of",
@@ -406,7 +406,7 @@ export const TECH_SERVICES_DATA: Record<TechServiceKey, ServiceDetailLayoutProps
       "Multilingual voice and task-executing AI agents fluent in Hindi, Marathi, Hinglish and English — integrated cleanly with your docs and CRM.",
     overviewHeading: "From scripted replies to grounded AI agents that execute real work",
     overviewBody:
-      "Generic chatbots frustrate customers when conversations step outside rigid scripts. DieVekter Tech engineers domain-grounded AI agents backed by Retrieval-Augmented Generation (RAG), guardrails and tool calling so agents qualify leads, check availability and update your CRM reliably.",
+      "Generic chatbots frustrate customers when conversations step outside rigid scripts. dieVekter engineers domain-grounded AI agents backed by Retrieval-Augmented Generation (RAG), guardrails and tool calling so agents qualify leads, check availability and update your CRM reliably.",
     problemsSolved: [
       "Missed after-hours sales or support enquiries on voice and chat",
       "Customers in India needing natural Hindi, Marathi or Hinglish switching",
@@ -569,7 +569,7 @@ export const TECH_SERVICES_DATA: Record<TechServiceKey, ServiceDetailLayoutProps
       "Connect forms, approvals, billing, alerts and reporting pipelines so repetitive manual operations run accurately in the background.",
     overviewHeading: "Eliminate manual copy-pasting across departments",
     overviewBody:
-      "Growing teams lose hours every day copying enquiry details from emails to spreadsheets, chasing payment reminders and compiling weekly reports. DieVekter Tech maps your repeatable operations and builds fault-tolerant automation workflows with audit logs.",
+      "Growing teams lose hours every day copying enquiry details from emails to spreadsheets, chasing payment reminders and compiling weekly reports. dieVekter maps your repeatable operations and builds fault-tolerant automation workflows with audit logs.",
     problemsSolved: [
       "Manual data entry across web forms, Google Sheets, billing software and chat apps",
       "Human follow-up gaps when enquiry volume spikes",

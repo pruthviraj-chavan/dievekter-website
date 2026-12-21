@@ -12,7 +12,7 @@ import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
 const TITLE = "Systems Portfolio & Selected Product Builds";
 const DESC =
-  "Selected AI assistants, retail billing systems, websites and mobile apps engineered by DieVekter Tech.";
+  "Selected AI assistants, retail billing systems, websites and mobile apps engineered by dieVekter.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/portfolio",
@@ -68,7 +68,7 @@ export default function PortfolioPage() {
             </h1>
             <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
               Web platforms, mobile apps, multilingual AI assistants, and retail systems shipped by
-              Dievekter Tech.
+              dieVekter.
             </p>
           </div>
         </section>
@@ -123,7 +123,7 @@ export default function PortfolioPage() {
                 Client Websites
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141210]">
-                Deployed Websites by <span className="text-[#FF5422]">Dievekter Tech</span>
+                Deployed Websites by <span className="text-[#FF5422]">dieVekter</span>
               </h2>
             </div>
 

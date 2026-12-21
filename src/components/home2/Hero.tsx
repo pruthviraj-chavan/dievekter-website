@@ -73,7 +73,7 @@ export function Hero() {
           <span className="text-[#FF5422]">Global Education Opportunities.</span>
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600">
-          DieVekter Tech engineers custom websites, mobile apps, AI agents and business automation
+          dieVekter engineers custom websites, mobile apps, AI agents and business automation
           for growing teams—alongside dedicated Study Abroad Consultancy for Germany and global
           universities.
         </p>
@@ -114,7 +114,7 @@ export function Hero() {
       </div>
 
       {/* Floating CTA button */}
-      <FloatingScrollCta className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+      <FloatingScrollCta className="fixed bottom-5 right-4 sm:right-6 z-30">
         <Link
           href="/contact"
           className="inline-flex items-center gap-2 rounded-full bg-[#FF5422] px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_12px_28px_rgba(255,84,34,0.38)] transition-transform hover:scale-105 hover:bg-[#e8460e]"

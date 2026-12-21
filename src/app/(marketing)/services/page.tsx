@@ -28,7 +28,7 @@ import {
 
 const PAGE_TITLE = "Technology Services | Websites, Apps, Software & AI";
 const PAGE_DESC =
-  "Explore DieVekter Tech services: website development, e-commerce, mobile apps, custom software, AI agents, chatbots, CRM & workflow automation, API integration and Study Abroad guidance.";
+  "Explore dieVekter services: website development, e-commerce, mobile apps, custom software, AI agents, chatbots, CRM & workflow automation, API integration and Study Abroad guidance.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/services",

@@ -20,7 +20,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
     slug: "radhanagari",
     seoTitle: "Radhanagari Head Office — Software Engineering & Study Abroad Desk",
     seoDescription:
-      "Visit DieVekter Tech Head Office on SH-179, Kolhapur-Radhanagari Rd (416212) for custom websites, mobile apps, AI agents, workflow automation & Study in Germany counselling.",
+      "Visit dieVekter Head Office on SH-179, Kolhapur-Radhanagari Rd (416212) for custom websites, mobile apps, AI agents, workflow automation & Study in Germany counselling.",
     heroHeading: "Software Engineering HQ & AI Lab in Radhanagari.",
     heroSummary:
       "Headquartered along State Highway 179 (Kolhapur–Radhanagari Road, PIN 416212), our Udyam-registered main office anchors custom full-stack software, AI agents, and overseas student mentoring across southern Maharashtra.",
@@ -89,7 +89,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
     slug: "kolhapur",
     seoTitle: "Kolhapur Rajarampuri Office — Web, AI & Study Abroad Counselling",
     seoDescription:
-      "Visit DieVekter Tech Kolhapur branch near Chitale Express, Sunlee Towers 3rd Floor, Rajarampuri 10th Lane (416008) for software consulting & Study in Germany guidance.",
+      "Visit dieVekter Kolhapur branch near Chitale Express, Sunlee Towers 3rd Floor, Rajarampuri 10th Lane (416008) for software consulting & Study in Germany guidance.",
     heroHeading: "Software Studio & Study Abroad Desk in Rajarampuri, Kolhapur.",
     heroSummary:
       "Positioned in the heart of Kolhapur's commercial and student corridor at Sunlee Towers, 3rd Floor, Rajarampuri 10th Lane (PIN 416008), serving local enterprises, retail founders, and Shivaji University & engineering aspirants.",
@@ -159,7 +159,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
     slug: "phondaghat",
     seoTitle: "Phondaghat Branch — Konkan & Sindhudurg Tech & Study Abroad Center",
     seoDescription:
-      "Visit DieVekter Tech at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (416601) for websites, AI training workshops & Study Abroad guidance.",
+      "Visit dieVekter at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (416601) for websites, AI training workshops & Study Abroad guidance.",
     heroHeading: "Technology Consulting & Student Guidance in Phondaghat.",
     heroSummary:
       "Centrally situated at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (PIN 416601), connecting Konkan, Kankavli, and Sindhudurg students and local enterprises directly with global software engineering and higher education support.",

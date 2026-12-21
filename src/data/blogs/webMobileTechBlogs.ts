@@ -105,7 +105,7 @@ Ranking locally across cities such as **Radhanagari**, **Kolhapur**, **Phondagha
 
 ## 1. Multi-Location Structured Data Done Properly
 
-When a company operates a head office plus regional branches — just like DIEVEKTER's **Radhanagari HQ (\`416212\`)**, **Kolhapur Rajarampuri branch (\`416008\`)**, and **Phondaghat center (\`416601\`)** — structured Schema.org markup connects the parent \`Organization\` cleanly to each \`department\` location with exact \`PostalAddress\`, \`GeoCoordinates\`, \`OpeningHoursSpecification\`, and Google Maps references (\`hasMap\`).
+When a company operates a head office plus regional branches — just like dieVekter's **Radhanagari HQ (\`416212\`)**, **Kolhapur Rajarampuri branch (\`416008\`)**, and **Phondaghat center (\`416601\`)** — structured Schema.org markup connects the parent \`Organization\` cleanly to each \`department\` location with exact \`PostalAddress\`, \`GeoCoordinates\`, \`OpeningHoursSpecification\`, and Google Maps references (\`hasMap\`).
 
 ## 2. Five-Point Local & Technical SEO Checklist
 
@@ -194,7 +194,7 @@ Choosing between **React Native** and **Flutter** remains one of the first archi
 
 ## 2. Store Approval & Maintenance Reality
 
-Both Google Play Console and Apple App Store impose strict privacy manifest disclosures, account-deletion flows, and SDK API-level minimums. At DIEVEKTER, we ship clean release pipelines with crash telemetry, deep linking, and role-based backend APIs via [Mobile Application Development](/services/mobile-app-development).
+Both Google Play Console and Apple App Store impose strict privacy manifest disclosures, account-deletion flows, and SDK API-level minimums. At dieVekter, we ship clean release pipelines with crash telemetry, deep linking, and role-based backend APIs via [Mobile Application Development](/services/mobile-app-development).
     `,
     author: { name: "Zaid Nandaniwala" },
     date: "November 13, 2026",

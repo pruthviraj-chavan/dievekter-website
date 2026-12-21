@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
 const TITLE = "Journal | Software, AI Agents, Automation & Study Abroad Guides";
 const DESC =
-  "Practical engineering guides, AI implementation articles and verified Study in Germany & overseas education resources by DieVekter Tech.";
+  "Practical engineering guides, AI implementation articles and verified Study in Germany & overseas education resources by dieVekter.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/blog",

@@ -20,9 +20,9 @@ const recognitions = [
   },
   {
     year: "2025",
-    recognition: "Rising Talent · 100% Job Success",
+    recognition: "Rising Talent · 100% Job Success (founder's personal profile)",
     platform: "Upwork Verified",
-    project: "Pruthviraj C. · dieVekter",
+    project: "Pruthviraj C. · Founder, dieVekter",
     href: "https://www.upwork.com/freelancers/pruthviraj?mp_source=share",
     external: true,
   },
@@ -37,8 +37,8 @@ const recognitions = [
   {
     year: "2025",
     recognition: "Multilingual Voice & Web Production",
-    platform: "Dievekter Tech Deployments",
-    project: "9+ Live Websites & 40+ Systems",
+    platform: "dieVekter Deployments",
+    project: "9+ Live Client Websites",
     href: "/projects",
     external: false,
   },

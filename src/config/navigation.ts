@@ -28,7 +28,6 @@ export const MOBILE_EXTRA_LINKS = [
   { name: "Portfolio", href: "/portfolio" },
   { name: "Products", href: "/products" },
   { name: "Internships", href: "/internship" },
-  { name: "Legal & Privacy", href: "/privacy" },
 ] as const;
 
 export const SOCIAL_LINKS = [

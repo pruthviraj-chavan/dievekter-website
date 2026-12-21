@@ -89,7 +89,7 @@ export function AIVideoService() {
             </p>
             <h3 className="mt-2 text-xl font-bold text-[#141210]">Work with Pruthviraj C.</h3>
             <p className="mt-1 text-sm text-stone-600">
-              Radhanagari, India · Rising Talent · 100% Job Success · $800+ total earnings · 7 total
+              Radhanagari, India · Founder&apos;s personal Upwork profile · Rising Talent · 100% Job Success · $800+ total earnings · 7 total
               jobs · 19 total hours
             </p>
           </div>

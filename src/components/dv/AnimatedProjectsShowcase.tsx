@@ -55,7 +55,7 @@ export function ProjectDomainMarquee({ className }: { className?: string }) {
         "overflow-hidden border-[#FBE0D4] bg-[#FFF5F1] py-3",
         className,
       )}
-      aria-label="Live Dievekter Tech domains"
+      aria-label="Live dieVekter domains"
     >
       <motion.div
         className="flex w-max"
@@ -148,7 +148,7 @@ function ProjectBrowserPreview({
 
           <div className="relative z-10 mt-auto">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-65">
-              Dievekter Tech Build
+              dieVekter Build
             </p>
             <p className="mt-1 text-2xl font-bold tracking-tight leading-tight">
               {project.title}
@@ -475,7 +475,7 @@ export function AnimatedProjectsShowcase({
       {showFilters && (
         <div
           role="tablist"
-          aria-label="Filter Dievekter Tech projects by category"
+          aria-label="Filter dieVekter projects by category"
           className="mb-10 flex flex-wrap items-center justify-center gap-2"
         >
           {PROJECT_CATEGORIES.map((category) => {

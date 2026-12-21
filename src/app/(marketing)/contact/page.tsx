@@ -17,7 +17,7 @@ import {
 
 const TITLE = "Contact dieVekter | Software Development & Study Abroad Consultation";
 const DESC =
-  "Contact DieVekter Tech at our Head Office in Radhanagari or branches in Kolhapur (Rajarampuri) & Phondaghat via email (info@dievekter.com), phone (+91 94048 95667 / +91 86004 69912), or WhatsApp.";
+  "Contact dieVekter at our Head Office in Radhanagari or branches in Kolhapur (Rajarampuri) & Phondaghat via email (info@dievekter.com), phone (+91 94048 95667 / +91 86004 69912), or WhatsApp.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
@@ -58,7 +58,7 @@ export default function ContactPage() {
               Let&apos;s build or plan <span className="text-[#FF5422]">together.</span>
             </h1>
             <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
-              Reach DieVekter Tech at our Radhanagari Head Office or our Kolhapur (Rajarampuri) and
+              Reach dieVekter at our Radhanagari Head Office or our Kolhapur (Rajarampuri) and
               Phondaghat branches for custom software, AI agents &amp; web engineering or Study Abroad
               Consultancy.
             </p>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                     <div>
                       <h3 className="text-base font-bold text-[#141210]">WhatsApp Chat</h3>
                       <TrackedLink
-                        href={`${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent("Hi Dievekter Tech! I'd like to connect.")}`}
+                        href={`${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent("Hi dieVekter! I'd like to connect.")}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         track={{ kind: "contact", channel: "whatsapp", sourcePage: "/contact" }}

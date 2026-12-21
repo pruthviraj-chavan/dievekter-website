@@ -14,13 +14,22 @@ export const ENQUIRY_CATEGORIES = [
 
 export const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please provide your name").max(120, "Name is too long"),
-  email: z.string().trim().email("Please enter a valid email address").max(180),
+  email: z
+    .string()
+    .trim()
+    .max(180)
+    .refine((v) => v === "" || z.string().email().safeParse(v).success, {
+      message: "Please enter a valid email address or leave it blank",
+    })
+    .optional()
+    .default(""),
   phone: z
     .string()
     .trim()
     .max(30, "Phone number is too long")
-    .optional()
-    .default(""),
+    .refine((v) => v.replace(/\D/g, "").length >= 10, {
+      message: "Please enter a valid phone / WhatsApp number (at least 10 digits)",
+    }),
   vertical: z.enum(ENQUIRY_VERTICALS).default("technology"),
   category: z.string().trim().max(80).optional().default("general-consultation"),
   message: z

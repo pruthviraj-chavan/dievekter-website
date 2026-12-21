@@ -120,7 +120,7 @@ Semantic embeddings excel at conceptual synonyms, yet fail when employees search
 | **Prompt Injection Inside Uploaded Docs** | Separate system instructions strictly from untrusted retrieved user/document blocks |
 | **Stale Policy Manuals** | Versioned document hashing & automated index re-ingestion on file updates |
 
-Read how DIEVEKTER structures AI safety inside our [Acceptable Use & Responsible AI Policy](/acceptable-use) or talk to our engineers via [AI Solutions](/solutions/ai).
+Read how dieVekter structures AI safety inside our [Acceptable Use & Responsible AI Policy](/acceptable-use) or talk to our engineers via [AI Solutions](/solutions/ai).
     `,
     author: { name: "Akash Sakhare" },
     date: "November 21, 2026",
@@ -146,7 +146,7 @@ Read how DIEVEKTER structures AI safety inside our [Acceptable Use & Responsible
     content: `
 > **Key Takeaway:** Passive slide lectures create prompt tourists; **hands-on build sprints** teach students and educators how APIs, structured reasoning, and real software deployment work together.
 
-Working closely with educational institutions across Radhanagari, Kolhapur, Phondaghat (including community institutions such as **Phonda Education Society** and **Incite Computer**), and corporate engineering teams, DIEVEKTER runs intensive training modules built around real working code rather than buzzword slides.
+Working closely with educational institutions across Radhanagari, Kolhapur, Phondaghat (including community institutions such as **Phonda Education Society** and **Incite Computer**), and corporate engineering teams, dieVekter runs intensive training modules built around real working code rather than buzzword slides.
 
 ## 1. Two Focused Workshop Tracks
 
@@ -157,7 +157,7 @@ Working closely with educational institutions across Radhanagari, Kolhapur, Phon
 
 1. Clean understanding of how LLMs tokenize, retrieve context, and avoid over-reliance errors.
 2. One working end-to-end mini tool or classroom workflow deployed safely with verifiable citations.
-3. Career & research roadmap connecting technical portfolios cleanly to internships ([DIEVEKTER Internships](/internship)) or European STEM Master's tracks ([Study in Germany](/study-abroad/germany)).
+3. Career & research roadmap connecting technical portfolios cleanly to internships ([dieVekter Internships](/internship)) or European STEM Master's tracks ([Study in Germany](/study-abroad/germany)).
 
 Schedule an on-campus seminar in Kolhapur, Sindhudurg, Pune, or remote hybrid delivery via [Contact Our Workshop Team](/contact?vertical=software).
     `,
@@ -183,7 +183,7 @@ Schedule an on-campus seminar in Kolhapur, Sindhudurg, Pune, or remote hybrid de
     content: `
 > **Key Takeaway:** Speed-to-first-reply drives conversion in India, yet robotic drip spam kills brand trust. Great CRM automation delivers **instant accurate acknowledgment + contextual routing to the right human**.
 
-Whether you run a real estate brokerage in Kolhapur, an appliance service network, or a multi-vertical consultancy like DIEVEKTER handling both software builds and Study Abroad advisories, unorganized spreadsheet leads leak revenue daily.
+Whether you run a real estate brokerage in Kolhapur, an appliance service network, or a multi-vertical consultancy like dieVekter handling both software builds and Study Abroad advisories, unorganized spreadsheet leads leak revenue daily.
 
 ## 1. Designing Multi-Vertical Intake Routing Properly
 

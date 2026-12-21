@@ -34,7 +34,7 @@ import {
 
 const TITLE = "AI Agents Showcase | Sales, Support, Voice & Operations Agents";
 const DESC =
-  "Explore domain-ready AI customer support, sales qualification, appointment booking and workflow agents by DieVekter Tech.";
+  "Explore domain-ready AI customer support, sales qualification, appointment booking and workflow agents by dieVekter.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/agents",
@@ -249,7 +249,7 @@ export default function AgentsPage() {
           buildServiceSchema({
             name: "AI Agents & Voice Assistants Suite",
             description:
-              "Domain-specific AI sales, support, voice and workflow agents built by DieVekter Tech.",
+              "Domain-specific AI sales, support, voice and workflow agents built by dieVekter.",
             path: "/agents",
             serviceType: "AI Agent Development",
           }),

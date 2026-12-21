@@ -116,7 +116,7 @@ export function ContactEnquiryForm() {
     });
 
     let whatsappUrl = `${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
-      `New ${activeVerticalLabel} Enquiry from dievekter.com:\nName: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${parsed.data.phone || "Not provided"}\nVertical: ${activeVerticalLabel}\nMessage: ${parsed.data.message}`,
+      `New ${activeVerticalLabel} Enquiry from dievekter.com:\nName: ${parsed.data.name}\nPhone / WhatsApp: ${parsed.data.phone}\nEmail: ${parsed.data.email || "Not provided"}\nVertical: ${activeVerticalLabel}\nMessage: ${parsed.data.message}`,
     )}`;
     let emailSent = false;
 
@@ -253,7 +253,7 @@ export function ContactEnquiryForm() {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-[#141210] mb-1.5">
-            Your Email <span className="text-[#FF5422]">*</span>
+            Your Email <span className="text-xs font-normal text-stone-400">(optional)</span>
           </label>
           <Input
             id="email"
@@ -263,21 +263,23 @@ export function ContactEnquiryForm() {
             onChange={handleInputChange}
             placeholder="you@domain.com"
             className="bg-stone-50/70 border-stone-200 focus-visible:ring-[#FF5422]"
-            required
           />
         </div>
 
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-[#141210] mb-1.5">
-            Phone / WhatsApp Number
+            Phone / WhatsApp Number <span className="text-[#FF5422]">*</span>
           </label>
           <Input
             id="phone"
             name="phone"
             value={formData.phone}
             onChange={handleInputChange}
+            type="tel"
+            inputMode="tel"
             placeholder="+91 98765 43210"
             className="bg-stone-50/70 border-stone-200 focus-visible:ring-[#FF5422]"
+            required
           />
         </div>
 

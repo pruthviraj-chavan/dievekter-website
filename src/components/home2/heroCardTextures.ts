@@ -20,7 +20,7 @@ export const HERO_CARDS: HeroCardMeta[] = [
   { id: "client-work", label: "Live Client Websites", to: "/projects" },
   { id: "retail-ai", label: "Retail & Billing AI", to: "/products" },
   { id: "api-cloud", label: "APIs, Cloud & SEO", to: "/services/api-integration" },
-  { id: "dievekter", label: "Dievekter Tech Studio", to: "/about" },
+  { id: "dievekter", label: "dieVekter Studio", to: "/about" },
 ];
 
 // Near-square ratio matching the curved panels in the reference

@@ -116,7 +116,7 @@ Before starting registration at [APS India](https://aps-india.de/), scan every i
 
 ## 4. Need Document Organization Support in Kolhapur or Online?
 
-At DIEVEKTER's [Rajarampuri (Kolhapur) and Phondaghat](/contact?vertical=study-abroad) counselling desks — as well as remotely across Pune and India — our advisors inspect your academic folder structure, organize uni-assist uploads, and walk through our [Visa & Pre-Departure Guidance](/study-abroad/visa-guidance) checklist transparently.
+At dieVekter's [Rajarampuri (Kolhapur) and Phondaghat](/contact?vertical=study-abroad) counselling desks — as well as remotely across Pune and India — our advisors inspect your academic folder structure, organize uni-assist uploads, and walk through our [Visa & Pre-Departure Guidance](/study-abroad/visa-guidance) checklist transparently.
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 25, 2026",
@@ -175,7 +175,7 @@ Many public universities require you to submit records first to **uni-assist** t
 - **Months 7–8 (Mar–May):** Submit remaining uni-assist and direct university applications well ahead of final cutoffs.
 - **Months 9–10 (Jun–Sep):** Receive offer letters, open **Sperrkonto**, arrange compliant health insurance, book [National Student Visa](/study-abroad/visa-guidance) slot, finalize accommodation.
 
-Need help mapping your exact graduation date to the right intake? Book a 1-on-1 [Study in Germany Counselling session](/contact?vertical=study-abroad) with DIEVEKTER.
+Need help mapping your exact graduation date to the right intake? Book a 1-on-1 [Study in Germany Counselling session](/contact?vertical=study-abroad) with dieVekter.
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 24, 2026",
@@ -228,7 +228,7 @@ A **Sperrkonto** holds the statutory minimum annual subsistence balance prescrib
 1. Confirm your diplomatic mission jurisdiction (Embassy in New Delhi vs Consulates General in Mumbai, Bengaluru, Chennai, or Kolkata) based on your verified residence duration.
 2. Pair your **Blocked Amount Confirmation** cleanly alongside your **University Admission Letter**, **APS Certificate**, passport, and insurance policies in the exact order printed on the official [Federal Foreign Office](https://www.auswaertiges-amt.de/en) and mission checklists.
 
-DIEVEKTER guides students through every document verification stage inside our [Student Visa Guidance](/study-abroad/visa-guidance) desk — cleanly organizing files without acting as a financial broker or claiming visa guarantees.
+dieVekter guides students through every document verification stage inside our [Student Visa Guidance](/study-abroad/visa-guidance) desk — cleanly organizing files without acting as a financial broker or claiming visa guarantees.
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 22, 2026",
@@ -276,7 +276,7 @@ One of the most common misconceptions among Indian Bachelor's graduates applying
 
 ## 3. Building a Balanced 8-University Application Mix
 
-At DIEVEKTER, we counsel applicants from Kolhapur, Pune, and across Maharashtra not to put 100% of applications into only two hypersubscribed TU9 portals. Instead:
+At dieVekter, we counsel applicants from Kolhapur, Pune, and across Maharashtra not to put 100% of applications into only two hypersubscribed TU9 portals. Instead:
 
 1. Select **2 ambitious research Universitäten** matching your strongest undergraduate credits.
 2. Select **4 strong applied public Universitäten & Hochschulen** where your project portfolio and coursework score squarely above admission thresholds.
@@ -478,7 +478,7 @@ Receiving your National Type D student visa feels like the finish line, yet smoo
 - Carry ~EUR 300–500 in small notes (\`10\`, \`20\`, \`50\` EUR) alongside an active multi-currency forex card for initial grocery/transit needs before local Girokonto IBAN cards arrive.
 - Pack certified paper copies of passport, visa, APS certificate, vaccination/prescription records, and unlocked dual-band smartphones (eSIM ready).
 
-Visit DIEVEKTER's [Student Visa & Pre-Departure Counselling](/study-abroad/visa-guidance) or drop by our [Radhanagari, Kolhapur, or Phondaghat offices](/contact?vertical=study-abroad) for complete pre-departure orientation.
+Visit dieVekter's [Student Visa & Pre-Departure Counselling](/study-abroad/visa-guidance) or drop by our [Radhanagari, Kolhapur, or Phondaghat offices](/contact?vertical=study-abroad) for complete pre-departure orientation.
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 14, 2026",

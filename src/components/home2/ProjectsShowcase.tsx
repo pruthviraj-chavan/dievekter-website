@@ -27,7 +27,7 @@ export function ProjectsShowcase() {
       <div className="container mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
         <div className="mx-auto max-w-2xl text-center mb-10">
           <span className="inline-block rounded-full bg-[#FF5422] px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-            Dievekter Tech Portfolio
+            dieVekter Portfolio
           </span>
           <h2
             className="mt-5 font-bold tracking-tight text-[#141210]"
@@ -37,7 +37,7 @@ export function ProjectsShowcase() {
             <span className="text-[#FF5422]">growing businesses.</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-600">
-            Explore live web platforms crafted by Dievekter Tech across enterprise technology,
+            Explore live web platforms crafted by dieVekter across enterprise technology,
             education, real estate, fitness, digital news, and local services.
           </p>
         </div>

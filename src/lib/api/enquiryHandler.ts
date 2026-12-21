@@ -80,8 +80,8 @@ export async function handleEnquirySubmission(request: NextRequest, sourceEndpoi
 
     const whatsappMessage = `New ${verticalLabel} Enquiry (${category}) via dievekter.com:
 Name: ${name}
-Email: ${email}
-Phone: ${phone || "Not provided"}
+Phone / WhatsApp: ${phone}
+Email: ${email || "Not provided"}
 Vertical: ${verticalLabel}
 Message: ${message}`;
 

@@ -190,8 +190,8 @@ export async function sendEnquiryEmail({
     intro: `Submitted via ${sourceEndpoint} (${category})`,
     rows: [
       { label: "Full Name", value: name },
-      { label: "Email", value: email },
       { label: "Phone / WhatsApp", value: phone || "Not provided" },
+      { label: "Email", value: email || "Not provided" },
       { label: "Vertical", value: verticalLabel },
       { label: "Category", value: category },
       { label: "Source Route", value: sourceEndpoint },
@@ -203,8 +203,8 @@ export async function sendEnquiryEmail({
   const text = [
     `New ${verticalLabel} Enquiry (${category})`,
     `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone || "Not provided"}`,
+    `Phone / WhatsApp: ${phone || "Not provided"}`,
+    `Email: ${email || "Not provided"}`,
     `Source: ${sourceEndpoint}`,
     "",
     "Message:",
@@ -216,7 +216,7 @@ export async function sendEnquiryEmail({
     subject,
     html,
     text,
-    replyTo: email,
+    replyTo: email || undefined,
   });
 }
 

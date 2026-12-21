@@ -18,7 +18,7 @@ import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
 const TITLE = "Shipped Websites & Client Projects Portfolio";
 const DESC =
-  "Browse live client websites and web platforms built by DieVekter Tech across technology, education, real estate, fitness, events and digital media.";
+  "Browse live client websites and web platforms built by dieVekter across technology, education, real estate, fitness, events and digital media.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/projects",
@@ -49,14 +49,14 @@ export default function ProjectsPage() {
           <div className="container mx-auto px-5 sm:px-6 lg:px-8 text-center max-w-3xl relative z-10">
             <MotionFadeIn>
               <span className="inline-block rounded-full bg-[#FF5422] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white mb-5">
-                Dievekter Tech · Live Websites
+                dieVekter · Live Websites
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#141210] mb-5">
                 Our Shipped <span className="text-[#FF5422]">Projects.</span>
               </h1>
               <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
                 Explore {STUDIO_PROJECTS.length} live client websites and web platforms crafted by
-                Dievekter Tech across technology, education, real estate, fitness, events, and
+                dieVekter across technology, education, real estate, fitness, events, and
                 digital media.
               </p>
             </MotionFadeIn>
@@ -92,7 +92,7 @@ export default function ProjectsPage() {
                 </Link>
                 <TrackedLink
                   href={`${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
-                    "Hi Dievekter Tech! I would like to start a website or app project.",
+                    "Hi dieVekter! I would like to start a website or app project.",
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

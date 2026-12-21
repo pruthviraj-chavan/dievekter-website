@@ -3,9 +3,9 @@ import { Bot, Languages, Star, Workflow } from "lucide-react";
 import { FlyLeftBlock, FlyRightBlock, ScaleGlow } from "@/components/animation/MotionPrimitives";
 
 const stats = [
-  { v: "40+", l: "Systems shipped" },
+  { v: "9+", l: "Live client websites" },
   { v: "6+", l: "Industries served" },
-  { v: "98%", l: "Client retention" },
+  { v: "20+", l: "Schools trained" },
   { v: "24/7", l: "AI availability" },
 ];
 
@@ -40,14 +40,14 @@ export function AboutStudio() {
                 We&apos;re an AI &amp; software studio.
               </h2>
               <p className="mt-5 max-w-sm text-sm sm:text-base leading-relaxed text-stone-500">
-                We love the craft and the measurable impact it creates for our clients. For years
-                we&apos;ve helped businesses launch multilingual AI agents, reliable software, and
-                production automation.
+                We love the craft and the measurable impact it creates for our clients. Since 2023
+                we&apos;ve built websites, multilingual AI agents, and automation for businesses
+                across Maharashtra — first as freelancers, and as a registered company since 2026.
               </p>
             </div>
 
             <p className="mt-10 text-xs font-medium text-stone-400">
-              Registered Indian Enterprise · 2026
+              Freelancing since 2023 · Registered Udyam enterprise since 2026
             </p>
           </div>
 
@@ -76,9 +76,9 @@ export function AboutStudio() {
             </FlyLeftBlock>
 
             <ScaleGlow className="dv-dot-orange rounded-2xl p-6 text-white flex flex-col justify-between min-h-[145px] shadow-sm">
-              <span className="text-4xl sm:text-5xl font-bold tracking-tight">40+</span>
+              <span className="text-4xl sm:text-5xl font-bold tracking-tight">9+</span>
               <span className="text-xs font-medium text-white/90">
-                Products &amp; systems deployed
+                Live client websites you can visit
               </span>
             </ScaleGlow>
           </div>
@@ -109,7 +109,7 @@ export function AboutStudio() {
                 ))}
               </div>
               <p className="mt-1 text-[11px] font-medium text-stone-500">
-                100% Verified Success
+                Upwork · founder profile
               </p>
             </div>
           </FlyRightBlock>

@@ -74,10 +74,10 @@ export const TEAM_MEMBERS: TeamMemberItem[] = [
 
 export const RULED_METRICS: RuledMetricItem[] = [
   {
-    value: "40",
+    value: "9",
     suffix: "+",
-    label: "Products & systems shipped",
-    detail: "Live AI tools, websites and apps",
+    label: "Live client websites",
+    detail: "Each one is linked in our portfolio",
   },
   {
     value: "2k",
@@ -86,10 +86,10 @@ export const RULED_METRICS: RuledMetricItem[] = [
     detail: "AI training across Maharashtra",
   },
   {
-    value: "98",
-    suffix: "%",
-    label: "Client retention score",
-    detail: "Long-term engineering partnerships",
+    value: "20",
+    suffix: "+",
+    label: "Schools & institutes trained",
+    detail: "AI workshops across Maharashtra",
   },
   {
     value: "50",

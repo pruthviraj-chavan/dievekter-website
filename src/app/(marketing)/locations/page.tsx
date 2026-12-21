@@ -16,7 +16,7 @@ import {
 
 const TITLE = "Office Locations — Radhanagari HQ, Kolhapur & Phondaghat";
 const DESC =
-  "Visit DieVekter Tech offices in Radhanagari (Head Office), Kolhapur (Rajarampuri), and Phondaghat for custom websites, software, AI agents, and Study in Germany counselling.";
+  "Visit dieVekter offices in Radhanagari (Head Office), Kolhapur (Rajarampuri), and Phondaghat for custom websites, software, AI agents, and Study in Germany counselling.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/locations",
