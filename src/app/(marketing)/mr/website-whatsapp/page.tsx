@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
 const PATH = "/mr/website-whatsapp";
-const TITLE = "दुकान आणि व्यवसायासाठी वेबसाईट व WhatsApp ऑटोमेशन | कोल्हापूर | dieVekter";
+const TITLE = "व्यवसायासाठी वेबसाईट व WhatsApp ऑटोमेशन | कोल्हापूर";
 const DESC = "कोल्हापूर परिसरातील दुकाने, क्लिनिक, शाळा आणि छोट्या व्यवसायांसाठी वेबसाईट, WhatsApp ऑटोमेशन आणि मराठी-हिंदी AI असिस्टंट.";
 
 export const metadata: Metadata = buildPageMetadata({ path: PATH, title: TITLE, description: DESC });

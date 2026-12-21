@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/ai",
-  title: "AI Solutions | Multilingual Voice AI, RAG Assistants & LLM Systems",
+  title: "AI Solutions: Voice AI, RAG & LLM Systems",
   description:
     "Deploy production AI voice agents, Hindi/Marathi/English chat assistants and enterprise RAG pipelines connected to your CRM.",
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { toSeoTitle } from "@/lib/seo/text";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -41,27 +42,27 @@ import {
 
 const CATEGORY_SEO: Partial<Record<BlogCategorySlug, { title: string; description: string }>> = {
   technology: {
-    title: "Technology & Software Engineering Guides | Journal",
+    title: "Technology & Software Guides",
     description:
       "Articles covering custom software engineering, API integration, e-commerce optimization and technical SEO.",
   },
   "website-development": {
-    title: "Website Development & SEO Guides | Journal",
+    title: "Website Development & SEO Guides",
     description:
       "Guides on website architecture, performance, technical SEO and conversion-focused web development for small businesses.",
   },
   "mobile-app-development": {
-    title: "Mobile App Development Guides | Journal",
+    title: "Mobile App Development Guides",
     description:
       "Technical guides on React Native, Flutter, mobile UX and shipping production iOS and Android apps.",
   },
   "artificial-intelligence": {
-    title: "Artificial Intelligence & AI Agents Guides | Journal",
+    title: "AI Agents & Voice AI Guides",
     description:
       "Deep dives into agentic AI, voicebots, RAG assistants, AI literacy programs and responsible deployment.",
   },
   "business-automation": {
-    title: "Business & CRM Automation Guides | Journal",
+    title: "Business & CRM Automation Guides",
     description:
       "Guides on workflow automation, API integration, stock management and workspace data migration.",
   },
@@ -108,7 +109,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: `/blog/${post.slug}`,
-    title: `${post.title} | dieVekter Journal`,
+    title: toSeoTitle(post.title),
     description: post.excerpt,
     image: post.coverImage,
     imageAlt: post.title,
@@ -178,7 +179,7 @@ export default async function BlogSlugPage({
       <JsonLd
         nodes={[
           buildWebPageSchema({
-            title: `${post.title} | dieVekter Journal`,
+            title: toSeoTitle(post.title),
             description: post.excerpt,
             path: articlePath,
           }),

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, toAbsoluteUrl } from "@/config/site";
+import { toSeoDescription } from "@/lib/seo/text";
 
 export interface PageMetadataInput {
   path: string;
@@ -30,6 +31,7 @@ export function buildPageMetadata({
   section,
   absoluteTitle = false,
 }: PageMetadataInput): Metadata {
+  description = toSeoDescription(description);
   const canonicalUrl = toAbsoluteUrl(path);
   const ogImage = image
     ? image.startsWith("http")

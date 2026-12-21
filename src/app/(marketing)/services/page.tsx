@@ -25,7 +25,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const PAGE_TITLE = "Technology Services | Websites, Apps, Software & AI";
+const PAGE_TITLE = "Websites, Apps, Software & AI Services";
 const PAGE_DESC =
   "Explore dieVekter services: website development, e-commerce, mobile apps, custom software, AI agents, chatbots, CRM & workflow automation and API integration.";
 

@@ -18,7 +18,7 @@ export interface LocationPageProfile {
 export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfile> = {
   radhanagari: {
     slug: "radhanagari",
-    seoTitle: "Radhanagari Head Office — Software Engineering & AI Lab",
+    seoTitle: "Radhanagari Head Office — Software & AI Lab",
     seoDescription:
       "Visit dieVekter Head Office on SH-179, Kolhapur-Radhanagari Rd (416212) for custom websites, mobile apps, AI agents, workflow automation.",
     heroHeading: "Software Engineering HQ & AI Lab in Radhanagari.",
@@ -81,7 +81,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
   },
   kolhapur: {
     slug: "kolhapur",
-    seoTitle: "Kolhapur Rajarampuri Office — Web, AI & Software Studio",
+    seoTitle: "Kolhapur Rajarampuri Office — Web & AI Studio",
     seoDescription:
       "Visit dieVekter Kolhapur branch near Chitale Express, Sunlee Towers 3rd Floor, Rajarampuri 10th Lane (416008) for software consulting, websites & AI agents.",
     heroHeading: "Software Studio in Rajarampuri, Kolhapur.",
@@ -141,7 +141,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
   },
   phondaghat: {
     slug: "phondaghat",
-    seoTitle: "Phondaghat Branch — Konkan & Sindhudurg Tech & Training Center",
+    seoTitle: "Phondaghat Branch — Tech & AI Training",
     seoDescription:
       "Visit dieVekter at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (416601) for websites, AI training workshops & software consulting.",
     heroHeading: "Technology Consulting & AI Training in Phondaghat.",

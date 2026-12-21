@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
-const TITLE = "Business Technology Solutions | AI, Software Engineering & Automation";
+const TITLE = "AI, Software & Automation Solutions";
 const DESC =
   "Connected software engineering, AI agent deployment and process automation systems tailored to growing organizations.";
 

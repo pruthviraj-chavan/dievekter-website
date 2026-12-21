@@ -22,7 +22,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "About dieVekter | Software, AI & Web Studio in Kolhapur, India";
+const TITLE = "About Us — Software, AI & Web Studio";
 const DESC =
   "Meet the Udyam-registered DIEVEKTER team in Radhanagari, Kolhapur building custom software, AI systems and overseas education guidance for students and businesses.";
 

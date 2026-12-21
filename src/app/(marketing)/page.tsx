@@ -24,9 +24,9 @@ import {
   buildWebSiteSchema,
 } from "@/lib/seo/schema";
 
-const HOME_TITLE = "dieVekter | Websites, Mobile Apps, AI Agents & Automation in Kolhapur";
+const HOME_TITLE = "dieVekter | Websites, Apps & AI Agents in Kolhapur";
 const HOME_DESC =
-  "dieVekter provides custom website development, mobile app development, AI agents, business automation across Kolhapur, Pune, Maharashtra, India and globally.";
+  "dieVekter provides custom website development, mobile app development, AI agents, and business automation across Kolhapur, Pune, Maharashtra, India and globally.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/",

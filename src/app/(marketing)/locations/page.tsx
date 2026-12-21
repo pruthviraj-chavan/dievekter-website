@@ -14,7 +14,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "Office Locations — Radhanagari HQ, Kolhapur & Phondaghat";
+const TITLE = "Offices in Radhanagari, Kolhapur & Phondaghat";
 const DESC =
   "Visit dieVekter offices in Radhanagari (Head Office), Kolhapur (Rajarampuri), and Phondaghat for custom websites, software, AI agents.";
 

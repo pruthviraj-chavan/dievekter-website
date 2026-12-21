@@ -32,7 +32,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "AI Agents Showcase | Sales, Support, Voice & Operations Agents";
+const TITLE = "AI Agents: Sales, Support & Voice Assistants";
 const DESC =
   "Explore domain-ready AI customer support, sales qualification, appointment booking and workflow agents by dieVekter.";
 

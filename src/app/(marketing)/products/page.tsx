@@ -38,7 +38,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "Software Products | AI Billing, CRM, Attendance & Slack Migration";
+const TITLE = "Software Products: AI Billing, CRM & Attendance";
 const DESC =
   "Ready-to-deploy software products by dieVekter including smart retail billing, attendance management, CRM pipelines and workspace migration.";
 

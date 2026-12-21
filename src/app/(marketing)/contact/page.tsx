@@ -15,7 +15,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "Contact dieVekter | Software, Web & AI Development in Kolhapur";
+const TITLE = "Contact Us — Web, Software & AI in Kolhapur";
 const DESC =
   "Contact dieVekter at our Head Office in Radhanagari or branches in Kolhapur (Rajarampuri) & Phondaghat via email (info@dievekter.com), phone (+91 94048 95667 / +91 86004 69912), or WhatsApp.";
 

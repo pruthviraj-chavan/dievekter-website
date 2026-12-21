@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/software",
-  title: "Custom Software & Full-Stack Engineering Solutions",
+  title: "Custom Software & Full-Stack Solutions",
   description:
     "Reliable web applications, cross-platform mobile apps, APIs and cloud-ready backends engineered for clarity and speed.",
 });

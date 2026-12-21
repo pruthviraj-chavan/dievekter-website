@@ -60,12 +60,6 @@ async function main() {
       { path: "/services/ai-agents", noindex: false },
       { path: "/services/ai-training-workshops", noindex: false },
       { path: "/services/agentic-ai-training", noindex: false },
-      { path: "/study-abroad", noindex: false },
-      { path: "/study-abroad/germany", noindex: false },
-      { path: "/study-abroad/university-selection", noindex: false },
-      { path: "/study-abroad/admission-assistance", noindex: false },
-      { path: "/study-abroad/visa-guidance", noindex: false },
-      { path: "/study-abroad/student-resources", noindex: false },
       { path: "/solutions", noindex: false },
       { path: "/solutions/ai", noindex: false },
       { path: "/solutions/software", noindex: false },
@@ -75,9 +69,7 @@ async function main() {
       { path: "/products", noindex: false },
       { path: "/agents", noindex: false },
       { path: "/blog", noindex: false },
-      { path: "/blog/study-in-germany", noindex: false },
-      { path: "/blog/study-in-germany-complete-guide-indian-students", noindex: false },
-      { path: "/blog/aps-certificate-india-checklist-documents-timeline-germany", noindex: false },
+      { path: "/mr/website-whatsapp", noindex: false },
       { path: "/blog/agentic-ai-vs-standard-chatbots-production-workflows-india", noindex: false },
       { path: "/blog/vite-react-spa-vs-nextjs-app-router-seo-core-web-vitals", noindex: false },
       { path: "/contact", noindex: false },
@@ -166,6 +158,18 @@ async function main() {
       check(status === 404, `${badPath}: expected HTTP 404, got ${status}`);
     }
 
+    // Retired Study Abroad URLs must answer 410 Gone (handled in src/middleware.ts)
+    for (const gonePath of [
+      "/study-abroad",
+      "/study-abroad/germany",
+      "/mr/study-abroad",
+      "/blog/study-in-germany",
+      "/blog/aps-certificate-india-checklist-documents-timeline-germany",
+    ]) {
+      const { status } = await requestRaw(gonePath);
+      check(status === 410, `${gonePath}: expected HTTP 410, got ${status}`);
+    }
+
     // Check permanent redirects
     const redirectPairs = [
       ["/services/custom-website-development", "/services/website-development"],
@@ -196,19 +200,12 @@ async function main() {
 
     const sitemapRes = await requestRaw("/sitemap.xml");
     check(sitemapRes.status === 200 && sitemapRes.body.includes("<urlset"), "sitemap.xml invalid");
-    check(
-      sitemapRes.body.includes("https://www.dievekter.com/study-abroad/germany"),
-      "sitemap.xml missing /study-abroad/germany",
-    );
+    check(!/study-abroad|study-in-germany/i.test(sitemapRes.body), "sitemap.xml still lists retired Study Abroad URLs");
     check(
       sitemapRes.body.includes("https://www.dievekter.com/locations/kolhapur") &&
         sitemapRes.body.includes("https://www.dievekter.com/locations/radhanagari") &&
         sitemapRes.body.includes("https://www.dievekter.com/locations/phondaghat"),
       "sitemap.xml missing dedicated office location pages",
-    );
-    check(
-      sitemapRes.body.includes("https://www.dievekter.com/blog/aps-certificate-india-checklist-documents-timeline-germany"),
-      "sitemap.xml missing new APS guide",
     );
     check(
       !sitemapRes.body.includes("slack-data-migration-enterprise-workspace-transfer-guide"),
@@ -232,6 +229,20 @@ async function main() {
     });
     const validJson = await validApi.json();
     check(validApi.status === 200 && validJson.ok === true && Boolean(validJson.whatsappUrl), `/api/contact valid request failed: ${validApi.status}`);
+
+    const noPhoneApi = await fetch(`${BASE}/api/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Test User", email: "test@example.com", message: "Phone is required now." }),
+    });
+    check(noPhoneApi.status === 400, `/api/contact without phone expected 400, got ${noPhoneApi.status}`);
+
+    const noEmailApi = await fetch(`${BASE}/api/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Test User", phone: "+91 99999 00000", message: "Email is optional now." }),
+    });
+    check(noEmailApi.status === 200, `/api/contact without email expected 200, got ${noEmailApi.status}`);
 
     const badApi = await fetch(`${BASE}/api/enquiry`, {
       method: "POST",
@@ -299,7 +310,7 @@ async function main() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: "subscriber@example.com",
-        interest: "study_abroad",
+        interest: "technology",
         sourcePage: "/blog",
       }),
     });
@@ -325,6 +336,7 @@ async function main() {
       body: JSON.stringify({
         name: "Bot",
         email: "bot@example.com",
+        phone: "+91 99999 00000",
         message: "Spam message test",
         companyWebsite: "http://spam.invalid",
       }),
