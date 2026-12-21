@@ -4,9 +4,9 @@ import { LegalDocumentLayout, type LegalTocItem } from "@/components/legal/Legal
 import { SITE_CONFIG } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
-const TITLE = "Terms of Service & Consultancy Disclosures";
+const TITLE = "Terms of Service";
 const DESC =
-  "Commercial Terms of Service governing DIEVEKTER custom software, AI systems & SaaS delivery, plus mandatory Study Abroad Consultancy & official embassy disclaimers.";
+  "Commercial Terms of Service governing DIEVEKTER custom software, AI systems & SaaS delivery and related commercial terms.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/terms",
@@ -18,11 +18,9 @@ const TOC: LegalTocItem[] = [
   { id: "identity", title: "1. Business Identity & Independence" },
   { id: "technology-scope", title: "2. Technology & Software Services Scope" },
   { id: "ip-commercials", title: "3. Milestones, Payment & IP Transfer" },
-  { id: "study-abroad", title: "4. Study Abroad Consultancy Disclosures" },
-  { id: "official-portals", title: "5. Official University & Visa Portals" },
-  { id: "support-aup", title: "6. Support Policy & Acceptable Use" },
-  { id: "liability", title: "7. Indemnification & Liability" },
-  { id: "termination", title: "8. Term, Suspension & Law" },
+  { id: "support-aup", title: "4. Support Policy & Acceptable Use" },
+  { id: "liability", title: "5. Indemnification & Liability" },
+  { id: "termination", title: "6. Term, Suspension & Law" },
 ];
 
 export default function TermsPage() {
@@ -34,7 +32,7 @@ export default function TermsPage() {
       metaTitle={TITLE}
       description={DESC}
       lastUpdated="November 25, 2026"
-      importantNote="Custom software engagements require a written Statement of Work (SOW). Study Abroad consultancy is strictly advisory — DIEVEKTER is a private Indian enterprise and has zero authority over university admissions or embassy visa decisions."
+      importantNote="Custom software engagements require a written Statement of Work (SOW). DIEVEKTER is a private Indian enterprise and is not affiliated with any government body."
       toc={TOC}
     >
       <section id="identity" className="scroll-mt-28 space-y-3">
@@ -47,8 +45,8 @@ export default function TermsPage() {
           <strong>{SITE_CONFIG.udyam}</strong>) with Head Office in Radhanagari, Kolhapur,
           Maharashtra and branches in Kolhapur (Rajarampuri) &amp; Phondaghat, listed with Dun
           &amp; Bradstreet (D-U-N-S: <strong>{SITE_CONFIG.duns}</strong>). We are not affiliated
-          with, endorsed by, or acting on behalf of any government department, diplomatic mission,
-          statutory university board, or APS authority.
+          with, endorsed by, or acting on behalf of any government department, diplomatic mission
+          or statutory authority.
         </p>
       </section>
 
@@ -79,56 +77,16 @@ export default function TermsPage() {
         </p>
       </section>
 
-      <section id="study-abroad" className="scroll-mt-28 space-y-3">
-        <h2 className="text-xl font-bold text-[#141210]">
-          4. Study Abroad Consultancy Disclosures
-        </h2>
-        <p>
-          Overseas education counselling, course shortlisting, Study in Germany roadmaps, Statement
-          of Purpose / academic CV reviews, application organization, and visa file checklist
-          assistance are strictly educational advisory services:
-        </p>
-        <ul className="list-disc pl-5 space-y-1.5">
-          <li>
-            All admission offers are decided solely by the admitting higher education institution.
-          </li>
-          <li>
-            All National (Type D) student visas and residence decisions rest exclusively with the
-            concerned Embassy or Consulate General.
-          </li>
-          <li>
-            DIEVEKTER never sells fake admission letters, never writes fabricated statements, and
-            never guarantees university admission or visa approval.
-          </li>
-          <li>
-            Any applicable advisory fees depend cleanly on service scope and are disclosed in
-            writing prior to enrollment.
-          </li>
-        </ul>
-      </section>
-
-      <section id="official-portals" className="scroll-mt-28 space-y-3">
-        <h2 className="text-xl font-bold text-[#141210]">
-          5. Official University &amp; Visa Portals
-        </h2>
-        <p>
-          Visa fee schedules, blocked account statutory amounts, APS India steps, and semester
-          deadlines can change without notice by foreign authorities. Applicants must always cross-check
-          final requirements on official primary websites (DAAD, APS India, uni-assist, and German
-          Missions in India).
-        </p>
-      </section>
-
       <section id="support-aup" className="scroll-mt-28 space-y-3">
         <h2 className="text-xl font-bold text-[#141210]">
-          6. Support Policy &amp; Acceptable Use
+          4. Support Policy &amp; Acceptable Use
         </h2>
         <p>
-          Post-launch maintenance, uptime support tiers, and counselling hours are detailed in our{" "}
+          Post-launch maintenance, uptime support tiers, and support hours are detailed in our{" "}
           <Link href="/support-policy" className="text-[#FF5422] underline">
             Support Policy
           </Link>
-          . Prohibited technical, AI agent, and academic documentation conduct is defined in our{" "}
+          . Prohibited technical and AI agent conduct is defined in our{" "}
           <Link href="/acceptable-use" className="text-[#FF5422] underline">
             Acceptable Use Policy
           </Link>
@@ -138,10 +96,10 @@ export default function TermsPage() {
 
       <section id="liability" className="scroll-mt-28 space-y-3">
         <h2 className="text-xl font-bold text-[#141210]">
-          7. Indemnification &amp; Limitation of Liability
+          5. Indemnification &amp; Limitation of Liability
         </h2>
         <p>
-          Clients and applicants indemnify DIEVEKTER against claims resulting from inaccurate
+          Clients indemnify DIEVEKTER against claims resulting from inaccurate
           information, unauthorized proprietary assets, or unverified third-party credentials
           supplied by them. Except in cases of willful misconduct, our aggregate contractual
           liability for any paid engagement shall not exceed the fees actually paid to DIEVEKTER
@@ -151,7 +109,7 @@ export default function TermsPage() {
 
       <section id="termination" className="scroll-mt-28 space-y-3">
         <h2 className="text-xl font-bold text-[#141210]">
-          8. Termination &amp; Legal Contact
+          6. Termination &amp; Legal Contact
         </h2>
         <p>
           Either party may terminate an active engagement per the notice period written inside its

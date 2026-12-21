@@ -21,7 +21,7 @@ const TOC: LegalTocItem[] = [
   { id: "utilities", title: "4. Developer Toolkit & Interactive Previews" },
   { id: "conduct", title: "5. Rules of Conduct & Anti-Abuse" },
   { id: "submissions", title: "6. Enquiries & Submitted Content" },
-  { id: "third-party", title: "7. Third-Party & Official Portal Links" },
+  { id: "third-party", title: "7. Third-Party Links" },
   { id: "disclaimer", title: "8. Disclaimers & Limitation of Liability" },
   { id: "copyright", title: "9. Copyright & Grievance Notice" },
   { id: "jurisdiction", title: "10. Governing Law & Jurisdiction" },
@@ -36,7 +36,7 @@ export default function WebsiteTermsOfUsePage() {
       metaTitle={TITLE}
       description={DESC}
       lastUpdated="November 25, 2026"
-      importantNote="These Website Terms of Use govern general browsing and free browser utilities on www.dievekter.com. Paid software development, SaaS licensing, and Study Abroad consultancy engagements are additionally governed by our Terms of Service and signed Statements of Work."
+      importantNote="These Website Terms of Use govern general browsing and free browser utilities on www.dievekter.com. Paid software development and SaaS licensing engagements are additionally governed by our Terms of Service and signed Statements of Work."
       toc={TOC}
     >
       <section id="acceptance" className="scroll-mt-28 space-y-3">
@@ -102,7 +102,7 @@ export default function WebsiteTermsOfUsePage() {
           </li>
           <li>
             Use automated scrapers or spiders to harvest email addresses, copy bulk articles, or
-            reproduce our Study Abroad guides cleanly under competing domains.
+            reproduce our guides cleanly under competing domains.
           </li>
           <li>
             Submit false, defamatory, malicious, or deceptive enquiries, or attempt injection or
@@ -123,11 +123,10 @@ export default function WebsiteTermsOfUsePage() {
 
       <section id="third-party" className="scroll-mt-28 space-y-3">
         <h2 className="text-xl font-bold text-[#141210]">
-          7. Third-Party &amp; Official Portal Links
+          7. Third-Party Links
         </h2>
         <p>
-          We link to client project showcases and official educational/diplomatic portals (including
-          DAAD, APS India, uni-assist, and German Missions in India) solely for user convenience. We
+          We link to client project showcases and third-party websites solely for user convenience. We
           do not control third-party availability or subsequent rule changes on external sites.
         </p>
       </section>

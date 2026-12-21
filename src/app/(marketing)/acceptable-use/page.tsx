@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const TITLE = "Acceptable Use Policy";
 const DESC =
-  "Acceptable Use Policy (AUP) governing DIEVEKTER websites, AI voice & chat agents, Developer Toolkit utilities, SaaS products, and authentic Study Abroad documentation standards.";
+  "Acceptable Use Policy (AUP) governing DIEVEKTER websites, AI voice & chat agents, Developer Toolkit utilities and SaaS products.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/acceptable-use",
@@ -18,8 +18,7 @@ const TOC: LegalTocItem[] = [
   { id: "purpose", title: "1. Purpose & Applicability" },
   { id: "security-abuse", title: "2. Prohibited Network & Technical Abuse" },
   { id: "ai-ethics", title: "3. Responsible AI & Automation Usage" },
-  { id: "study-integrity", title: "4. Academic & Immigration Documentation Integrity" },
-  { id: "enforcement", title: "5. Enforcement & Violation Reporting" },
+  { id: "enforcement", title: "4. Enforcement & Violation Reporting" },
 ];
 
 export default function AcceptableUsePage() {
@@ -38,8 +37,7 @@ export default function AcceptableUsePage() {
         <p>
           This Acceptable Use Policy (&ldquo;AUP&rdquo;) applies to anyone accessing{" "}
           <strong>www.dievekter.com</strong>, using our free browser utilities (`/development-kit`,
-          `/ai-agents-library`), licensing DIEVEKTER software products or AI workflows, or engaging
-          our Study Abroad Consultancy services. Violation of this AUP constitutes a material breach
+          `/ai-agents-library`), or licensing DIEVEKTER software products or AI workflows. Violation of this AUP constitutes a material breach
           of our{" "}
           <Link href="/terms" className="text-[#FF5422] underline">
             Terms of Service
@@ -93,37 +91,9 @@ export default function AcceptableUsePage() {
         </ul>
       </section>
 
-      <section id="study-integrity" className="scroll-mt-28 space-y-3">
-        <h2 className="text-xl font-bold text-[#141210]">
-          4. Academic &amp; Immigration Documentation Integrity
-        </h2>
-        <p>
-          DIEVEKTER strictly upholds transparent, merit-based Study Abroad counselling. Under all
-          circumstances, applicants and guardians must refrain from:
-        </p>
-        <ul className="list-disc pl-5 space-y-1.5">
-          <li>
-            Submitting altered or fabricated academic transcripts, degree certificates, work
-            experience letters, or language scorecards.
-          </li>
-          <li>
-            Submitting falsified bank balances, blocked account proofs, or misleading visa statements
-            for APS India, uni-assist, universities, or diplomatic missions.
-          </li>
-          <li>
-            Requesting DIEVEKTER to fabricate fraudulent Statements of Purpose or Letters of
-            Recommendation that misrepresent an applicant&apos;s real identity or history.
-          </li>
-        </ul>
-        <p>
-          Detection of falsified credentials will result in immediate termination of consultancy
-          assistance without refund.
-        </p>
-      </section>
-
       <section id="enforcement" className="scroll-mt-28 space-y-3">
         <h2 className="text-xl font-bold text-[#141210]">
-          5. Enforcement &amp; Reporting Violations
+          4. Enforcement &amp; Reporting Violations
         </h2>
         <p>
           We reserve the right to suspend API access, block abusive traffic, or terminate engagements

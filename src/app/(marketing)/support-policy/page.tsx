@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const TITLE = "Support Policy";
 const DESC =
-  "DIEVEKTER official support channels, operating hours across Radhanagari, Kolhapur & Phondaghat, software SLA severity response targets, and Study Abroad counselling windows.";
+  "DIEVEKTER official support channels, operating hours across Radhanagari, Kolhapur & Phondaghat and software SLA severity response targets.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/support-policy",
@@ -19,8 +19,7 @@ const TOC: LegalTocItem[] = [
   { id: "hours", title: "2. Regional Office & Desk Hours" },
   { id: "sla", title: "3. Software & AI Severity Response Matrix" },
   { id: "exclusions", title: "4. Warranty & Scope Boundaries" },
-  { id: "study-abroad-support", title: "5. Study Abroad Applicant Support" },
-  { id: "escalation", title: "6. Escalation & Contact" },
+  { id: "escalation", title: "5. Escalation & Contact" },
 ];
 
 const SEVERITY_LEVELS = [
@@ -61,8 +60,7 @@ export default function SupportPolicyPage() {
         <h2 className="text-xl font-bold text-[#141210]">1. Support Coverage &amp; Channels</h2>
         <p>
           DIEVEKTER provides structured technical support for active website, mobile app, custom
-          software, AI agent, and retail SaaS clients, alongside scheduled guidance for onboarded
-          Study Abroad students. Official support channels are:
+          software, AI agent, and retail SaaS clients. Official support channels are:
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
@@ -84,7 +82,7 @@ export default function SupportPolicyPage() {
       <section id="hours" className="scroll-mt-28 space-y-4">
         <h2 className="text-xl font-bold text-[#141210]">2. Regional Office &amp; Desk Hours</h2>
         <p>
-          Standard support and counselling desks operate Monday through Saturday (excluding Indian
+          Standard support desks operate Monday through Saturday (excluding Indian
           public and state holidays):
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -148,18 +146,8 @@ export default function SupportPolicyPage() {
         </ul>
       </section>
 
-      <section id="study-abroad-support" className="scroll-mt-28 space-y-3">
-        <h2 className="text-xl font-bold text-[#141210]">5. Study Abroad Applicant Support</h2>
-        <p>
-          Active Study Abroad &amp; Study in Germany applicants receive prioritized document
-          checklist feedback aligned ahead of university portal cutoffs (e.g., Summer / Winter
-          German intakes). Last-minute document review requests submitted within 48 hours of an
-          external university deadline are handled strictly on a best-effort basis.
-        </p>
-      </section>
-
       <section id="escalation" className="scroll-mt-28 space-y-3">
-        <h2 className="text-xl font-bold text-[#141210]">6. Escalation &amp; Related Policies</h2>
+        <h2 className="text-xl font-bold text-[#141210]">5. Escalation &amp; Related Policies</h2>
         <p>
           For urgent escalations, call {SITE_CONFIG.telephone} or email{" "}
           <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold text-[#FF5422] underline">

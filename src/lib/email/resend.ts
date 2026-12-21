@@ -336,7 +336,7 @@ export async function sendWhatsAppClickEmail({
 }
 
 const NEWSLETTER_TRACK_COPY: Record<
-  "all" | "technology" | "study_abroad",
+  "all" | "technology",
   {
     label: string;
     primaryCtaText: string;
@@ -382,25 +382,6 @@ const NEWSLETTER_TRACK_COPY: Record<
       },
     ],
   },
-  study_abroad: {
-    label: "Study in Germany & Overseas Admissions",
-    primaryCtaText: "Open Verified Study in Germany Hub",
-    primaryCtaHref: "https://www.dievekter.com/study-abroad/germany",
-    quickLinks: [
-      {
-        title: "APS Certificate India Checklist & Timeline",
-        href: "https://www.dievekter.com/blog/aps-certificate-india-checklist-documents-timeline-germany",
-      },
-      {
-        title: "Blocked Account (Sperrkonto) & Health Insurance Guide",
-        href: "https://www.dievekter.com/blog/blocked-account-sperrkonto-health-insurance-german-student-visa",
-      },
-      {
-        title: "Book Personalized Overseas Education Counselling",
-        href: "https://www.dievekter.com/contact?vertical=study-abroad",
-      },
-    ],
-  },
 };
 
 async function syncResendAudienceContact(email: string, firstName?: string): Promise<boolean> {
@@ -436,7 +417,7 @@ export async function sendNewsletterSubscriptionEmails({
 }: {
   email: string;
   name?: string;
-  interest: "all" | "technology" | "study_abroad";
+  interest: "all" | "technology";
   sourcePage: string;
 }): Promise<{
   welcome: EmailSendResult;

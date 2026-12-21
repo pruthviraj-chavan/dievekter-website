@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const NEWSLETTER_INTERESTS = ["all", "technology", "study_abroad"] as const;
+export const NEWSLETTER_INTERESTS = ["all", "technology"] as const;
 export type NewsletterInterest = (typeof NEWSLETTER_INTERESTS)[number];
 
 export const newsletterSchema = z.object({

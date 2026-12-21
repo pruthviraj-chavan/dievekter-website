@@ -94,11 +94,7 @@ export function NewsletterSignupForm({
       }
 
       const listName =
-        interest === "technology"
-          ? "tech_ai_dispatch"
-          : interest === "study_abroad"
-            ? "study_abroad_dispatch"
-            : "all_topics_dispatch";
+        interest === "technology" ? "tech_ai_dispatch" : "all_topics_dispatch";
 
       trackFormSubmitted("newsletter_dispatch", sourcePage);
       trackNewsletterSubscribed({

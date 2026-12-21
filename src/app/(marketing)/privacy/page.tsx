@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const TITLE = "Privacy Policy";
 const DESC =
-  "How DIEVEKTER (dieVekter) collects, uses, retains, and safeguards personal information across www.dievekter.com, AI & software projects, Developer Toolkit utilities, and Study Abroad counselling.";
+  "How DIEVEKTER (dieVekter) collects, uses, retains, and safeguards personal information across www.dievekter.com, AI & software projects, and Developer Toolkit utilities.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/privacy",
@@ -37,18 +37,13 @@ const TOC: LegalTocItem[] = [
 const PROCESSING_MATRIX = [
   {
     purpose: "Responding to enquiries, project scoping & WhatsApp / email consultations",
-    categories: "Contact identifiers; project or study goals",
-    basis: "Legitimate interest in responding to requested consulting or admission guidance",
+    categories: "Contact identifiers; project goals",
+    basis: "Legitimate interest in responding to requested consulting or project requests",
   },
   {
     purpose: "Delivering custom software, mobile apps, AI agents & billing/CRM deployments",
     categories: "Contact identifiers; commercial billing & milestone records; support logs",
     basis: "Contractual necessity under applicable Statement of Work (SOW)",
-  },
-  {
-    purpose: "Study Abroad shortlisting, APS & university application checklist organization",
-    categories: "Contact identifiers; student academic transcripts, test scores & preference inputs",
-    basis: "Explicit applicant instruction & consent prior to advisory onboarding",
   },
   {
     purpose: "Sending updates, technical notices, security alerts & requested resources",
@@ -99,7 +94,7 @@ export default function PrivacyPage() {
       metaTitle={TITLE}
       description={DESC}
       lastUpdated="November 25, 2026"
-      importantNote="The official language of all DIEVEKTER contracts and legal documents is English, which shall prevail in case of any translation. Our website and commercial services are intended for adults (18+); student minors applying for overseas education must participate with parent or legal guardian authorization."
+      importantNote="The official language of all DIEVEKTER contracts and legal documents is English, which shall prevail in case of any translation. Our website and commercial services are intended for adults (18+);"
       toc={TOC}
     >
       <section id="scope" className="scroll-mt-28 space-y-3">
@@ -110,7 +105,7 @@ export default function PrivacyPage() {
           explains how we collect, use, disclose, and protect Personal Information when you visit{" "}
           <strong>www.dievekter.com</strong> (and redirected domains{" "}
           <strong>dievekter.com</strong> / <strong>dievekter.tech</strong>), contact our consulting
-          and Study Abroad teams, use our browser-based Developer Toolkit, or engage our engineering
+          team, use our browser-based Developer Toolkit, or engage our engineering
           and software services.
         </p>
         <p>
@@ -137,11 +132,6 @@ export default function PrivacyPage() {
             support correspondence, workshop registrations, and billing status.
           </li>
           <li>
-            <strong>Study Abroad Applicant Inputs:</strong> Target degree level, intake timeline,
-            academic background summary, test score status, and destination preferences shared for
-            counselling.
-          </li>
-          <li>
             <strong>Recruitment &amp; Internship Information:</strong> Portfolio / GitHub URLs,
             education summary, project history, and role applications submitted voluntarily.
           </li>
@@ -154,9 +144,7 @@ export default function PrivacyPage() {
         </ul>
         <p className="text-xs text-stone-500">
           We do not request sensitive personal data (biometric identifiers, political opinions, or
-          unrelated health records) on public site forms. Where formal Study Abroad filing requires
-          passport or academic verification checklists, those files are collected only after direct
-          onboarding with explicit consent.
+          unrelated health records) on public site forms.
         </p>
       </section>
 
@@ -212,8 +200,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>AI in Operations &amp; Recruitment:</strong> While we engineer AI agents and
-          workflow assistants for client systems, all hiring decisions, Study Abroad counselling
-          judgments, and client contracts are reviewed and finalized by qualified human team
+          workflow assistants for client systems, all hiring decisions
+          and client contracts are reviewed and finalized by qualified human team
           members. Personal enquiry details are never used to train third-party public AI models.
         </p>
         <p>
@@ -234,11 +222,6 @@ export default function PrivacyPage() {
             <strong>Infrastructure &amp; Analytics Providers:</strong> Reputable hosting, email, and
             analytics infrastructure (such as Vercel edge delivery and Google Analytics when enabled)
             bound by confidentiality and security safeguards.
-          </li>
-          <li>
-            <strong>University &amp; Visa Filing Assistance (Only At Applicant Request):</strong>{" "}
-            Documents are submitted only to portals you explicitly approve (e.g., uni-assist or
-            target university admissions portals).
           </li>
           <li>
             <strong>Legal &amp; Safety Obligations:</strong> Disclosures required to comply with
@@ -265,7 +248,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Functional Personalization:</strong> Browser memory inside utilities such as the
-            Developer Toolkit or Study Abroad page filters.
+            Developer Toolkit and list filters.
           </li>
           <li>
             <strong>Advertising Cookies:</strong> Currently <strong>none used</strong> on
@@ -302,8 +285,7 @@ export default function PrivacyPage() {
         <p>
           All traffic across <strong>www.dievekter.com</strong> runs over HTTPS TLS with strict
           security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
-          `Referrer-Policy`). External links—including DAAD, APS India, uni-assist, Embassies, and
-          GitHub—are governed by their respective operators&apos; privacy policies once you navigate
+          `Referrer-Policy`). External links—including GitHub and client websites—are governed by their respective operators&apos; privacy policies once you navigate
           off our site.
         </p>
         <p>
@@ -318,8 +300,7 @@ export default function PrivacyPage() {
           10. International Transfers &amp; Policy Updates
         </h2>
         <p>
-          As we serve businesses globally and counsel students applying to European and
-          international universities, limited technical telemetry or requested application records may
+          As we serve businesses globally, limited technical telemetry and requested project records may
           transit global cloud edge nodes under standard security safeguards. Material revisions to
           this Privacy Policy will update the date displayed at the top of this page.
         </p>

@@ -175,50 +175,6 @@ function drawAppDev(ctx: CanvasRenderingContext2D) {
   drawCardBorder(ctx, "rgba(20,18,16,0.12)");
 }
 
-function drawAbroadStudy(ctx: CanvasRenderingContext2D) {
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#120602");
-  bg.addColorStop(0.55, "#4E1706");
-  bg.addColorStop(1, "#FF5422");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "800 78px system-ui, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("ABROAD", W / 2, 122);
-  ctx.font = "700 62px system-ui, sans-serif";
-  ctx.fillText("STUDY", W / 2, 192);
-
-  ctx.fillStyle = "rgba(255,255,255,0.78)";
-  ctx.font = "600 16px system-ui, sans-serif";
-  ctx.fillText("GLOBAL ADMISSIONS CONSULTATION", W / 2, 240);
-
-  // Glowing horizon globe orb
-  const orb = ctx.createRadialGradient(W / 2 - 42, 445, 20, W / 2, 480, 190);
-  orb.addColorStop(0, "#FFD4BF");
-  orb.addColorStop(0.35, "#FF7A4D");
-  orb.addColorStop(0.75, "#D93D0B");
-  orb.addColorStop(1, "rgba(80, 18, 4, 0)");
-  ctx.fillStyle = orb;
-  ctx.beginPath();
-  ctx.arc(W / 2, 480, 190, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, 565);
-  ctx.lineTo(W, 565);
-  ctx.stroke();
-
-  ctx.fillStyle = "rgba(255,255,255,0.92)";
-  ctx.font = "700 19px system-ui, sans-serif";
-  ctx.fillText("UNIVERSITIES · VISAS · COUNSELLING", W / 2, H - 56);
-  ctx.textAlign = "left";
-  drawCardBorder(ctx, "rgba(255,255,255,0.45)");
-}
-
 function drawAutomation(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = "#F5EFE6";
   ctx.fillRect(0, 0, W, H);
