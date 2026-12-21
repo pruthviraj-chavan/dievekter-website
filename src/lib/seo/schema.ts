@@ -150,7 +150,7 @@ export function buildLocalBusinessSchema() {
     })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Technology & Study Abroad Services",
+      name: "Technology Services",
       itemListElement: [
         {
           "@type": "Offer",
@@ -159,15 +159,6 @@ export function buildLocalBusinessSchema() {
             name: "Custom Websites, Apps, AI Agents & Automation",
             description:
               "Next.js/React web development, mobile apps, multilingual AI chatbots & voicebots, custom retail billing software, CRM workflows and technical SEO.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Study Abroad & Study in Germany Consultancy",
-            description:
-              "Commission-free overseas education counselling, public/FH university shortlisting, APS India checklists, uni-assist filings and visa documentation guidance.",
           },
         },
       ],

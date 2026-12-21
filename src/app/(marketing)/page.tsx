@@ -5,7 +5,6 @@ import { Hero } from "@/components/home2/Hero";
 import { AboutStudio } from "@/components/home2/AboutStudio";
 import { Capabilities } from "@/components/home2/Capabilities";
 import { Industries } from "@/components/home2/Industries";
-import { StudyAbroadShowcase } from "@/components/home2/StudyAbroadShowcase";
 import { ProjectsShowcase } from "@/components/home2/ProjectsShowcase";
 import { Proof } from "@/components/home2/Proof";
 import { Process } from "@/components/home2/Process";
@@ -25,9 +24,9 @@ import {
   buildWebSiteSchema,
 } from "@/lib/seo/schema";
 
-const HOME_TITLE = "dieVekter | Software Solutions & Study Abroad Consultancy";
+const HOME_TITLE = "dieVekter | Websites, Mobile Apps, AI Agents & Automation in Kolhapur";
 const HOME_DESC =
-  "dieVekter provides custom website development, mobile app development, AI agents, business automation and Study Abroad Consultancy across Kolhapur, Pune, Maharashtra, India and globally.";
+  "dieVekter provides custom website development, mobile app development, AI agents, business automation across Kolhapur, Pune, Maharashtra, India and globally.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/",
@@ -54,7 +53,6 @@ export default function HomePage() {
         <AboutStudio />
         <Capabilities />
         <Industries />
-        <StudyAbroadShowcase />
         <ProjectsShowcase />
         <Proof />
         <Process />

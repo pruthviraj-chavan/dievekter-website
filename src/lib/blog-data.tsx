@@ -1,5 +1,4 @@
 import { AI_AUTOMATION_BLOGS } from "@/data/blogs/aiAutomationBlogs";
-import { STUDY_ABROAD_BLOGS } from "@/data/blogs/studyAbroadBlogs";
 import { WEB_MOBILE_TECH_BLOGS } from "@/data/blogs/webMobileTechBlogs";
 
 export type BlogCategorySlug =
@@ -8,6 +7,7 @@ export type BlogCategorySlug =
   | "mobile-app-development"
   | "artificial-intelligence"
   | "business-automation"
+  // Kept for the dormant Study Abroad articles (hidden while STUDY_ABROAD_ENABLED is false)
   | "study-abroad"
   | "study-in-germany";
 
@@ -18,18 +18,6 @@ export interface BlogCategoryInfo {
 }
 
 export const BLOG_CATEGORIES: BlogCategoryInfo[] = [
-  {
-    slug: "study-in-germany",
-    label: "Study in Germany",
-    description:
-      "Public university guides, APS India preparation, uni-assist steps and student visa documentation checklists.",
-  },
-  {
-    slug: "study-abroad",
-    label: "Study Abroad",
-    description:
-      "Profile evaluation, university shortlisting, SOP preparation and pre-departure readiness guides.",
-  },
   {
     slug: "artificial-intelligence",
     label: "Artificial Intelligence",
@@ -86,8 +74,6 @@ export interface BlogPost {
 export function inferBlogCategory(post: BlogPost): BlogCategorySlug {
   if (post.category) return post.category;
   const hay = `${post.slug} ${post.title} ${post.tags.join(" ")}`.toLowerCase();
-  if (hay.includes("germany")) return "study-in-germany";
-  if (hay.includes("study abroad") || hay.includes("overseas")) return "study-abroad";
   if (hay.includes("mobile app") || hay.includes("react native") || hay.includes("flutter")) {
     return "mobile-app-development";
   }
@@ -110,7 +96,6 @@ export function toIsoDateString(humanDate: string): string {
 }
 
 export const blogData: BlogPost[] = [
-  ...STUDY_ABROAD_BLOGS,
   ...AI_AUTOMATION_BLOGS,
   ...WEB_MOBILE_TECH_BLOGS,
 ].sort((a, b) => {

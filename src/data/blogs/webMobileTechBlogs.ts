@@ -67,7 +67,7 @@ We practiced what we preach by migrating **www.dievekter.com** directly from a R
 
 ## 2. What Next.js App Router Solved Cleanly
 
-1. **Per-Route Metadata & Dynamic Canonical Graph:** Every service, Study Abroad page, and blog post exports unique \`<title>\`, \`description\`, OpenGraph cards, and typed JSON-LD scripts directly inside initial HTML.
+1. **Per-Route Metadata & Dynamic Canonical Graph:** Every service page and blog post exports unique \`<title>\`, \`description\`, OpenGraph cards, and typed JSON-LD scripts directly inside initial HTML.
 2. **Real HTTP 404s & Permanent 301 Redirects:** With \`dynamicParams = false\` paired with \`next.config.ts\` \`redirects()\`, legacy slugs transfer equity cleanly while invalid paths return true HTTP \`404\`.
 3. **Interactive Islands Without Bloating Static Pages:** Interactive tools like our [Free Developer Kit](/development-kit) and animated map cards hydrate cleanly in client boundaries (\`"use client"\`) while editorial copy stays zero-JS server HTML.
 4. **Native \`robots.ts\` & \`sitemap.ts\`:** Search engines and AI answer crawlers (\`OAI-SearchBot\`, \`Claude-SearchBot\`, \`PerplexityBot\`) discover clean verified URLs automatically.
@@ -110,7 +110,7 @@ When a company operates a head office plus regional branches — just like dieVe
 ## 2. Five-Point Local & Technical SEO Checklist
 
 1. **Canonical Domain Consistency:** Enforce one canonical HTTPS host (\`www.dievekter.com\`) via clean HTTP 308 apex redirects so equity never splits between \`www\` and non-\`www\`.
-2. **Real Service Hub Pages Over Thin Doorway Pages:** Publish dedicated service pages (Website Dev, E-commerce, Mobile Apps, AI Agents, Study in Germany) packed with genuine deliverables, workflows, and FAQs.
+2. **Real Service Hub Pages Over Thin Doorway Pages:** Publish dedicated service pages (Website Dev, E-commerce, Mobile Apps, AI Agents) packed with genuine deliverables, workflows, and FAQs.
 3. **E-E-A-T Trust Signals on Footer & Legal Pages:** Visible physical offices, business registrations (\`Udyam\`, \`D-U-N-S\`), Privacy Policy, Terms of Use, and named team leaders establish verification confidence for both users and crawlers.
 4. **AI Search Readiness (GEO):** Include clear answer-first summaries, comparative tables, and authoritative external citations so Google AI Overviews and Perplexity cite your brand accurately.
 5. **Clean XML Sitemap Hygiene:** Omit ignored \`<priority>\` bloat, accurately timestamp updated content (\`lastmod\`), and prevent indexable URLs from chaining through redirects.

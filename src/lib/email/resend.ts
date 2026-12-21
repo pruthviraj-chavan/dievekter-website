@@ -345,7 +345,7 @@ const NEWSLETTER_TRACK_COPY: Record<
   }
 > = {
   all: {
-    label: "All Topics (Technology & Study Abroad)",
+    label: "All Topics (Technology, AI & Automation)",
     primaryCtaText: "Explore All Guides on dieVekter Journal",
     primaryCtaHref: "https://www.dievekter.com/blog",
     quickLinks: [
@@ -354,8 +354,8 @@ const NEWSLETTER_TRACK_COPY: Record<
         href: "https://www.dievekter.com/blog/agentic-ai-vs-standard-chatbots-production-workflows-india",
       },
       {
-        title: "Complete Guide to Study in Germany for Indian Students",
-        href: "https://www.dievekter.com/blog/study-in-germany-complete-guide-indian-students",
+        title: "Custom React Websites vs Templates: Technical SEO",
+        href: "https://www.dievekter.com/blog/custom-react-websites-vs-templates-technical-seo-indian-businesses",
       },
       {
         title: "Custom Software, AI & Automation Services",
@@ -477,7 +477,7 @@ export async function sendNewsletterSubscriptionEmails({
     </div>
     <div style="padding:26px 28px;font-size:14px;line-height:1.65;color:#292524;">
       <p style="margin:0 0 14px;">
-        Thank you for subscribing to our monthly engineering and study abroad dispatch. You&apos;ll receive practical guides built from real production deployments and verified Germany admissions checklists—never generic filler.
+        Thank you for subscribing to our monthly engineering dispatch. You&apos;ll receive practical guides on websites, apps, AI agents and automation built from real production deployments—never generic filler.
       </p>
       <div style="margin:22px 0;">
         <a href="${escapeHtml(track.primaryCtaHref)}" style="display:inline-block;background:#ff5422;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;padding:12px 22px;border-radius:999px;">

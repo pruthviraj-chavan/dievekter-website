@@ -15,7 +15,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "Contact dieVekter | Software Development & Study Abroad Consultation";
+const TITLE = "Contact dieVekter | Software, Web & AI Development in Kolhapur";
 const DESC =
   "Contact dieVekter at our Head Office in Radhanagari or branches in Kolhapur (Rajarampuri) & Phondaghat via email (info@dievekter.com), phone (+91 94048 95667 / +91 86004 69912), or WhatsApp.";
 
@@ -59,8 +59,7 @@ export default function ContactPage() {
             </h1>
             <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
               Reach dieVekter at our Radhanagari Head Office or our Kolhapur (Rajarampuri) and
-              Phondaghat branches for custom software, AI agents &amp; web engineering or Study Abroad
-              Consultancy.
+              Phondaghat branches for custom software, AI agents &amp; web engineering.
             </p>
           </div>
         </section>

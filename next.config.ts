@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Study Abroad is hidden for now (see STUDY_ABROAD_ENABLED in src/config/site.ts).
+      // Temporary redirects so they can be removed when the vertical returns.
+      { source: "/study-abroad", destination: "/", permanent: false },
+      { source: "/study-abroad/:path*", destination: "/", permanent: false },
+      { source: "/mr/study-abroad", destination: "/mr/website-whatsapp", permanent: false },
+      { source: "/blog/study-in-germany", destination: "/blog", permanent: false },
+      { source: "/blog/study-abroad", destination: "/blog", permanent: false },
       {
         source: "/services/custom-website-development",
         destination: "/services/website-development",

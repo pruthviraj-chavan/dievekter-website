@@ -9,7 +9,6 @@ import {
   Sculptural3DCapsules,
   Sculptural3DCross,
   Sculptural3DKnot,
-  Sculptural3DStack,
   Sculptural3DTorus,
 } from "@/components/dv/Sculptural3DIcons";
 import {
@@ -28,7 +27,7 @@ import {
 
 const PAGE_TITLE = "Technology Services | Websites, Apps, Software & AI";
 const PAGE_DESC =
-  "Explore dieVekter services: website development, e-commerce, mobile apps, custom software, AI agents, chatbots, CRM & workflow automation, API integration and Study Abroad guidance.";
+  "Explore dieVekter services: website development, e-commerce, mobile apps, custom software, AI agents, chatbots, CRM & workflow automation and API integration.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/services",
@@ -72,13 +71,6 @@ const coreServices = [
     path: "/services/mobile-app-development",
     Sculpture: Sculptural3DKnot,
   },
-  {
-    id: "study-abroad",
-    title: "Study Abroad consultancy",
-    desc: "Structured admissions counselling, Study in Germany checklists and student visa documentation support.",
-    path: "/study-abroad",
-    Sculpture: Sculptural3DStack,
-  },
 ];
 
 const additionalServices = [
@@ -96,7 +88,7 @@ const additionalServices = [
 const ORANGE_TICKER = [
   "Software engineered to convert and endure.",
   "Multilingual AI agents built for real business work.",
-  "Global Study Abroad checklists tailored cleanly.",
+  "Websites that load fast and rank locally.",
   "Workflows automated with clarity and speed.",
 ];
 
@@ -171,7 +163,7 @@ export default function ServicesPage() {
               </h1>
 
               <p className="mt-4 max-w-xs text-xs sm:text-sm leading-relaxed text-stone-500">
-                We engineer resilient websites, apps, AI assistants and Study Abroad guidance that
+                We engineer resilient websites, apps, AI assistants and automation that
                 deliver measurable outcomes.
               </p>
 
@@ -366,7 +358,7 @@ export default function ServicesPage() {
             aria-hidden="true"
           >
             <DriftWatermark className="whitespace-nowrap text-center font-bold tracking-tight text-stone-200/75 text-[52px] sm:text-[96px] lg:text-[138px] leading-none">
-              dieVekter technology &amp; study abroad
+              dieVekter software &amp; ai
             </DriftWatermark>
           </div>
         </section>

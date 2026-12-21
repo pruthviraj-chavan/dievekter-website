@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.defaultOgImage,
-        alt: "dieVekter — Technology Solutions & Study Abroad Consultancy",
+        alt: "dieVekter — Websites, Apps, AI Agents & Automation",
       },
     ],
   },

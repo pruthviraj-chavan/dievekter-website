@@ -7,11 +7,6 @@ export const PRIMARY_NAV = [
     prefixes: ["/services", "/solutions", "/agents"],
   },
   {
-    name: "Study Abroad",
-    href: "/study-abroad",
-    prefixes: ["/study-abroad"],
-  },
-  {
     name: "Projects",
     href: "/projects",
     prefixes: ["/projects", "/portfolio", "/products"],
@@ -21,7 +16,6 @@ export const PRIMARY_NAV = [
 ] as const;
 
 export const MOBILE_EXTRA_LINKS = [
-  { name: "Study in Germany", href: "/study-abroad/germany" },
   { name: "AI Agents", href: "/services/ai-agents" },
   { name: "Website Dev", href: "/services/website-development" },
   { name: "Solutions", href: "/solutions" },
@@ -59,17 +53,6 @@ export const FOOTER_COLUMNS = [
       { name: "AI Agents & Voicebots", href: "/services/ai-agents" },
       { name: "Business & CRM Automation", href: "/services/business-automation" },
       { name: "API & Cloud Solutions", href: "/services/api-integration" },
-    ],
-  },
-  {
-    heading: "Study Abroad",
-    links: [
-      { name: "Study Abroad Consultancy", href: "/study-abroad" },
-      { name: "Study in Germany Guide", href: "/study-abroad/germany" },
-      { name: "University Selection", href: "/study-abroad/university-selection" },
-      { name: "Admission Assistance", href: "/study-abroad/admission-assistance" },
-      { name: "Visa & Pre-Departure", href: "/study-abroad/visa-guidance" },
-      { name: "Student Resources & FAQs", href: "/study-abroad/student-resources" },
     ],
   },
   {

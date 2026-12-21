@@ -22,7 +22,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "About dieVekter | Technology Studio & Study Abroad Advisory in India";
+const TITLE = "About dieVekter | Software, AI & Web Studio in Kolhapur, India";
 const DESC =
   "Meet the Udyam-registered DIEVEKTER team in Radhanagari, Kolhapur building custom software, AI systems and overseas education guidance for students and businesses.";
 
@@ -43,7 +43,7 @@ const valuePillars = [
   },
   {
     title: "Transparent partnership",
-    desc: "Direct founder communication, weekly milestones and clear Study Abroad advisory without fake promises.",
+    desc: "Direct founder communication, weekly milestones and clear scoping and honest timelines without fake promises.",
   },
 ];
 
@@ -76,11 +76,11 @@ export default function AboutPage() {
                 className="mt-4 font-bold tracking-tight text-[#141210]"
                 style={{ fontSize: "clamp(38px, 5.2vw, 64px)", lineHeight: 1.03 }}
               >
-                A studio built for teams &amp; students with big plans.
+                A studio built for teams with big plans.
               </h1>
 
               <p className="mt-4 max-w-xs text-xs sm:text-sm leading-relaxed text-stone-500">
-                Custom software, multilingual AI agents, and transparent Study Abroad guidance from
+                Custom software, websites and multilingual AI agents from
                 Kolhapur &amp; Pune.
               </p>
 
@@ -108,14 +108,12 @@ export default function AboutPage() {
                 className="font-bold tracking-tight text-[#141210]"
                 style={{ fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.08 }}
               >
-                A focused technology studio shipping digital products &amp; overseas education
-                pathways.
+                A focused technology studio shipping websites, apps &amp; AI agents.
               </h2>
 
               <p className="text-xs sm:text-sm leading-relaxed text-stone-500">
                 Founded in {SITE_CONFIG.city}, {SITE_CONFIG.district} ({SITE_CONFIG.udyam}),
-                dieVekter works closely with businesses across India and students targeting
-                universities in Germany and globally.
+                dieVekter works closely with businesses across Maharashtra, India and remote clients globally.
               </p>
             </div>
 
@@ -223,7 +221,7 @@ export default function AboutPage() {
             </div>
 
             <p className="mt-12 text-center text-xs sm:text-sm text-stone-500">
-              Want to collaborate on software or plan your studies abroad?{" "}
+              Want to collaborate on a website, app or AI project?{" "}
               <Link
                 href="/contact"
                 className="font-semibold text-[#141210] underline underline-offset-4 hover:text-[#FF5422]"

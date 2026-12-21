@@ -39,7 +39,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
-const CATEGORY_SEO: Record<BlogCategorySlug, { title: string; description: string }> = {
+const CATEGORY_SEO: Partial<Record<BlogCategorySlug, { title: string; description: string }>> = {
   technology: {
     title: "Technology & Software Engineering Guides | Journal",
     description:
@@ -64,16 +64,6 @@ const CATEGORY_SEO: Record<BlogCategorySlug, { title: string; description: strin
     title: "Business & CRM Automation Guides | Journal",
     description:
       "Guides on workflow automation, API integration, stock management and workspace data migration.",
-  },
-  "study-abroad": {
-    title: "Study Abroad & Admissions Guides | Journal",
-    description:
-      "Guides on university selection, SOP/LOR preparation, student visa documentation checklists and pre-departure planning.",
-  },
-  "study-in-germany": {
-    title: "Study in Germany Guides for Indian Students | Journal",
-    description:
-      "Accurate checklists for public German universities, APS certificate requirements, uni-assist and student visa documentation.",
   },
 };
 
@@ -447,12 +437,6 @@ export default async function BlogSlugPage({
                       >
                         Technology &amp; AI Services →
                       </Link>
-                      <Link
-                        href="/study-abroad/germany"
-                        className="rounded-xl border border-[#FBE0D4] bg-white px-3.5 py-2.5 text-[#141210] hover:border-[#FF5422] hover:text-[#FF5422]"
-                      >
-                        Study in Germany Consultancy →
-                      </Link>
                     </div>
                   </div>
                 </Card>
@@ -465,11 +449,7 @@ export default async function BlogSlugPage({
           <NewsletterSignupForm
             variant="card"
             sourcePage="blog-post"
-            defaultInterest={
-              categoryInfo?.slug === "study-in-germany" || categoryInfo?.slug === "study-abroad"
-                ? "study_abroad"
-                : "technology"
-            }
+            defaultInterest="technology"
           />
         </section>
 

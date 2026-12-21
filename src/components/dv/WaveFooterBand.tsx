@@ -93,18 +93,6 @@ const waveCards: WaveCard[] = [
     previewImage: "/projects/new-door-properties.jpg",
   },
   {
-    title: "Study Abroad",
-    tag: "Germany & Global",
-    to: "/study-abroad",
-    bg: "#ffe8df",
-    accent: "#FF5422",
-    text: "#141210",
-    rot: 5,
-    floatDir: "down",
-    sizeClass: "w-24 sm:w-28 h-24 sm:h-28",
-    offsetClass: "-mt-4",
-  },
-  {
     title: "VFA Gym",
     tag: "Fitness Web",
     to: "/projects",

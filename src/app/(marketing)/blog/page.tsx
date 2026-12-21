@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
-const TITLE = "Journal | Software, AI Agents, Automation & Study Abroad Guides";
+const TITLE = "Journal | Software, AI Agents & Automation Guides";
 const DESC =
-  "Practical engineering guides, AI implementation articles and verified Study in Germany & overseas education resources by dieVekter.";
+  "Practical guides on websites, mobile apps, AI agents and business automation from the dieVekter engineering team.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/blog",

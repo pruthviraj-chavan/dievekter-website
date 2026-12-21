@@ -10,13 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: toAbsoluteUrl("/"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/services"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/study-abroad"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/study-abroad/germany"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/study-abroad/university-selection"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/study-abroad/admission-assistance"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/study-abroad/visa-guidance"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/study-abroad/student-resources"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/mr/study-abroad"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/mr/website-whatsapp"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/about"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/projects"), lastModified: coreStableDate },

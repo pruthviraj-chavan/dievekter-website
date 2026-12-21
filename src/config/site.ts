@@ -1,3 +1,6 @@
+/** Flip to true (and remove the redirects in next.config.ts) to bring Study Abroad back. */
+export const STUDY_ABROAD_ENABLED = false;
+
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.dievekter.com";
 
@@ -74,7 +77,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     directionsUrl:
       "https://www.google.com/maps/search/?api=1&query=16.692757,74.241822",
     highlights: [
-      "Study Abroad & Germany Counselling Desk",
+      "Software Consulting & Client Briefings",
       "Client Briefings & Strategy Sessions",
       "Easy Transit on Rajarampuri 10th Lane",
     ],
@@ -113,9 +116,9 @@ export const SITE_CONFIG = {
   alternateName: "DieVekter Tech",
   legalName: "DIEVEKTER",
   url: SITE_URL,
-  defaultTitle: "dieVekter | Software Solutions & Study Abroad Consultancy",
+  defaultTitle: "dieVekter | Websites, Mobile Apps, AI Agents & Automation",
   defaultDescription:
-    "DieVekter Tech provides custom website development, mobile apps, AI agents, workflow automation and Study Abroad Consultancy across Radhanagari, Kolhapur, Phondaghat, Pune, India and globally.",
+    "dieVekter provides custom website development, mobile apps, AI agents and workflow automation across Radhanagari, Kolhapur, Phondaghat, Pune, India and globally.",
   email: "info@dievekter.com",
   notificationEmails: ["info@dievekter.tech", "info@dievekter.com"] as const,
   telephone: "+91 94048 95667",
@@ -170,8 +173,6 @@ export const SITE_CONFIG = {
     "API Development & Integrations",
     "Cloud & Backend Solutions",
     "UI/UX Design",
-    "Study Abroad Consultancy",
-    "Study in Germany Guidance",
   ],
 } as const;
 

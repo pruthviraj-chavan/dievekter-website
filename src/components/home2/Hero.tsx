@@ -8,14 +8,14 @@ import {
   ScrollWipeClip,
 } from "@/components/animation/MotionPrimitives";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
-import { HeroCarouselClient } from "@/components/home2/HeroCarouselClient";
+import { HeroCarouselGate } from "@/components/home2/HeroCarouselGate";
 
 const HERO_PILLARS = [
   "AI Agents",
   "Website Dev",
   "App Dev",
   "Workflow Automation",
-  "Abroad Study Consultation",
+  "UI / UX Design",
 ];
 
 function PillarItems({ dotClassName }: { dotClassName: string }) {
@@ -49,19 +49,12 @@ export function Hero() {
         aria-hidden="true"
       >
         <DriftWatermark className="whitespace-nowrap text-center font-bold tracking-tight text-stone-200/45 text-[42px] sm:text-[84px] lg:text-[118px] leading-none">
-          ai agents · web dev · app dev · abroad study
+          ai agents · web dev · app dev · automation
         </DriftWatermark>
       </div>
 
       {/* Isolated 3D Carousel Client Island inside deterministic height container */}
-      <HeroCarouselClient />
-
-      {/* Minimal drag cue */}
-      <div className="mt-1 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-400">
-        <span className="h-1 w-1 rounded-full bg-[#FF5422]" />
-        Drag to spin
-        <span className="h-1 w-1 rounded-full bg-[#FF5422]" />
-      </div>
+      <HeroCarouselGate />
 
       {/* Server-rendered Primary H1, Brand Intro & Dual-Vertical CTAs */}
       <div className="container relative z-10 mx-auto mt-6 sm:mt-7 max-w-4xl px-5 sm:px-6 text-center">
@@ -69,13 +62,12 @@ export function Hero() {
           className="font-bold tracking-tight text-[#141210]"
           style={{ fontSize: "clamp(26px, 3.6vw, 44px)", lineHeight: 1.08 }}
         >
-          Technology Solutions.{" "}
-          <span className="text-[#FF5422]">Global Education Opportunities.</span>
+          Websites, Apps &amp;{" "}
+          <span className="text-[#FF5422]">AI Agents for your business.</span>
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600">
           dieVekter engineers custom websites, mobile apps, AI agents and business automation
-          for growing teams—alongside dedicated Study Abroad Consultancy for Germany and global
-          universities.
+          for growing teams in Kolhapur, Pune and across Maharashtra.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <TrackedLink
@@ -83,14 +75,14 @@ export function Hero() {
             track={{ kind: "service", slug: "all-services", sourcePage: "/" }}
             className="inline-flex items-center gap-2 rounded-full bg-[#FF5422] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#e8460e]"
           >
-            Explore Technology Services <ArrowUpRight className="h-4 w-4" />
-          </TrackedLink>
+            Explore Our Services <ArrowUpRight className="h-4 w-4" />
+          </TrackedLink> 
           <TrackedLink
-            href="/study-abroad"
-            track={{ kind: "study_abroad", destination: "/study-abroad", sourcePage: "/" }}
+            href="/projects"
+            track={{ kind: "service", slug: "projects", sourcePage: "/" }}
             className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#141210] transition-colors hover:border-[#FF5422] hover:text-[#FF5422]"
           >
-            Explore Study Abroad Consultancy <ArrowUpRight className="h-4 w-4" />
+            See Live Client Websites <ArrowUpRight className="h-4 w-4" />
           </TrackedLink>
         </div>
       </div>

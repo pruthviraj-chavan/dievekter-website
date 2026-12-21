@@ -36,10 +36,10 @@ const featuredSystems = [
     to: "/products",
   },
   {
-    tag: "App & Advisory",
-    title: "Custom Apps & Abroad Study Consultation",
-    desc: "End-to-end iOS/Android engineering paired with global admissions & visa consultation workflows.",
-    metrics: ["Cross-platform apps", "Global counselling"],
+    tag: "Mobile Apps",
+    title: "Custom iOS & Android Apps",
+    desc: "End-to-end cross-platform app engineering with reliable APIs, clean UX and store-ready releases.",
+    metrics: ["Cross-platform apps", "API-backed"],
     to: "/services/mobile-app-development",
   },
 ];

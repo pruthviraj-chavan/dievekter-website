@@ -18,15 +18,15 @@ export interface LocationPageProfile {
 export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfile> = {
   radhanagari: {
     slug: "radhanagari",
-    seoTitle: "Radhanagari Head Office — Software Engineering & Study Abroad Desk",
+    seoTitle: "Radhanagari Head Office — Software Engineering & AI Lab",
     seoDescription:
-      "Visit dieVekter Head Office on SH-179, Kolhapur-Radhanagari Rd (416212) for custom websites, mobile apps, AI agents, workflow automation & Study in Germany counselling.",
+      "Visit dieVekter Head Office on SH-179, Kolhapur-Radhanagari Rd (416212) for custom websites, mobile apps, AI agents, workflow automation.",
     heroHeading: "Software Engineering HQ & AI Lab in Radhanagari.",
     heroSummary:
-      "Headquartered along State Highway 179 (Kolhapur–Radhanagari Road, PIN 416212), our Udyam-registered main office anchors custom full-stack software, AI agents, and overseas student mentoring across southern Maharashtra.",
+      "Headquartered along State Highway 179 (Kolhapur–Radhanagari Road, PIN 416212), our Udyam-registered main office anchors custom full-stack software, AI agents, and automation for businesses across southern Maharashtra.",
     overviewParagraphs: [
       "DIEVEKTER operates its primary technical engineering studio, product R&D workspace, and central advisory administration right out of Radhanagari in Kolhapur district, Maharashtra. Established with verified Indian MSME registration (UDYAM-MH-15-0320983) and D-U-N-S recognition (312163123), the Radhanagari HQ houses our lead software engineers and AI architects serving businesses across Maharashtra, Pune, Mumbai, and international remote clients.",
-      "Alongside custom web platforms, React Native & Flutter applications, retail billing/inventory systems, and multilingual AI agents, our Radhanagari hub supports local engineering graduates, polytechnic diploma holders, and regional SME founders with structured workshops and Study in Germany guidance without forcing long-distance travel to metro cities.",
+      "Alongside custom web platforms, React Native & Flutter applications, retail billing/inventory systems, and multilingual AI agents, our Radhanagari hub supports local engineering graduates, polytechnic diploma holders, and regional SME founders with structured workshops without forcing long-distance travel to metro cities.",
     ],
     surroundingAreas: [
       "Radhanagari",
@@ -55,12 +55,6 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
           "Multilingual voice and WhatsApp assistants in Marathi, Hindi, and English paired with verified REST APIs and webhook workflows.",
         href: "/services/ai-agents",
       },
-      {
-        title: "Study in Germany & Overseas Counselling",
-        summary:
-          "Module matching, APS India documentation sequencing, uni-assist checklists, and honest shortlisting for engineering and IT graduates.",
-        href: "/study-abroad/germany",
-      },
     ],
     localHighlights: [
       {
@@ -76,7 +70,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
       {
         question: "Do I need an appointment before visiting the Radhanagari Head Office?",
         answer:
-          "Walk-in enquiries are welcome during Mon–Sat hours (09:30 AM – 07:00 PM IST), though booking a slot via /contact or +91 94048 95667 ensures our lead software architect or Study Abroad advisor is available uninterrupted.",
+          "Walk-in enquiries are welcome during Mon–Sat hours (09:30 AM – 07:00 PM IST), though booking a slot via /contact or +91 94048 95667 ensures our lead software architect is available uninterrupted.",
       },
       {
         question: "Does the Radhanagari office serve businesses in Pune, Mumbai, or outside India?",
@@ -87,15 +81,15 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
   },
   kolhapur: {
     slug: "kolhapur",
-    seoTitle: "Kolhapur Rajarampuri Office — Web, AI & Study Abroad Counselling",
+    seoTitle: "Kolhapur Rajarampuri Office — Web, AI & Software Studio",
     seoDescription:
-      "Visit dieVekter Kolhapur branch near Chitale Express, Sunlee Towers 3rd Floor, Rajarampuri 10th Lane (416008) for software consulting & Study in Germany guidance.",
-    heroHeading: "Software Studio & Study Abroad Desk in Rajarampuri, Kolhapur.",
+      "Visit dieVekter Kolhapur branch near Chitale Express, Sunlee Towers 3rd Floor, Rajarampuri 10th Lane (416008) for software consulting, websites & AI agents.",
+    heroHeading: "Software Studio in Rajarampuri, Kolhapur.",
     heroSummary:
-      "Positioned in the heart of Kolhapur's commercial and student corridor at Sunlee Towers, 3rd Floor, Rajarampuri 10th Lane (PIN 416008), serving local enterprises, retail founders, and Shivaji University & engineering aspirants.",
+      "Positioned in the heart of Kolhapur's commercial and student corridor at Sunlee Towers, 3rd Floor, Rajarampuri 10th Lane (PIN 416008), serving local enterprises, retail founders and growing businesses.",
     overviewParagraphs: [
-      "Our Kolhapur city office in Rajarampuri E Ward places face-to-face technical strategy and Study Abroad mentoring within walking distance of major coaching centers, banks, notary services, and engineering hostels. Local businesses across Kolhapur — from manufacturing units in Shiroli and Gokul Shirgaon MIDC to retail brands and service firms — meet our team here for custom websites, technical SEO, billing software, and WhatsApp CRM automation.",
-      "Several real platforms highlighted in our shipped portfolio serve Kolhapur audiences directly, including Jaihind Electricals, Mahaa Connect News, VFA Gym, and The Eventors. On the education side, B.E., B.Tech, BCA, and B.Sc students from across Kolhapur visit Rajarampuri for transcript reviews, Modified Bavarian Formula credit audits, APS checklists, and un-biased German public university shortlisting.",
+      "Our Kolhapur city office in Rajarampuri E Ward places face-to-face technical strategy sessions within walking distance of major coaching centers, banks, notary services, and engineering hostels. Local businesses across Kolhapur — from manufacturing units in Shiroli and Gokul Shirgaon MIDC to retail brands and service firms — meet our team here for custom websites, technical SEO, billing software, and WhatsApp CRM automation.",
+      "Several real platforms highlighted in our shipped portfolio serve Kolhapur audiences directly, including Jaihind Electricals, Mahaa Connect News, VFA Gym, and The Eventors.",
     ],
     surroundingAreas: [
       "Rajarampuri",
@@ -114,12 +108,6 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
     ],
     focusVerticals: [
       {
-        title: "Study in Germany & European Admissions Desk",
-        summary:
-          "Transcript reviews, SOP/Europass CV mentoring, uni-assist VPD checklists, Sperrkonto planning, and Type D visa file organization.",
-        href: "/study-abroad/germany",
-      },
-      {
         title: "Kolhapur Website Design & Technical Local SEO",
         summary:
           "Fast Next.js business websites, e-commerce catalogs with UPI checkout, Google Business alignment, and Multi-Branch schema engineering.",
@@ -137,10 +125,6 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
         title: "Proven Kolhapur Shipped Portfolio",
         note: "Explore live Kolhapur client launches such as Jaihind Electricals and Mahaa Connect News across mobile and desktop on our Projects showcase.",
       },
-      {
-        title: "Zero-Commission Study Abroad Shortlisting",
-        note: "Students receive transparent course-module alignment across German public Universitäten and Hochschulen rather than commission-driven lists.",
-      },
     ],
     faqs: [
       {
@@ -157,15 +141,15 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
   },
   phondaghat: {
     slug: "phondaghat",
-    seoTitle: "Phondaghat Branch — Konkan & Sindhudurg Tech & Study Abroad Center",
+    seoTitle: "Phondaghat Branch — Konkan & Sindhudurg Tech & Training Center",
     seoDescription:
-      "Visit dieVekter at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (416601) for websites, AI training workshops & Study Abroad guidance.",
-    heroHeading: "Technology Consulting & Student Guidance in Phondaghat.",
+      "Visit dieVekter at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (416601) for websites, AI training workshops & software consulting.",
+    heroHeading: "Technology Consulting & AI Training in Phondaghat.",
     heroSummary:
-      "Centrally situated at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (PIN 416601), connecting Konkan, Kankavli, and Sindhudurg students and local enterprises directly with global software engineering and higher education support.",
+      "Centrally situated at Gandhi Chowk near Lokmanya Multipurpose Bank, Patelwadi, Phondaghat (PIN 416601), connecting Konkan, Kankavli, and Sindhudurg students and local enterprises directly with global software engineering and AI training.",
     overviewParagraphs: [
-      "Our Phondaghat center bridges the Konkan–Kolhapur corridor across Sindhudurg district, ensuring local entrepreneurs, educational trusts, tourism operators, and college students do not have to relocate or depend on unreliable middlemen for modern web platforms or authentic international admissions counselling.",
-      "Deeply connected with the local academic and technical ecosystem — including web portals crafted for Phonda Education Society and Incite Computer Phondaghat — the Phondaghat branch provides in-person guidance for regional small businesses building digital storefronts, alongside workshops, internship onboarding, and Study Abroad document organization for students from Kankavli, Devgad, Malvan, Sawantwadi, and surrounding talukas.",
+      "Our Phondaghat center bridges the Konkan–Kolhapur corridor across Sindhudurg district, ensuring local entrepreneurs, educational trusts, tourism operators, and college students do not have to relocate or depend on unreliable middlemen for modern web platforms .",
+      "Deeply connected with the local academic and technical ecosystem — including web portals crafted for Phonda Education Society and Incite Computer Phondaghat — the Phondaghat branch provides in-person guidance for regional small businesses building digital storefronts, alongside workshops and internship onboarding for students from Kankavli, Devgad, Malvan, Sawantwadi, and surrounding talukas.",
     ],
     surroundingAreas: [
       "Phondaghat",
@@ -195,12 +179,6 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
           "Hands-on Python, TypeScript, and AI literacy workshops paired with real engineering project internships for Konkan students.",
         href: "/services/ai-training-workshops",
       },
-      {
-        title: "Study Abroad & Germany Document Organization",
-        summary:
-          "Help organizing academic transcripts, DigiLocker checks, APS readiness, and Europass CVs for Kankavli & Sindhudurg applicants.",
-        href: "/study-abroad/admission-assistance",
-      },
     ],
     localHighlights: [
       {
@@ -209,7 +187,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
       },
       {
         title: "Local In-Person Review Without Metro Markups",
-        note: "Sit face-to-face at Gandhi Chowk to review project prototypes or German visa checklists with direct follow-up via info@dievekter.com.",
+        note: "Sit face-to-face at Gandhi Chowk to review project prototypes with direct follow-up via info@dievekter.com.",
       },
     ],
     faqs: [
@@ -219,7 +197,7 @@ export const LOCATION_PROFILES: Record<OfficeLocation["slug"], LocationPageProfi
           "Our Phondaghat center at Gandhi Chowk operates Monday to Saturday, 10:00 AM to 06:30 PM IST. Call +91 94048 95667 or +91 86004 69912 before traveling from Kankavli or Devgad to reserve a dedicated slot.",
       },
       {
-        question: "Can students in Sindhudurg apply for dieVekter internships or Study Abroad mentoring from Phondaghat?",
+        question: "Can students in Sindhudurg apply for dieVekter internships from Phondaghat?",
         answer:
           "Yes — students can apply online at /internship or visit Phondaghat for guided workshops and hybrid project onboarding with our engineering team.",
       },

@@ -155,8 +155,8 @@ export function CookiePreferencesTrigger({ className }: { className?: string }) 
             <div>
               <p className="text-sm font-bold text-[#141210]">Functional Personalization</p>
               <p className="text-xs text-stone-600 mt-1">
-                Remembers local browser utility settings in Developer Toolkit and Study Abroad
-                preference filters.
+                Remembers local browser utility settings in Developer Toolkit
+                and filter preferences.
               </p>
             </div>
             <Switch

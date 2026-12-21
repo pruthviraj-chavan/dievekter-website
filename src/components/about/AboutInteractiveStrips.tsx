@@ -127,7 +127,7 @@ export function AboutHeroMedia() {
     <div className="relative overflow-hidden">
       <div className="pointer-events-none select-none overflow-hidden py-2" aria-hidden="true">
         <DriftWatermark className="whitespace-nowrap text-center font-bold tracking-tight text-stone-200/80 text-[52px] sm:text-[96px] lg:text-[138px] leading-none">
-          software, AI &amp; study abroad
+          software, AI &amp; automation
         </DriftWatermark>
       </div>
 

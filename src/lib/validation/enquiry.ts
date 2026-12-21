@@ -35,7 +35,7 @@ export const enquirySchema = z.object({
   message: z
     .string()
     .trim()
-    .min(5, "Please describe your project scope or study abroad goals")
+    .min(5, "Please describe your project scope")
     .max(3000, "Message exceeds 3,000 character limit"),
   companyWebsite: z.string().max(120).optional().default(""),
 });

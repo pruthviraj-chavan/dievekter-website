@@ -19,7 +19,6 @@ import {
 const TRACK_OPTIONS: Array<{ id: NewsletterInterest; label: string }> = [
   { id: "all", label: "All Topics" },
   { id: "technology", label: "Tech & AI" },
-  { id: "study_abroad", label: "Study in Germany" },
 ];
 
 export function NewsletterSignupForm({
@@ -149,7 +148,7 @@ export function NewsletterSignupForm({
               isDark ? "text-white" : "text-[#141210]",
             )}
           >
-            Engineering notes, AI playbooks &amp; Germany intake alerts.
+            Engineering notes, AI playbooks &amp; automation guides.
           </h3>
           <p
             className={cn(

@@ -39,11 +39,7 @@ export async function handleEnquirySubmission(request: NextRequest, sourceEndpoi
     }
 
     const verticalLabel =
-      vertical === "study_abroad"
-        ? "Study Abroad Consultancy"
-        : vertical === "technology"
-          ? "Technology Solutions"
-          : "General / Partnership";
+      vertical === "technology" ? "Technology Solutions" : "General / Partnership";
 
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
     const webhookPromise = webhookUrl

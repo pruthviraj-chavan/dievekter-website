@@ -85,11 +85,7 @@ export function BlogArchiveClient({
   }, [searchTerm, filteredPosts.length]);
 
   const newsletterInterest =
-    initialCategory === "study-in-germany" || initialCategory === "study-abroad"
-      ? "study_abroad"
-      : initialCategory
-        ? "technology"
-        : "all";
+    initialCategory ? "technology" : "all";
 
   return (
     <main id="main-content" tabIndex={-1} className="dv-dot-bg flex-grow pt-24 sm:pt-28 pb-20 sm:pb-24 focus:outline-none">
@@ -112,7 +108,7 @@ export function BlogArchiveClient({
                 <>
                   Notes from the studio
                   <br />
-                  on AI, software &amp; <span className="text-[#FF5422]">study abroad.</span>
+                  on AI, software &amp; <span className="text-[#FF5422]">automation.</span>
                 </>
               )}
             </h1>
@@ -120,7 +116,7 @@ export function BlogArchiveClient({
             <p className="mt-4 max-w-lg text-xs sm:text-sm leading-relaxed text-stone-500">
               {activeCategoryInfo
                 ? activeCategoryInfo.description
-                : "Practical engineering articles, technical SEO insights and verified Study in Germany & admissions checklists."}
+                : "Practical engineering articles, technical SEO insights and AI implementation guides."}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2" aria-label="Blog categories">
@@ -163,7 +159,7 @@ export function BlogArchiveClient({
 
         <div className="pointer-events-none select-none overflow-hidden pt-6" aria-hidden="true">
           <DriftWatermark className="whitespace-nowrap text-center font-bold tracking-tight text-stone-200/70 text-[46px] sm:text-[90px] lg:text-[134px] leading-none">
-            engineering, ai agents &amp; study in germany journal
+            engineering, ai agents &amp; automation journal
           </DriftWatermark>
         </div>
       </section>
@@ -176,7 +172,7 @@ export function BlogArchiveClient({
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search articles, Germany guide, AI..."
+              placeholder="Search articles, AI, websites, automation..."
               className="w-full rounded-full border border-stone-200 bg-white pl-10 pr-9 py-2.5 text-sm text-[#141210] placeholder:text-stone-400 focus:border-[#FF5422] focus:outline-none"
             />
             {searchTerm && (

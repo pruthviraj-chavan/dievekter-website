@@ -81,8 +81,7 @@ export function LocationsSection({
               <span className="text-[#FF5422]">Radhanagari, Kolhapur &amp; Phondaghat.</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-              Meet our software engineering team or book an in-person Study Abroad counselling session
-              at our head office or regional branches.
+              Meet our software engineering team in person at our head office or regional branches.
             </p>
           </div>
 

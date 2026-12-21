@@ -148,7 +148,7 @@ export function SiteFooter() {
               <CookiePreferencesTrigger />
             </div>
             <span className="text-stone-400 text-[11px]">
-              Technology Solutions &amp; Study Abroad Consultancy
+              Websites, Apps, AI Agents &amp; Automation
             </span>
           </div>
 

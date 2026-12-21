@@ -30,11 +30,6 @@ const VERTICAL_OPTIONS: Array<{
     helper: "Websites, Mobile Apps, Custom Software, AI Agents & Automation",
   },
   {
-    id: "study_abroad",
-    label: "Study Abroad Consultancy",
-    helper: "Study in Germany, University Shortlisting, Admissions & Visa Checklist",
-  },
-  {
     id: "general",
     label: "General / Partnership",
     helper: "Workshops, Internships or General Business Enquiries",
@@ -63,12 +58,8 @@ export function ContactEnquiryForm() {
     const params = new URLSearchParams(window.location.search);
     const brief = params.get("brief");
     const vParam = params.get("vertical");
-    if (vParam === "study-abroad" || vParam === "study_abroad") {
-      setVertical("study_abroad");
-    } else if (vParam === "technology") {
+    if (vParam === "technology") {
       setVertical("technology");
-    } else if (brief && /study abroad|germany|abroad study|visa/i.test(brief)) {
-      setVertical("study_abroad");
     }
     if (brief) {
       setFormData((prev) => ({ ...prev, message: brief }));
@@ -93,7 +84,7 @@ export function ContactEnquiryForm() {
     const parsed = enquirySchema.safeParse({
       ...formData,
       vertical,
-      category: vertical === "study_abroad" ? "study-abroad" : "general-consultation",
+      category: "general-consultation",
     });
 
     if (!parsed.success) {
@@ -164,7 +155,7 @@ export function ContactEnquiryForm() {
         WhatsApp handoff.
       </p>
 
-      <div className="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
         {VERTICAL_OPTIONS.map((opt) => {
           const selected = vertical === opt.id;
           return (
@@ -285,7 +276,7 @@ export function ContactEnquiryForm() {
 
         <div>
           <label htmlFor="message" className="block text-sm font-medium text-[#141210] mb-1.5">
-            Project Scope or Study Plan <span className="text-[#FF5422]">*</span>
+            Project Scope <span className="text-[#FF5422]">*</span>
           </label>
           <Textarea
             id="message"
@@ -293,9 +284,7 @@ export function ContactEnquiryForm() {
             value={formData.message}
             onChange={handleInputChange}
             placeholder={
-              vertical === "study_abroad"
-                ? "Share target intake, preferred country (e.g., Germany), Bachelor's/Master's track..."
-                : "Tell us about your website, app, AI agent or automation goal..."
+              "Tell us about your website, app, AI agent or automation goal..."
             }
             className="min-h-[130px] bg-stone-50/70 border-stone-200 focus-visible:ring-[#FF5422]"
             required

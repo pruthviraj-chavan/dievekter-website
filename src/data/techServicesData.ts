@@ -650,7 +650,7 @@ export const TECH_SERVICES_DATA: Record<TechServiceKey, ServiceDetailLayoutProps
       "Capture enquiries cleanly, route leads by vertical, trigger instant WhatsApp & email follow-ups, and track every stage without spreadsheet chaos.",
     overviewHeading: "Never lose a warm lead in an unread inbox or scattered WhatsApp thread",
     overviewBody:
-      "Whether handling software development briefs or Study Abroad counselling enquiries, speed and structure decide conversion. We build automated CRM pipelines tailored to your sales or student counselling stages.",
+      "Whether handling software development briefs or customer enquiries, speed and structure decide conversion. We build automated CRM pipelines tailored to your sales stages.",
     problemsSolved: [
       "Leads arriving across forms, Instagram DMs, calls and WhatsApp without central tracking",
       "Forgot follow-ups after an initial discovery call or counselling session",
@@ -699,11 +699,7 @@ export const TECH_SERVICES_DATA: Record<TechServiceKey, ServiceDetailLayoutProps
     ],
     processSteps: STANDARD_PROCESS,
     faqs: [
-      {
-        question: "Can CRM automation separate our Technology leads from Study Abroad student enquiries?",
-        answer:
-          "Yes — pipeline branching based on form intent and landing page tags routes each enquiry to the right team with separate follow-up checklists.",
-      },
+      
     ],
     relatedServices: [
       { label: "Business Process Automation", path: "/services/business-automation" },
