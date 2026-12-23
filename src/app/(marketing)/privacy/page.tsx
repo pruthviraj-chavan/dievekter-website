@@ -93,7 +93,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       metaTitle={TITLE}
       description={DESC}
-      lastUpdated="November 25, 2026"
+      lastUpdated="December 23, 2026"
       importantNote="The official language of all DIEVEKTER contracts and legal documents is English, which shall prevail in case of any translation. Our website and commercial services are intended for adults (18+);"
       toc={TOC}
     >
@@ -224,6 +224,11 @@ export default function PrivacyPage() {
             bound by confidentiality and security safeguards.
           </li>
           <li>
+            <strong>Advertising Providers:</strong> Blog articles load Google AdSense, so Google
+            receives technical data such as your IP address, browser type, and the page viewed. We
+            never send Google your enquiry or contact details for advertising.
+          </li>
+          <li>
             <strong>Legal &amp; Safety Obligations:</strong> Disclosures required to comply with
             valid legal process, prevent fraud/spam abuse, or enforce our{" "}
             <Link href="/terms" className="text-[#FF5422] underline">
@@ -251,8 +256,30 @@ export default function PrivacyPage() {
             Developer Toolkit and list filters.
           </li>
           <li>
-            <strong>Advertising Cookies:</strong> Currently <strong>none used</strong> on
-            www.dievekter.com.
+            <strong>Advertising Cookies:</strong> Blog articles may show ads served by Google
+            AdSense. Third-party vendors, including Google, use cookies to serve ads based on a
+            user&apos;s prior visits to this website or other websites, and Google&apos;s
+            advertising cookies enable it and its partners to do so. We ask Google to show
+            non-personalized ads, which may still use cookies for frequency capping, reporting, and
+            fraud prevention. You can opt out of personalized advertising in{" "}
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FF5422] underline"
+            >
+              Google Ads Settings
+            </a>{" "}
+            and read{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FF5422] underline"
+            >
+              how Google uses this information
+            </a>
+            .
           </li>
         </ul>
         <div className="pt-2">

@@ -190,6 +190,21 @@ async function main() {
       check(String(headers.location || "").endsWith(dest), `${src}: expected Location ending with ${dest}, got ${headers.location}`);
     }
 
+    // AdSense: verified site-wide, but the ad script and relaxed CSP stay on blog articles only
+    const adScript = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=";
+    const adsTxt = await requestRaw("/ads.txt");
+    const publisherId = adsTxt.body.match(/^google\.com, (pub-\d{16}), DIRECT, f08c47fec0942fa0$/m)?.[1];
+    check(adsTxt.status === 200 && Boolean(publisherId), "ads.txt invalid");
+    for (const path of ["/", "/services", "/contact", "/blog"]) {
+      const { headers, body } = await requestRaw(path);
+      check(body.includes(`name="google-adsense-account" content="ca-${publisherId}"`), `${path}: missing AdSense meta tag`);
+      check(!body.includes(adScript), `${path}: AdSense script must load on blog articles only`);
+      check(!headers["content-security-policy"].includes("'unsafe-eval'"), `${path}: relaxed CSP leaked outside blog pages`);
+    }
+    const adArticle = await requestRaw("/blog/vite-react-spa-vs-nextjs-app-router-seo-core-web-vitals");
+    check(adArticle.body.includes(`${adScript}ca-${publisherId}`), "blog article: missing AdSense script");
+    check(/script-src [^;]*https:(;| )/.test(adArticle.headers["content-security-policy"]), "blog article: CSP blocks AdSense");
+
     // Check sitemap & robots
     const robotsRes = await requestRaw("/robots.txt");
     check(

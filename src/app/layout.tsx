@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
 import Script from "next/script";
+import { ADSENSE_CLIENT_ID } from "@/config/ads";
 import { SITE_CONFIG, SITE_URL } from "@/config/site";
 import { getGaMeasurementId, getGtmContainerId } from "@/lib/analytics/gtag";
 import { AnalyticsRouteTracker } from "@/components/analytics/AnalyticsRouteTracker";
@@ -67,6 +68,7 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.defaultDescription,
     images: [SITE_CONFIG.defaultOgImage],
   },
+  other: { "google-adsense-account": ADSENSE_CLIENT_ID },
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
