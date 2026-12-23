@@ -300,6 +300,30 @@ export function buildServiceSchema({
   };
 }
 
+export function buildWebApplicationSchema({
+  name,
+  description,
+  path,
+  category,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  category: "BusinessApplication" | "DeveloperApplication";
+}) {
+  return {
+    "@type": "WebApplication",
+    name,
+    description,
+    url: toAbsoluteUrl(path),
+    applicationCategory: category,
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 export function buildFaqSchema(faqs: FaqSchemaItem[]) {
   if (!faqs.length) return null;
   return {
@@ -322,6 +346,7 @@ export function buildBlogPostingSchema({
   datePublished,
   dateModified,
   authorName,
+  authorIsTeam,
   image,
   section,
 }: {
@@ -331,6 +356,7 @@ export function buildBlogPostingSchema({
   datePublished: string;
   dateModified?: string;
   authorName: string;
+  authorIsTeam?: boolean;
   image?: string;
   section?: string;
 }) {
@@ -353,10 +379,7 @@ export function buildBlogPostingSchema({
     dateModified: dateModified || datePublished,
     inLanguage: "en-IN",
     ...(section ? { articleSection: section } : {}),
-    author: {
-      "@type": "Person",
-      name: authorName,
-    },
+    author: authorIsTeam ? { "@id": ORG_ID } : { "@type": "Person", name: authorName },
     publisher: {
       "@id": ORG_ID,
     },

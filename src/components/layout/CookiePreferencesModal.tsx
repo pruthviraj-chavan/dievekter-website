@@ -110,8 +110,8 @@ export function CookiePreferencesTrigger({ className }: { className?: string }) 
           <DialogDescription className="text-stone-600 text-xs sm:text-sm leading-relaxed">
             Manage how DIEVEKTER (dieVekter) uses browser storage and aggregate analytics on{" "}
             <span className="font-medium text-[#141210]">www.dievekter.com</span>. We do not sell
-            personal information. Blog articles may show Google ads, which we request as
-            non-personalized. Read our{" "}
+            personal information. Blog articles and free tools may show Google ads, which we
+            request as non-personalized. Read our{" "}
             <Link
               href="/privacy"
               onClick={() => setOpen(false)}

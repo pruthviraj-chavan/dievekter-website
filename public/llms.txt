@@ -12,9 +12,25 @@ Services:
 - [Homepage](https://www.dievekter.com/): Main studio overview across services, shipped projects, and regional offices
 - [Technology Services Hub](https://www.dievekter.com/services): Full service directory covering web development, mobile apps, AI agents, automation, APIs, and technical SEO
 - [Shipped Client Projects](https://www.dievekter.com/projects): Live web platforms built by dieVekter including Bhrigu Tech, New Door Properties, The Eventors, Jaihind Electricals, Mahaa Connect News, VFA Gym, Phonda Education Society, and Incite Computer
-- [Editorial Journal & Guides](https://www.dievekter.com/blog): 23 in-depth engineering, AI, SEO and automation guides
+- [Editorial Journal & Guides](https://www.dievekter.com/blog): Guides on websites, apps, AI, automation, WhatsApp API pricing and GST billing
 - [About DIEVEKTER](https://www.dievekter.com/about): Leadership team, verified credentials, and engineering background
 - [Contact & Enquiry](https://www.dievekter.com/contact): Direct enquiry enquiry intake for websites, apps, AI agents and automation
+
+## Free Tools
+
+- [All free tools](https://www.dievekter.com/tools): No sign-up; input is processed in the browser
+- [GST Calculator](https://www.dievekter.com/tools/gst-calculator): Add or remove GST with the CGST, SGST and IGST split
+- [GST Invoice Generator](https://www.dievekter.com/tools/gst-invoice-generator): Tax invoice as a PDF, with a UPI QR code
+- [UPI QR Code Generator](https://www.dievekter.com/tools/upi-qr-code-generator): QR code with an optional fixed amount
+- [WhatsApp API Cost Calculator](https://www.dievekter.com/tools/whatsapp-api-cost-calculator): Monthly cost with Meta's India rates
+- [Payment Gateway Charges Calculator](https://www.dievekter.com/tools/payment-gateway-charges-calculator): Fees, GST and settlement amount
+- [JSON Formatter](https://www.dievekter.com/tools/json-formatter): Format and validate JSON without changing its values
+
+## Pricing and Billing Guides
+
+- [WhatsApp Business API pricing in India](https://www.dievekter.com/blog/whatsapp-business-api-pricing-india): Meta's rates, free messages and worked examples
+- [Website development cost in India](https://www.dievekter.com/blog/website-development-cost-india): Published price ranges and how to compare quotes
+- [GST invoice format and rules](https://www.dievekter.com/blog/gst-invoice-format-rules-india): What every GST bill must contain
 
 ## Office Locations
 

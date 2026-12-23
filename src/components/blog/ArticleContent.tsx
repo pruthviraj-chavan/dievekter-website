@@ -1,5 +1,6 @@
 import { Fragment } from "react";
-import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { PageLink } from "@/components/ads/PageLink";
 
 export interface ArticleHeading {
   id: string;
@@ -29,14 +30,14 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
     if (token.startsWith("**") && token.endsWith("**")) {
       tokens.push(
         <strong key={`${match.index}-b`} className="font-semibold text-[#141210]">
-          {token.slice(2, -2)}
+          {renderInlineMarkdown(token.slice(2, -2))}
         </strong>,
       );
     } else if (token.startsWith("`") && token.endsWith("`")) {
       tokens.push(
         <code
           key={`${match.index}-c`}
-          className="rounded-md bg-[#FFF4F0] px-1.5 py-0.5 font-mono text-[0.88em] text-[#C83B12] border border-[#FBE0D4]"
+          className="break-words rounded-md bg-[#FFF4F0] px-1.5 py-0.5 font-mono text-[0.88em] text-[#C83B12] border border-[#FBE0D4]"
         >
           {token.slice(1, -1)}
         </code>,
@@ -47,13 +48,13 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
         const [, label, href] = linkMatch;
         if (href.startsWith("/")) {
           tokens.push(
-            <Link
+            <PageLink
               key={`${match.index}-l`}
               href={href}
               className="font-medium text-[#FF5422] underline underline-offset-4 hover:text-[#e8460e]"
             >
               {label}
-            </Link>,
+            </PageLink>,
           );
         } else {
           tokens.push(
@@ -192,13 +193,18 @@ export function ArticleContent({
         key={`${keyPrefix}-tbl`}
         className="my-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-xs"
       >
-        <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+        <table
+          className={cn(
+            "w-full border-collapse text-left text-sm",
+            header.length > 3 && "min-w-[520px]",
+          )}
+        >
           <thead>
             <tr className="border-b border-stone-200 bg-[#FFF8F5]">
               {header.map((cell, idx) => (
                 <th
                   key={idx}
-                  className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#141210]"
+                  className="px-3 py-3 sm:px-4 text-xs font-bold uppercase tracking-wider text-[#141210]"
                 >
                   {renderInlineMarkdown(cell)}
                 </th>
@@ -209,7 +215,7 @@ export function ArticleContent({
             {bodyRows.map((row, rIdx) => (
               <tr key={rIdx} className="hover:bg-stone-50/70">
                 {row.map((cell, cIdx) => (
-                  <td key={cIdx} className="px-4 py-3 align-top leading-relaxed text-stone-700">
+                  <td key={cIdx} className="px-3 py-3 align-top leading-relaxed text-stone-700 sm:px-4">
                     {renderInlineMarkdown(cell)}
                   </td>
                 ))}
@@ -323,5 +329,5 @@ export function ArticleContent({
 
   flushAll("end");
 
-  return <div className="space-y-1">{blocks}</div>;
+  return <div className="[&>:first-child]:mt-0">{blocks}</div>;
 }

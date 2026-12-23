@@ -6,8 +6,10 @@ Publisher ID: `ca-pub-7052211228897101` (`src/config/ads.ts` and `public/ads.txt
 | --- | --- |
 | `google-adsense-account` meta tag (`src/app/layout.tsx`) | Every page |
 | `/ads.txt` (`public/ads.txt`) | Site root |
-| AdSense script and ad unit (`src/app/(marketing)/blog/[slug]/page.tsx`) | Blog articles only |
-| Relaxed Content Security Policy (`next.config.ts`) | `/blog/:slug` only |
+| AdSense script and ad unit (`src/components/ads/`) | Blog articles and `/tools/<tool>` pages |
+| Relaxed Content Security Policy (`next.config.ts`) | The same pages |
+
+A tool with `ads: false` in `src/data/tools.ts` loads no ad code and keeps the strict policy. Use it wherever visitors paste secrets, as on the JWT decoder.
 
 ## Owner steps
 
@@ -23,4 +25,4 @@ Never click your own ads.
 
 - No ad unit is rendered until `NEXT_PUBLIC_ADSENSE_BLOG_SLOT_ID` is set.
 - Ads are requested as non-personalized. Switching to personalized ads needs a consent choice first, plus changes to the Privacy Policy and Cookie Preferences text.
-- `BlogCard` uses a plain link so that articles open with a full page load. A client-side navigation would keep the previous page's strict policy, which blocks ads.
+- Links to articles and tools use `PageLink`, which does a full page load. A client-side navigation would keep the previous page's policy, so ads could be blocked, or ad code could stay active on a page without ads.

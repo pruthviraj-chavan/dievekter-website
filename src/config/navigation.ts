@@ -11,6 +11,7 @@ export const PRIMARY_NAV = [
     href: "/projects",
     prefixes: ["/projects", "/portfolio", "/products"],
   },
+  { name: "Free Tools", href: "/tools", prefixes: ["/tools", "/development-kit"] },
   { name: "Blog", href: "/blog", prefixes: ["/blog"] },
   { name: "Contact", href: "/contact" },
 ] as const;
@@ -69,6 +70,18 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
+    heading: "Free Tools",
+    links: [
+      { name: "All Free Tools", href: "/tools" },
+      { name: "GST Calculator", href: "/tools/gst-calculator" },
+      { name: "GST Invoice Generator", href: "/tools/gst-invoice-generator" },
+      { name: "UPI QR Code Generator", href: "/tools/upi-qr-code-generator" },
+      { name: "WhatsApp Link Generator", href: "/tools/whatsapp-link-generator" },
+      { name: "JSON Formatter", href: "/tools/json-formatter" },
+      { name: "Developer Kit", href: "/development-kit" },
+    ],
+  },
+  {
     heading: "Legal & Compliance",
     links: [
       { name: "Privacy Policy", href: "/privacy" },
@@ -76,7 +89,6 @@ export const FOOTER_COLUMNS = [
       { name: "Terms of Service", href: "/terms" },
       { name: "Support Policy", href: "/support-policy" },
       { name: "Acceptable Use Policy", href: "/acceptable-use" },
-      { name: "Developer Kit", href: "/development-kit" },
     ],
   },
 ] as const;

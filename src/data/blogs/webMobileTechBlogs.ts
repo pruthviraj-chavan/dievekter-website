@@ -32,7 +32,6 @@ Review shipped examples across industries — including **Bhrigu Tech**, **New D
     author: { name: "Pruthviraj Chavan" },
     date: "October 10, 2026",
     updatedDate: "November 25, 2026",
-    readTime: "6 min read",
     tags: ["Website Development", "Next.js", "Technical SEO", "Web Performance", "Kolhapur"],
     coverImage:
       "/images/blog/custom-react-websites-vs-templates-technical-seo-indian-businesses.jpg",
@@ -76,7 +75,6 @@ Explore our [Web Engineering Stack](/services/website-development) and [Technica
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 24, 2026",
-    readTime: "7 min read",
     tags: ["Next.js", "Vite Migration", "Technical SEO", "App Router", "Engineering"],
     coverImage: "/images/blog/vite-react-spa-vs-nextjs-app-router-seo-core-web-vitals.jpg",
     relatedPosts: [14, 16, 23],
@@ -119,7 +117,6 @@ Audit or strengthen your organic footprint with our [Technical SEO Optimization 
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 19, 2026",
-    readTime: "7 min read",
     tags: ["Local SEO", "Technical SEO", "Kolhapur", "Schema.org", "GEO"],
     coverImage:
       "/images/blog/technical-seo-local-search-blueprint-kolhapur-pune-maharashtra.jpg",
@@ -158,7 +155,6 @@ For leaner catalog budgets or editorial content-first merchants, lightweight [Wo
     `,
     author: { name: "Zaid Nandaniwala" },
     date: "November 15, 2026",
-    readTime: "6 min read",
     tags: ["E-commerce", "UPI Checkout", "Razorpay", "Web Performance", "India"],
     coverImage:
       "/images/blog/high-converting-ecommerce-storefronts-india-upi-checkout-speed.jpg",
@@ -198,7 +194,6 @@ Both Google Play Console and Apple App Store impose strict privacy manifest disc
     `,
     author: { name: "Zaid Nandaniwala" },
     date: "November 13, 2026",
-    readTime: "6 min read",
     tags: ["Mobile App Development", "React Native", "Flutter", "Android", "iOS"],
     coverImage: "/images/blog/react-native-vs-flutter-2026-indian-startup-sme-apps.jpg",
     relatedPosts: [19, 15, 23],
@@ -233,7 +228,6 @@ Explore field-tested engineering across our [Mobile App Development](/services/m
     `,
     author: { name: "Zaid Nandaniwala" },
     date: "November 11, 2026",
-    readTime: "5 min read",
     tags: ["Offline Apps", "Android Engineering", "Field Sync", "Idempotency", "Mobile UX"],
     coverImage:
       "/images/blog/offline-resilient-android-apps-real-time-billing-field-sync.jpg",
@@ -266,7 +260,6 @@ Learn how our engineering team designs reliable bridges via [API Development & I
     `,
     author: { name: "Akash Sakhare" },
     date: "November 08, 2026",
-    readTime: "6 min read",
     tags: ["API Integration", "Webhooks", "Backend Security", "Cloud Solutions", "Technology"],
     coverImage:
       "/images/blog/custom-api-integrations-webhook-security-billing-crm-portals.jpg",
@@ -301,7 +294,6 @@ Inspect live outcomes in our [Studio Projects Portfolio](/projects), test engine
     `,
     author: { name: "Pruthviraj Chavan" },
     date: "November 05, 2026",
-    readTime: "6 min read",
     tags: ["UI/UX Design", "Software Engineering", "Product Sprint", "Portfolio", "dieVekter"],
     coverImage:
       "/images/blog/wireframe-to-deployed-product-dievekter-ui-ux-engineering-sprint.jpg",

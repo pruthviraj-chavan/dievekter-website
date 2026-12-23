@@ -1,5 +1,6 @@
 import { AI_AUTOMATION_BLOGS } from "@/data/blogs/aiAutomationBlogs";
 import { WEB_MOBILE_TECH_BLOGS } from "@/data/blogs/webMobileTechBlogs";
+import { COST_AND_BILLING_GUIDES } from "@/data/blogs/costAndBillingGuides";
 
 export type BlogCategorySlug =
   | "technology"
@@ -60,10 +61,11 @@ export interface BlogPost {
   author: {
     name: string;
     avatar?: string;
+    /** The company signs the article, not one person */
+    isTeam?: boolean;
   };
   date: string;
   updatedDate?: string;
-  readTime: string;
   tags: string[];
   coverImage: string;
   relatedPosts?: number[];
@@ -89,6 +91,11 @@ export function inferBlogCategory(post: BlogPost): BlogCategorySlug {
   return "technology";
 }
 
+/** Reading time at 220 words a minute, from the article text. */
+export function getReadTime({ content }: Pick<BlogPost, "content">): string {
+  return `${Math.max(1, Math.round(content.trim().split(/\s+/).length / 220))} min read`;
+}
+
 export function toIsoDateString(humanDate: string): string {
   const parsed = Date.parse(humanDate);
   if (Number.isNaN(parsed)) return "2026-11-25";
@@ -98,6 +105,7 @@ export function toIsoDateString(humanDate: string): string {
 export const blogData: BlogPost[] = [
   ...AI_AUTOMATION_BLOGS,
   ...WEB_MOBILE_TECH_BLOGS,
+  ...COST_AND_BILLING_GUIDES,
 ].sort((a, b) => {
   const tA = Date.parse(a.updatedDate || a.date) || 0;
   const tB = Date.parse(b.updatedDate || b.date) || 0;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageLink } from "@/components/ads/PageLink";
 import { ArrowUpRight } from "lucide-react";
 import { FOOTER_COLUMNS, FOOTER_LEGAL_LINKS, SOCIAL_LINKS } from "@/config/navigation";
 import { OFFICE_LOCATIONS, SITE_CONFIG } from "@/config/site";
@@ -105,12 +106,12 @@ export function SiteFooter() {
                 <ul className="space-y-2">
                   {col.links.map((item) => (
                     <li key={item.href}>
-                      <Link
+                      <PageLink
                         href={item.href}
                         className="text-stone-300 hover:text-white transition-colors"
                       >
                         {item.name}
-                      </Link>
+                      </PageLink>
                     </li>
                   ))}
                 </ul>

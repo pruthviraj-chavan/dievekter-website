@@ -38,23 +38,19 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PageLink } from "@/components/ads/PageLink";
 import { ToolDialog } from "@/components/devkit/ToolDialog";
-import { JsonFormatterTool } from "@/components/devkit/tools/JsonFormatterTool";
-import { UuidGeneratorTool } from "@/components/devkit/tools/UuidGeneratorTool";
 import { Base64Tool } from "@/components/devkit/tools/Base64Tool";
 import { HashGeneratorTool } from "@/components/devkit/tools/HashGeneratorTool";
-import { JwtDecoderTool } from "@/components/devkit/tools/JwtDecoderTool";
 import { RegexTesterTool } from "@/components/devkit/tools/RegexTesterTool";
 import { TimestampTool } from "@/components/devkit/tools/TimestampTool";
 import { PasswordGeneratorTool } from "@/components/devkit/tools/PasswordGeneratorTool";
 import { JsonValidatorTool } from "@/components/devkit/tools/JsonValidatorTool";
 import { YamlJsonTool } from "@/components/devkit/tools/YamlJsonTool";
 import { TextDiffTool } from "@/components/devkit/tools/TextDiffTool";
-import { SqlFormatterTool } from "@/components/devkit/tools/SqlFormatterTool";
 import { CurlBuilderTool } from "@/components/devkit/tools/CurlBuilderTool";
 import { ChmodCalculatorTool } from "@/components/devkit/tools/ChmodCalculatorTool";
 import { CronParserTool } from "@/components/devkit/tools/CronParserTool";
-import { CidrCalculatorTool } from "@/components/devkit/tools/CidrCalculatorTool";
 import { UrlEncoderTool } from "@/components/devkit/tools/UrlEncoderTool";
 import { LruCacheSimulator } from "@/components/devkit/tools/LruCacheSimulator";
 import { LoadBalancerSimulator } from "@/components/devkit/tools/LoadBalancerSimulator";
@@ -83,25 +79,27 @@ interface Tool {
   icon: React.ElementType;
   category: string;
   component?: React.ComponentType;
+  /** Opens this page instead of a dialog */
+  href?: string;
 }
 
 const tools: Tool[] = [
-  { id: "json-formatter", name: "JSON Formatter", description: "Format, validate & minify JSON", icon: Braces, category: "Popular Tools", component: JsonFormatterTool },
-  { id: "uuid-generator", name: "UUID Generator", description: "Generate v4 UUIDs instantly", icon: Fingerprint, category: "Popular Tools", component: UuidGeneratorTool },
+  { id: "json-formatter", name: "JSON Formatter", description: "Format, validate & minify JSON", icon: Braces, category: "Popular Tools", href: "/tools/json-formatter" },
+  { id: "uuid-generator", name: "UUID Generator", description: "Generate v4 & v7 UUIDs in bulk", icon: Fingerprint, category: "Popular Tools", href: "/tools/uuid-generator" },
   { id: "base64", name: "Base64 Encoder", description: "Encode & decode Base64 strings", icon: Binary, category: "Popular Tools", component: Base64Tool },
   { id: "hash-generator", name: "Hash Generator", description: "SHA-1, SHA-256, SHA-512 hashes", icon: Hash, category: "Popular Tools", component: HashGeneratorTool },
-  { id: "jwt-decoder", name: "JWT Decoder", description: "Decode JWT header & payload", icon: KeyRound, category: "Popular Tools", component: JwtDecoderTool },
+  { id: "jwt-decoder", name: "JWT Decoder", description: "Decode JWT header & payload", icon: KeyRound, category: "Popular Tools", href: "/tools/jwt-decoder" },
   { id: "regex-tester", name: "Regex Tester", description: "Live regex matching & testing", icon: Regex, category: "Popular Tools", component: RegexTesterTool },
   { id: "timestamp", name: "Timestamp Converter", description: "Unix ↔ human-readable dates", icon: Clock, category: "Popular Tools", component: TimestampTool },
   { id: "password", name: "Password Generator", description: "Secure password with options", icon: Lock, category: "Popular Tools", component: PasswordGeneratorTool },
   { id: "json-validator", name: "JSON Validator", description: "Validate JSON with error details", icon: FileJson, category: "Data Tools", component: JsonValidatorTool },
   { id: "yaml-json", name: "YAML ↔ JSON", description: "Convert between YAML and JSON", icon: GitCompare, category: "Data Tools", component: YamlJsonTool },
   { id: "text-diff", name: "Text Diff", description: "Compare two texts side by side", icon: GitCompare, category: "Data Tools", component: TextDiffTool },
-  { id: "sql-formatter", name: "SQL Formatter", description: "Format & beautify SQL queries", icon: Database, category: "Data Tools", component: SqlFormatterTool },
+  { id: "sql-formatter", name: "SQL Formatter", description: "Format & beautify SQL queries", icon: Database, category: "Data Tools", href: "/tools/sql-formatter" },
   { id: "curl-builder", name: "cURL Builder", description: "Build cURL commands visually", icon: Terminal, category: "Developer Tools", component: CurlBuilderTool },
   { id: "chmod-calc", name: "Chmod Calculator", description: "Unix permission calculator", icon: Calculator, category: "Developer Tools", component: ChmodCalculatorTool },
   { id: "cron-parser", name: "Cron Parser", description: "Parse & explain cron expressions", icon: Clock, category: "Developer Tools", component: CronParserTool },
-  { id: "cidr-calc", name: "CIDR Calculator", description: "Calculate IP ranges from CIDR", icon: Wifi, category: "Network Tools", component: CidrCalculatorTool },
+  { id: "cidr-calc", name: "CIDR Calculator", description: "Calculate IP ranges from CIDR", icon: Wifi, category: "Network Tools", href: "/tools/cidr-calculator" },
   { id: "dns-resolution", name: "DNS Resolution Viz", description: "Step-by-step DNS resolution", icon: Globe, category: "Network Tools", component: DnsResolutionVisualizer },
   { id: "cdn-routing", name: "CDN Edge Routing", description: "Simulate CDN cache hit/miss", icon: Radio, category: "Network Tools", component: CdnRoutingSimulator },
   { id: "url-encoder", name: "URL Encoder", description: "Encode & decode URLs", icon: Shield, category: "Security Tools", component: UrlEncoderTool },
@@ -232,29 +230,41 @@ export function DevelopmentKitClient() {
             <div key={catName}>
               <h2 className="text-lg font-bold text-[#141210] mb-4">{catName}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                {catTools.map((tool, i) => (
-                  <motion.button
-                    key={tool.id}
-                    type="button"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, delay: i * 0.02 }}
-                    onClick={() => (tool.component ? setActiveTool(tool) : null)}
-                    className="group relative bg-white border border-[#FBE0D4] rounded-2xl p-4 text-left transition-all duration-200 hover:border-[#FF5422] hover:shadow-md"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-[#FFF4F0] text-[#FF5422] shrink-0 group-hover:bg-[#FF5422] group-hover:text-white transition-colors">
+                {catTools.map((tool, i) => {
+                  const content = (
+                    <span className="flex items-start gap-3">
+                      <span className="p-2.5 rounded-xl bg-[#FFF4F0] text-[#FF5422] shrink-0 group-hover:bg-[#FF5422] group-hover:text-white transition-colors">
                         <tool.icon className="h-5 w-5" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-[#141210] truncate">{tool.name}</h3>
-                        <p className="text-xs text-stone-500 mt-0.5 line-clamp-2">
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-bold text-[#141210] truncate">{tool.name}</span>
+                        <span className="block text-xs text-stone-500 mt-0.5 line-clamp-2">
                           {tool.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.button>
-                ))}
+                        </span>
+                      </span>
+                    </span>
+                  );
+                  const className =
+                    "group relative block h-full w-full bg-white border border-[#FBE0D4] rounded-2xl p-4 text-left transition-all duration-200 hover:border-[#FF5422] hover:shadow-md";
+                  return (
+                    <motion.div
+                      key={tool.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: i * 0.02 }}
+                    >
+                      {tool.href ? (
+                        <PageLink href={tool.href} className={className}>
+                          {content}
+                        </PageLink>
+                      ) : (
+                        <button type="button" onClick={() => setActiveTool(tool)} className={className}>
+                          {content}
+                        </button>
+                      )}
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           ))}

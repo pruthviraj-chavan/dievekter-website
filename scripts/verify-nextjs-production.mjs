@@ -35,7 +35,7 @@ function requestRaw(path) {
 }
 
 async function main() {
-  const server = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
+  const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
     stdio: ["ignore", "pipe", "pipe"],
     env: { ...process.env, NODE_ENV: "production" },
   });
@@ -72,6 +72,10 @@ async function main() {
       { path: "/mr/website-whatsapp", noindex: false },
       { path: "/blog/agentic-ai-vs-standard-chatbots-production-workflows-india", noindex: false },
       { path: "/blog/vite-react-spa-vs-nextjs-app-router-seo-core-web-vitals", noindex: false },
+      { path: "/blog/whatsapp-business-api-pricing-india", noindex: false },
+      { path: "/blog/website-development-cost-india", noindex: false },
+      { path: "/blog/gst-invoice-format-rules-india", noindex: false },
+      { path: "/tools", noindex: false },
       { path: "/contact", noindex: false },
       { path: "/locations", noindex: false },
       { path: "/locations/radhanagari", noindex: false },
@@ -89,6 +93,11 @@ async function main() {
       { path: "/fun", noindex: true },
       { path: "/services/refer", noindex: true },
     ];
+
+    const { body: sitemapXml } = await requestRaw("/sitemap.xml");
+    const toolPaths = [...sitemapXml.matchAll(/<loc>https:\/\/www\.dievekter\.com(\/tools\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+    check(toolPaths.length > 0, "sitemap.xml: no tool pages");
+    routesToCheck.push(...toolPaths.map((path) => ({ path, noindex: false })));
 
     const seenTitles = new Map();
 
@@ -153,7 +162,7 @@ async function main() {
     }
 
     // Check 404 routes return real 404
-    for (const badPath of ["/this-route-does-not-exist-404", "/blog/nonexistent-article-xyz"]) {
+    for (const badPath of ["/this-route-does-not-exist-404", "/blog/nonexistent-article-xyz", "/tools/nonexistent-tool"]) {
       const { status } = await requestRaw(badPath);
       check(status === 404, `${badPath}: expected HTTP 404, got ${status}`);
     }
@@ -190,20 +199,25 @@ async function main() {
       check(String(headers.location || "").endsWith(dest), `${src}: expected Location ending with ${dest}, got ${headers.location}`);
     }
 
-    // AdSense: verified site-wide, but the ad script and relaxed CSP stay on blog articles only
+    // AdSense: verified site-wide, but the ad script and relaxed CSP stay on articles and tools
     const adScript = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=";
     const adsTxt = await requestRaw("/ads.txt");
     const publisherId = adsTxt.body.match(/^google\.com, (pub-\d{16}), DIRECT, f08c47fec0942fa0$/m)?.[1];
     check(adsTxt.status === 200 && Boolean(publisherId), "ads.txt invalid");
-    for (const path of ["/", "/services", "/contact", "/blog"]) {
+    for (const path of ["/", "/services", "/contact", "/blog", "/tools", "/tools/jwt-decoder"]) {
       const { headers, body } = await requestRaw(path);
       check(body.includes(`name="google-adsense-account" content="ca-${publisherId}"`), `${path}: missing AdSense meta tag`);
-      check(!body.includes(adScript), `${path}: AdSense script must load on blog articles only`);
-      check(!headers["content-security-policy"].includes("'unsafe-eval'"), `${path}: relaxed CSP leaked outside blog pages`);
+      check(!body.includes(adScript), `${path}: AdSense script must not load here`);
+      check(!headers["content-security-policy"].includes("'unsafe-eval'"), `${path}: relaxed CSP leaked to a page without ads`);
     }
-    const adArticle = await requestRaw("/blog/vite-react-spa-vs-nextjs-app-router-seo-core-web-vitals");
-    check(adArticle.body.includes(`${adScript}ca-${publisherId}`), "blog article: missing AdSense script");
-    check(/script-src [^;]*https:(;| )/.test(adArticle.headers["content-security-policy"]), "blog article: CSP blocks AdSense");
+    for (const path of [
+      "/blog/vite-react-spa-vs-nextjs-app-router-seo-core-web-vitals",
+      ...toolPaths.filter((path) => path !== "/tools/jwt-decoder"),
+    ]) {
+      const { headers, body } = await requestRaw(path);
+      check(body.includes(`${adScript}ca-${publisherId}`), `${path}: missing AdSense script`);
+      check(/script-src [^;]*https:(;| )/.test(headers["content-security-policy"]), `${path}: CSP blocks AdSense`);
+    }
 
     // Check sitemap & robots
     const robotsRes = await requestRaw("/robots.txt");
@@ -363,7 +377,7 @@ async function main() {
       process.exitCode = 1;
     } else {
       console.log(
-        `ALL CHECKS PASSED: ${routesToCheck.length} HTML SSR routes, 2x 404 checks, ${redirectPairs.length} redirects, robots.txt, sitemap.xml, and /api/{contact,enquiry}.`,
+        `ALL CHECKS PASSED: ${routesToCheck.length} HTML SSR routes, 3x 404 checks, ${redirectPairs.length} redirects, robots.txt, sitemap.xml, and /api/{contact,enquiry}.`,
       );
     }
   } finally {
