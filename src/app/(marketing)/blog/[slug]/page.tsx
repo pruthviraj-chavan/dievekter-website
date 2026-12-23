@@ -15,7 +15,9 @@ import {
 } from "lucide-react";
 import { SiteNav } from "@/components/dv/SiteNav";
 import { SiteFooter } from "@/components/dv/SiteFooter";
-import { BlogAd } from "@/components/blog/BlogAd";
+import { AdSenseScript } from "@/components/ads/AdSenseScript";
+import { AdUnit } from "@/components/ads/AdUnit";
+import { PageLink } from "@/components/ads/PageLink";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogArchiveClient } from "@/components/blog/BlogArchiveClient";
 import { ArticleContent, extractArticleHeadings } from "@/components/blog/ArticleContent";
@@ -27,11 +29,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { ADSENSE_BLOG_SLOT_ID, ADSENSE_CLIENT_ID } from "@/config/ads";
+import { ADSENSE_BLOG_SLOT_ID } from "@/config/ads";
 import {
   BLOG_CATEGORIES,
   type BlogCategorySlug,
   blogData,
+  getReadTime,
   inferBlogCategory,
   toIsoDateString,
 } from "@/lib/blog-data";
@@ -178,18 +181,7 @@ export default async function BlogSlugPage({
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-white text-[#141210]">
-      {/* AdSense loads on articles only. Ads are requested as non-personalized, matching the
-          denied ad consent defaults in the root layout and the Privacy Policy. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: "(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;",
-        }}
-      />
-      <script
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-        crossOrigin="anonymous"
-      />
+      <AdSenseScript />
       <JsonLd
         nodes={[
           buildWebPageSchema({
@@ -212,6 +204,7 @@ export default async function BlogSlugPage({
             datePublished: publishedIso,
             dateModified: modifiedIso,
             authorName: post.author.name,
+            authorIsTeam: post.author.isTeam,
             image: post.coverImage,
             section: categoryInfo?.label,
           }),
@@ -297,7 +290,7 @@ export default async function BlogSlugPage({
               </span>
               <span className="flex items-center">
                 <Clock className="h-4 w-4 mr-2 text-[#FF5422]" />
-                {post.readTime}
+                {getReadTime(post)}
               </span>
             </div>
           </div>
@@ -347,12 +340,12 @@ export default async function BlogSlugPage({
                   <ArticleContent content={post.content} articleTitle={post.title} />
                 </article>
 
-                {ADSENSE_BLOG_SLOT_ID && <BlogAd key={post.slug} slotId={ADSENSE_BLOG_SLOT_ID} />}
+                {ADSENSE_BLOG_SLOT_ID && <AdUnit key={post.slug} slotId={ADSENSE_BLOG_SLOT_ID} />}
 
                 {post.officialReferences && post.officialReferences.length > 0 && (
                   <div className="mt-8 rounded-2xl border border-stone-200 bg-stone-50 p-6">
                     <h2 className="text-base font-bold text-[#141210] mb-3">
-                      Official Verification Links
+                      Sources and Official Links
                     </h2>
                     <div className="flex flex-wrap gap-2.5">
                       {post.officialReferences.map((ref) => (
@@ -377,13 +370,13 @@ export default async function BlogSlugPage({
                     </h2>
                     <div className="flex flex-wrap gap-2.5">
                       {post.relatedServices.map((srv) => (
-                        <Link
+                        <PageLink
                           key={srv.path}
                           href={srv.path}
                           className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#FBE0D4] px-4 py-2 text-xs font-semibold text-[#141210] hover:border-[#FF5422] hover:text-[#FF5422]"
                         >
                           {srv.label} <ArrowUpRight className="h-3.5 w-3.5 text-[#FF5422]" />
-                        </Link>
+                        </PageLink>
                       ))}
                     </div>
                   </div>

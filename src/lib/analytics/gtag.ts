@@ -47,6 +47,7 @@ export function inferContentGroup(pathname: string): string {
   if (pathname.startsWith("/blog")) return "journal";
   if (pathname.startsWith("/locations")) return "locations";
   if (
+    pathname.startsWith("/tools") ||
     pathname.startsWith("/development-kit") ||
     pathname.startsWith("/ai-agents-library") ||
     pathname === "/fun"

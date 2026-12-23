@@ -10,12 +10,12 @@ declare global {
 }
 
 /** Takes up no space unless Google fills it, e.g. with an ad blocker or before site approval. */
-export function BlogAd({ slotId }: { slotId: string }) {
+export function AdUnit({ slotId }: { slotId: string }) {
   useEffect(() => {
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
-      // adsbygoogle throws when it cannot place an ad; that must not break the article
+      // adsbygoogle throws when it cannot place an ad; that must not break the page
     }
   }, []);
 

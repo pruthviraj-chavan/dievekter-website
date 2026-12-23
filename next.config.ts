@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { TOOLS } from "./src/data/tools";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -192,10 +193,10 @@ const nextConfig: NextConfig = {
       "upgrade-insecure-requests",
     ].join("; ");
 
-    // Google does not support a domain allowlist for AdSense (its domains change), so blog pages
-    // allow any https source. Every other page keeps the strict policy above.
+    // Google does not support a domain allowlist for AdSense (its domains change), so pages with
+    // ads allow any https source. Every other page keeps the strict policy above.
     // https://support.google.com/adsense/answer/16283098
-    const blogContentSecurityPolicy = contentSecurityPolicy
+    const adContentSecurityPolicy = contentSecurityPolicy
       .replace(/script-src [^;]+/, "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:")
       .replace(/connect-src [^;]+/, "connect-src 'self' https:")
       .replace(/frame-src [^;]+/, "frame-src 'self' https:");
@@ -217,10 +218,12 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
-      {
-        source: "/blog/:slug",
-        headers: [{ key: "Content-Security-Policy", value: blogContentSecurityPolicy }],
-      },
+      ...["/blog/:slug", ...TOOLS.filter((t) => t.ads !== false).map((t) => `/tools/${t.slug}`)].map(
+        (source) => ({
+          source,
+          headers: [{ key: "Content-Security-Policy", value: adContentSecurityPolicy }],
+        }),
+      ),
       {
         source: "/fun",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { toAbsoluteUrl } from "@/config/site";
 import { TECH_SERVICES_DATA } from "@/data/techServicesData";
+import { TOOLS } from "@/data/tools";
 import { BLOG_CATEGORIES, blogData, toIsoDateString } from "@/lib/blog-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,16 +22,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: toAbsoluteUrl("/solutions/software"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/solutions/automation"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/ai-agents-library"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/development-kit"), lastModified: coreStableDate },
+    { url: toAbsoluteUrl("/development-kit"), lastModified: new Date("2026-12-23") },
     { url: toAbsoluteUrl("/contact"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/locations"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/locations/radhanagari"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/locations/kolhapur"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/locations/phondaghat"), lastModified: freshUpdateDate },
-    { url: toAbsoluteUrl("/blog"), lastModified: freshUpdateDate },
+    { url: toAbsoluteUrl("/blog"), lastModified: new Date("2026-12-23") },
+    { url: toAbsoluteUrl("/tools"), lastModified: new Date("2026-12-23") },
     { url: toAbsoluteUrl("/jobs"), lastModified: coreStableDate },
     { url: toAbsoluteUrl("/internship"), lastModified: coreStableDate },
-    { url: toAbsoluteUrl("/privacy"), lastModified: freshUpdateDate },
+    { url: toAbsoluteUrl("/privacy"), lastModified: new Date("2026-12-23") },
     { url: toAbsoluteUrl("/terms"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/terms-of-use"), lastModified: freshUpdateDate },
     { url: toAbsoluteUrl("/support-policy"), lastModified: freshUpdateDate },
@@ -54,5 +56,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(toIsoDateString(post.updatedDate || post.date)),
   }));
 
-  return [...corePages, ...servicePages, ...categoryPages, ...articlePages];
+  const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
+    url: toAbsoluteUrl(`/tools/${tool.slug}`),
+    lastModified: new Date(tool.updated),
+  }));
+
+  return [...corePages, ...servicePages, ...toolPages, ...categoryPages, ...articlePages];
 }

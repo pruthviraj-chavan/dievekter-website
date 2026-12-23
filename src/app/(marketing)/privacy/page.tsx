@@ -224,8 +224,8 @@ export default function PrivacyPage() {
             bound by confidentiality and security safeguards.
           </li>
           <li>
-            <strong>Advertising Providers:</strong> Blog articles load Google AdSense, so Google
-            receives technical data such as your IP address, browser type, and the page viewed. We
+            <strong>Advertising Providers:</strong> Blog articles and most free tool pages load
+            Google AdSense, so Google receives technical data such as your IP address, browser type, and the page viewed. We
             never send Google your enquiry or contact details for advertising.
           </li>
           <li>
@@ -253,11 +253,13 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Functional Personalization:</strong> Browser memory inside utilities such as the
-            Developer Toolkit and list filters.
+            Developer Toolkit and list filters. The invoice and quotation tools save your business
+            details in your browser only if you tick the box for it. What you type into our free
+            tools is processed in your browser and is not sent to dieVekter.
           </li>
           <li>
-            <strong>Advertising Cookies:</strong> Blog articles may show ads served by Google
-            AdSense. Third-party vendors, including Google, use cookies to serve ads based on a
+            <strong>Advertising Cookies:</strong> Blog articles and most free tool pages may
+            show ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a
             user&apos;s prior visits to this website or other websites, and Google&apos;s
             advertising cookies enable it and its partners to do so. We ask Google to show
             non-personalized ads, which may still use cookies for frequency capping, reporting, and
