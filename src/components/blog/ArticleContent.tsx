@@ -18,7 +18,7 @@ function slugifyHeading(text: string): string {
 
 function renderInlineMarkdown(text: string): React.ReactNode[] {
   const tokens: React.ReactNode[] = [];
-  const regex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+  const regex = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -33,6 +33,8 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
           {renderInlineMarkdown(token.slice(2, -2))}
         </strong>,
       );
+    } else if (token.startsWith("*")) {
+      tokens.push(<em key={`${match.index}-i`}>{token.slice(1, -1)}</em>);
     } else if (token.startsWith("`") && token.endsWith("`")) {
       tokens.push(
         <code
@@ -134,6 +136,7 @@ export function ArticleContent({
   let orderedItems: string[] = [];
   let quoteLines: string[] = [];
   let tableRows: string[] = [];
+  let codeLines: string[] | null = null;
 
   const flushUnordered = (keyPrefix: string) => {
     if (listItems.length === 0) return;
@@ -244,6 +247,28 @@ export function ArticleContent({
 
   lines.forEach((raw, idx) => {
     const line = raw.trim();
+    if (line.startsWith("```")) {
+      if (codeLines) {
+        blocks.push(
+          <pre
+            key={`code-${idx}`}
+            tabIndex={0}
+            className="my-5 overflow-x-auto rounded-2xl bg-[#141210] p-4 text-[13px] leading-relaxed text-stone-100"
+          >
+            <code>{codeLines.join("\n")}</code>
+          </pre>,
+        );
+        codeLines = null;
+      } else {
+        flushAll(`code-${idx}`);
+        codeLines = [];
+      }
+      return;
+    }
+    if (codeLines) {
+      codeLines.push(raw);
+      return;
+    }
     if (!line) {
       flushAll(`empty-${idx}`);
       return;

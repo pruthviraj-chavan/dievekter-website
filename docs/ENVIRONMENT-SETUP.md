@@ -32,3 +32,11 @@ cp .env.example .env.local
 npm install
 npm run dev
 ```
+
+## Rampify visit tracker (no variable needed)
+
+- Code: `src/lib/analytics/rampify.ts`, loaded by `RampifyTracker` in the root layout. The site ID is public.
+- It runs only on the live domain, not in previews or locally. It never runs on `/tools/jwt-decoder` or when the visitor has switched analytics off.
+- Conversions send a label only: `contact`, `contact_whatsapp`, `contact_phone`, `contact_email`, `signup_newsletter`.
+- A link whose address contains details typed by a visitor must not be a normal link, because trackers read link addresses. Use `WhatsAppHandoffButton`.
+- To leave your own visits out, open `https://www.dievekter.com/?rampify_owner=true` once on each device.

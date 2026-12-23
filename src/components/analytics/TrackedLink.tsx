@@ -10,6 +10,7 @@ import {
   trackStudyAbroadCta,
   type AnalyticsVertical,
 } from "@/lib/analytics/gtag";
+import { recordConversion } from "@/lib/analytics/rampify";
 import { notifyWhatsAppClick } from "@/lib/analytics/whatsappNotify";
 
 type TrackEventSpec =
@@ -52,6 +53,11 @@ export function TrackedLink({
         ctaLabel: label || "WhatsApp CTA",
         href,
       });
+      recordConversion("contact_whatsapp");
+    } else if (href.startsWith("tel:")) {
+      recordConversion("contact_phone");
+    } else if (href.startsWith("mailto:")) {
+      recordConversion("contact_email");
     }
 
     if (href.startsWith("http") && !href.includes("dievekter.com")) {

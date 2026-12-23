@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { WhatsAppHandoffButton } from "@/components/analytics/WhatsAppHandoffButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -449,15 +450,13 @@ export function JobsClient() {
                     : `Your application details for ${submittedInfo.role} were prepared cleanly.`}
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <TrackedLink
-                    href={submittedInfo.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    track={{ kind: "contact", channel: "whatsapp", sourcePage: "/jobs" }}
+                  <WhatsAppHandoffButton
+                    url={submittedInfo.whatsappUrl}
+                    sourcePage="/jobs"
                     className="inline-flex items-center gap-2 rounded-full bg-[#141210] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#FF5422] transition-colors"
                   >
                     Also Follow Up on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" />
-                  </TrackedLink>
+                  </WhatsAppHandoffButton>
                   <Button
                     type="button"
                     variant="outline"

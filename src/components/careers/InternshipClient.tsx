@@ -19,7 +19,7 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
-import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { WhatsAppHandoffButton } from "@/components/analytics/WhatsAppHandoffButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -340,15 +340,13 @@ export function InternshipClient() {
                         ? "Your profile and project links have been emailed directly to our hiring team."
                         : "Your internship application details have been recorded."}
                     </p>
-                    <TrackedLink
-                      href={submittedState.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      track={{ kind: "contact", channel: "whatsapp", sourcePage: "/internship" }}
+                    <WhatsAppHandoffButton
+                      url={submittedState.whatsappUrl}
+                      sourcePage="/internship"
                       className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#141210] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#FF5422] transition-colors"
                     >
                       Also Follow Up on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" />
-                    </TrackedLink>
+                    </WhatsAppHandoffButton>
                   </div>
                 </div>
               </div>
