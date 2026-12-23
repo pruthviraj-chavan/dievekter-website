@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SiteNav } from "@/components/dv/SiteNav";
 import { SiteFooter } from "@/components/dv/SiteFooter";
+import { BlogAd } from "@/components/blog/BlogAd";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogArchiveClient } from "@/components/blog/BlogArchiveClient";
 import { ArticleContent, extractArticleHeadings } from "@/components/blog/ArticleContent";
@@ -26,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { ADSENSE_BLOG_SLOT_ID, ADSENSE_CLIENT_ID } from "@/config/ads";
 import {
   BLOG_CATEGORIES,
   type BlogCategorySlug,
@@ -176,6 +178,18 @@ export default async function BlogSlugPage({
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-white text-[#141210]">
+      {/* AdSense loads on articles only. Ads are requested as non-personalized, matching the
+          denied ad consent defaults in the root layout and the Privacy Policy. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: "(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;",
+        }}
+      />
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+        crossOrigin="anonymous"
+      />
       <JsonLd
         nodes={[
           buildWebPageSchema({
@@ -332,6 +346,8 @@ export default async function BlogSlugPage({
                 <article>
                   <ArticleContent content={post.content} articleTitle={post.title} />
                 </article>
+
+                {ADSENSE_BLOG_SLOT_ID && <BlogAd key={post.slug} slotId={ADSENSE_BLOG_SLOT_ID} />}
 
                 {post.officialReferences && post.officialReferences.length > 0 && (
                   <div className="mt-8 rounded-2xl border border-stone-200 bg-stone-50 p-6">

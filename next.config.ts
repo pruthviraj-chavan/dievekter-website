@@ -192,6 +192,14 @@ const nextConfig: NextConfig = {
       "upgrade-insecure-requests",
     ].join("; ");
 
+    // Google does not support a domain allowlist for AdSense (its domains change), so blog pages
+    // allow any https source. Every other page keeps the strict policy above.
+    // https://support.google.com/adsense/answer/16283098
+    const blogContentSecurityPolicy = contentSecurityPolicy
+      .replace(/script-src [^;]+/, "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:")
+      .replace(/connect-src [^;]+/, "connect-src 'self' https:")
+      .replace(/frame-src [^;]+/, "frame-src 'self' https:");
+
     const securityHeaders = [
       { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
       { key: "Content-Security-Policy", value: contentSecurityPolicy },
@@ -208,6 +216,10 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/blog/:slug",
+        headers: [{ key: "Content-Security-Policy", value: blogContentSecurityPolicy }],
       },
       {
         source: "/fun",
