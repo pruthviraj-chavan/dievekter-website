@@ -154,7 +154,7 @@ export default function PrivacyPage() {
           <li>Directly when you submit our Contact enquiry form, WhatsApp link, or email brief.</li>
           <li>When you visit our Radhanagari, Kolhapur (Rajarampuri), or Phondaghat offices.</li>
           <li>When you register for AI training workshops, engineering cohorts, or internships.</li>
-          <li>Indirectly via strictly necessary HTTP security logs and consented GA4 telemetry.</li>
+          <li>Indirectly via strictly necessary HTTP security logs and visit statistics (section 7).</li>
         </ul>
       </section>
 
@@ -220,8 +220,8 @@ export default function PrivacyPage() {
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
             <strong>Infrastructure &amp; Analytics Providers:</strong> Reputable hosting, email, and
-            analytics infrastructure (such as Vercel edge delivery and Google Analytics when enabled)
-            bound by confidentiality and security safeguards.
+            analytics infrastructure (such as Vercel edge delivery, and Google Analytics and Rampify
+            when analytics is on) bound by confidentiality and security safeguards.
           </li>
           <li>
             <strong>Advertising Providers:</strong> Blog articles and most free tool pages load
@@ -248,8 +248,12 @@ export default function PrivacyPage() {
             rate limiting, and saving your privacy preferences. Cannot be disabled.
           </li>
           <li>
-            <strong>Performance &amp; Analytics Cookies:</strong> Aggregate GA4 traffic diagnostics
-            (without storing raw contact form values inside analytics parameters).
+            <strong>Performance &amp; Analytics:</strong> Google Analytics uses cookies to count
+            visits. Rampify counts visits without cookies: it keeps a random visit number in your
+            browser until you close the tab, and receives the page address, the website you came
+            from, your screen width and language, the time spent on the page, the outside links you
+            click, and whether an enquiry or sign-up was completed. Neither receives what you type
+            into our forms or tools. Switch analytics off below to stop both.
           </li>
           <li>
             <strong>Functional Personalization:</strong> Browser memory inside utilities such as the

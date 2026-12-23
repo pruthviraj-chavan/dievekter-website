@@ -4,12 +4,14 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Calendar, CheckCircle, Loader2, Play, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { WhatsAppHandoffButton } from "@/components/analytics/WhatsAppHandoffButton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE_CONFIG } from "@/config/site";
+import { recordConversion } from "@/lib/analytics/rampify";
 
 function ModalEnquiryDialog({
   open,
@@ -71,6 +73,7 @@ function ModalEnquiryDialog({
         setSending(false);
         return;
       }
+      recordConversion("contact");
       setDoneUrl(
         json.whatsappUrl ||
           `${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(directWhatsAppText)}`,
@@ -120,15 +123,13 @@ function ModalEnquiryDialog({
               Our team received your details via email and will follow up promptly.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-              <TrackedLink
-                href={doneUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                track={{ kind: "contact", channel: "whatsapp", sourcePage }}
+              <WhatsAppHandoffButton
+                url={doneUrl}
+                sourcePage={sourcePage}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#141210] px-4 py-2 text-xs font-semibold text-white hover:bg-[#FF5422]"
               >
                 Also Message on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" />
-              </TrackedLink>
+              </WhatsAppHandoffButton>
               <Button type="button" variant="outline" onClick={onClose} className="rounded-full">
                 Close
               </Button>
@@ -315,6 +316,7 @@ export function AgenticTrainingInquiryForm() {
         `${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
           `Agentic AI Training Inquiry\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nMessage: ${message}`,
         )}`;
+      recordConversion("contact");
       setSubmittedUrl(waUrl);
       toast.success("Training inquiry emailed to our team! Opening WhatsApp as well.");
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -341,15 +343,13 @@ export function AgenticTrainingInquiryForm() {
           <span className="font-semibold flex items-center gap-1.5">
             <CheckCircle className="h-4 w-4 text-emerald-600" /> Inquiry emailed to our team!
           </span>
-          <TrackedLink
-            href={submittedUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            track={{ kind: "contact", channel: "whatsapp", sourcePage: "/services/agentic-ai-training" }}
+          <WhatsAppHandoffButton
+            url={submittedUrl}
+            sourcePage="/services/agentic-ai-training"
             className="font-semibold text-[#FF5422] underline"
           >
             Continue on WhatsApp →
-          </TrackedLink>
+          </WhatsAppHandoffButton>
         </div>
       )}
 

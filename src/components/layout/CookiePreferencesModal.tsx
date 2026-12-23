@@ -15,8 +15,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
-
-const STORAGE_KEY = "dv_cookie_preferences_v1";
+import { COOKIE_PREFERENCES_KEY } from "@/lib/analytics/rampify";
 
 interface CookiePrefs {
   essential: true;
@@ -58,7 +57,7 @@ export function CookiePreferencesTrigger({ className }: { className?: string }) 
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(COOKIE_PREFERENCES_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<CookiePrefs>;
         const resolved: CookiePrefs = {
@@ -78,7 +77,7 @@ export function CookiePreferencesTrigger({ className }: { className?: string }) 
     const withTimestamp: CookiePrefs = { ...next, updatedAt: new Date().toISOString() };
     setPrefs(withTimestamp);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(withTimestamp));
+      localStorage.setItem(COOKIE_PREFERENCES_KEY, JSON.stringify(withTimestamp));
     } catch {
       // ignore storage quota errors
     }
@@ -141,8 +140,8 @@ export function CookiePreferencesTrigger({ className }: { className?: string }) 
             <div>
               <p className="text-sm font-bold text-[#141210]">Performance &amp; Analytics</p>
               <p className="text-xs text-stone-600 mt-1">
-                Aggregated page telemetry (GA4) without personal form contents, helping us improve
-                navigation and speed.
+                Visit statistics from Google Analytics and Rampify, without what you type into forms
+                or tools. They show us which pages are useful.
               </p>
             </div>
             <Switch

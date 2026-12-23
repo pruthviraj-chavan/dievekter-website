@@ -72,14 +72,14 @@ export function WhatsAppLinkGenerator() {
         <div className="mb-6 flex flex-wrap gap-2">
           <CopyButton text={link} label="Copy link" />
           {link && (
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
+            // A button, because analytics scripts record the address of every clicked link
+            <button
+              type="button"
+              onClick={() => window.open(link, "_blank", "noopener,noreferrer")}
               className={`${secondaryButtonClass} px-4 py-2`}
             >
               <ExternalLink className="h-4 w-4" /> Test it
-            </a>
+            </button>
           )}
         </div>
         <QrPreview

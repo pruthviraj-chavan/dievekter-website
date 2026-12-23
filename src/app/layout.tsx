@@ -5,6 +5,7 @@ import { ADSENSE_CLIENT_ID } from "@/config/ads";
 import { SITE_CONFIG, SITE_URL } from "@/config/site";
 import { getGaMeasurementId, getGtmContainerId } from "@/lib/analytics/gtag";
 import { AnalyticsRouteTracker } from "@/components/analytics/AnalyticsRouteTracker";
+import { RampifyTracker } from "@/components/analytics/RampifyTracker";
 import { ClientToaster } from "@/components/layout/ClientToaster";
 import "./globals.css";
 
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <AnalyticsRouteTracker />
+        <RampifyTracker />
         <ClientToaster />
 
         {/* Google Tag Manager & GA4 Data Layer Initialization */}

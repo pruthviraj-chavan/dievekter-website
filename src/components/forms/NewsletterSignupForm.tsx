@@ -10,6 +10,7 @@ import {
   trackFormSubmitted,
   trackNewsletterSubscribed,
 } from "@/lib/analytics/gtag";
+import { recordConversion } from "@/lib/analytics/rampify";
 import { cn } from "@/lib/utils";
 import {
   newsletterSchema,
@@ -102,6 +103,7 @@ export function NewsletterSignupForm({
         listName,
         interest,
       });
+      recordConversion("signup_newsletter");
 
       setSubscribedState({
         email: parsed.data.email,

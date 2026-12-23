@@ -117,7 +117,8 @@ export function trackScrollDepth(depth: 25 | 50 | 75 | 90, pagePath: string) {
 
 export function trackOutboundLink(linkUrl: string, linkText: string, sourcePage: string) {
   trackEvent("outbound_link_clicked", {
-    link_url: linkUrl,
+    // Without the query, which can hold a prefilled message
+    link_url: linkUrl.split("?")[0],
     link_text: linkText.slice(0, 80),
     page: sourcePage,
   });

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
-import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { WhatsAppHandoffButton } from "@/components/analytics/WhatsAppHandoffButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,6 +16,7 @@ import {
   trackLeadSubmission,
   type AnalyticsVertical,
 } from "@/lib/analytics/gtag";
+import { recordConversion } from "@/lib/analytics/rampify";
 import { enquirySchema } from "@/lib/validation/enquiry";
 import { cn } from "@/lib/utils";
 
@@ -124,6 +125,7 @@ export function ContactEnquiryForm() {
         };
         if (json.whatsappUrl) whatsappUrl = json.whatsappUrl;
         emailSent = Boolean(json.emailSent);
+        recordConversion("contact");
       } else {
         const errJson = (await res.json().catch(() => ({}))) as { error?: string };
         setIsSubmitting(false);
@@ -191,15 +193,14 @@ export function ContactEnquiryForm() {
                   ? "Your full details have been emailed directly to our team and we will follow up shortly."
                   : "Your brief is ready below to message our desk immediately."}
               </p>
-              <TrackedLink
-                href={submittedState.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                track={{ kind: "contact", channel: "whatsapp", sourcePage: "/contact", vertical }}
+              <WhatsAppHandoffButton
+                url={submittedState.whatsappUrl}
+                sourcePage="/contact"
+                vertical={vertical}
                 className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#141210] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#FF5422] transition-colors"
               >
                 Continue on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" />
-              </TrackedLink>
+              </WhatsAppHandoffButton>
             </div>
           </div>
         </div>
