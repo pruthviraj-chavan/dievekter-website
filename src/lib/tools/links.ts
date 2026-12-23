@@ -50,3 +50,26 @@ export function buildUtmUrl(baseUrl: string, params: Record<string, string>): st
     return null;
   }
 }
+
+/**
+ * Turns a Google review link or a Place ID into the link that opens the review box.
+ * Returns null for anything else, so that nobody prints a code that leads to the wrong place.
+ */
+export function buildGoogleReviewLink(input: string): string | null {
+  const raw = input.trim();
+  if (/^ChIJ[A-Za-z0-9_-]{15,}$/.test(raw)) {
+    return `https://search.google.com/local/writereview?placeid=${raw}`;
+  }
+  try {
+    const url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    const isGoogle =
+      ["g.page", "maps.app.goo.gl", "goo.gl", "share.google"].includes(host) ||
+      /^([a-z]+\.)?google\.(com|co\.[a-z]{2}|[a-z]{2})$/.test(host);
+    if (!isGoogle || url.pathname.length < 2) return null;
+    url.protocol = "https:";
+    return url.toString();
+  } catch {
+    return null;
+  }
+}

@@ -1,16 +1,119 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
 import QRCode from "qrcode";
-import { Plus, Printer, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { amountInWords } from "@/lib/tools/amountInWords";
 import { calculateGst, formatPaise, toPaise } from "@/lib/tools/gst";
 import { GST_STATES, validateGstin } from "@/lib/tools/gstin";
 import { buildUpiLink, isValidUpiId } from "@/lib/tools/links";
-import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui";
+import { PrintSheet } from "./PrintSheet";
+import { formatDate, localIsoDate } from "./dates";
+import { Field, inputClass, secondaryButtonClass } from "./ui";
 
-type DocumentKind = "invoice" | "quotation";
+export type DocumentKind = "invoice" | "quotation" | "challan" | "purchase-order";
+
+/** Everything that differs between the four documents, apart from the extra fields of two of them. */
+const DOCUMENTS: Record<
+  DocumentKind,
+  {
+    heading: string;
+    shortName: string;
+    number: string;
+    secondDate?: string;
+    notes: string;
+    own: { title: string; gstinHint: string };
+    other: { title: string; onPaper: string; placeholder: string; gstinHint: string };
+    itemRate: string;
+    signature: string;
+  }
+> = {
+  invoice: {
+    heading: "Invoice",
+    shortName: "Invoice",
+    number: "INV-001",
+    secondDate: "Due date",
+    notes: "Thank you for your business.",
+    own: {
+      title: "Your business",
+      gstinHint: "Leave empty if you are not registered. No GST is then added.",
+    },
+    other: {
+      title: "Customer",
+      onPaper: "Bill to",
+      placeholder: "Customer name",
+      gstinHint: "Only for a business customer.",
+    },
+    itemRate: "Rate",
+    signature: "Authorised signatory",
+  },
+  quotation: {
+    heading: "Quotation",
+    shortName: "Quotation",
+    number: "QTN-001",
+    secondDate: "Valid until",
+    notes: "Prices are valid until the date shown above.",
+    own: {
+      title: "Your business",
+      gstinHint: "Leave empty if you are not registered. No GST is then added.",
+    },
+    other: {
+      title: "Customer",
+      onPaper: "Prepared for",
+      placeholder: "Customer name",
+      gstinHint: "Only for a business customer.",
+    },
+    itemRate: "Rate",
+    signature: "Authorised signatory",
+  },
+  challan: {
+    heading: "Delivery Challan",
+    shortName: "Challan",
+    number: "DC-001",
+    notes: "Goods sent for the reason stated above. This is not a tax invoice.",
+    own: { title: "Sender (consignor)", gstinHint: "Leave empty if you are not registered." },
+    other: {
+      title: "Receiver (consignee)",
+      onPaper: "Consignee",
+      placeholder: "Receiver name",
+      gstinHint: "Only if the receiver is registered.",
+    },
+    itemRate: "Value of one",
+    signature: "Signature of consignor",
+  },
+  "purchase-order": {
+    heading: "Purchase Order",
+    shortName: "PO",
+    number: "PO-001",
+    secondDate: "Deliver by",
+    notes: "Please write this order number on your invoice and delivery challan.",
+    own: {
+      title: "Your business (buyer)",
+      gstinHint: "Add it so that the supplier can put it on the invoice.",
+    },
+    other: {
+      title: "Supplier",
+      onPaper: "Supplier",
+      placeholder: "Supplier name",
+      gstinHint: "GST is added to the order only when the supplier is registered.",
+    },
+    itemRate: "Rate",
+    signature: "Authorised signatory",
+  },
+};
+
+/** GST is shown on a challan only when the goods are on their way to a buyer (rule 55). */
+const CHALLAN_REASONS = [
+  { label: "Job work", isSale: false },
+  { label: "Sent on approval (sale or return)", isSale: false },
+  { label: "Moved to own branch or godown", isSale: false },
+  { label: "Exhibition or demonstration", isSale: false },
+  { label: "Repair or return", isSale: false },
+  { label: "Sale, tax invoice to follow", isSale: true },
+  { label: "Other, not a sale", isSale: false },
+];
+
+const CHALLAN_COPIES = ["Original for consignee", "Duplicate for transporter", "Triplicate for consignor"];
 
 interface Party {
   name: string;
@@ -42,36 +145,26 @@ const newItem = (id: number): Item => ({
   gst: "18",
 });
 
-function formatDate(iso: string): string {
-  if (!iso) return "";
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function localIsoDate(daysAhead = 0): string {
-  const d = new Date();
-  d.setDate(d.getDate() + daysAhead);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
 export function DocumentMaker({ kind }: { kind: DocumentKind }) {
+  const text = DOCUMENTS[kind];
   const isInvoice = kind === "invoice";
+  const isChallan = kind === "challan";
+  const isOrder = kind === "purchase-order";
   const [seller, setSeller] = useState<Party>(EMPTY_PARTY);
   const [buyer, setBuyer] = useState<Party>(EMPTY_PARTY);
-  const [number, setNumber] = useState(isInvoice ? "INV-001" : "QTN-001");
+  const [number, setNumber] = useState(text.number);
   const [date, setDate] = useState("");
   const [secondDate, setSecondDate] = useState("");
   const [items, setItems] = useState<Item[]>([newItem(1)]);
-  const [notes, setNotes] = useState(
-    isInvoice ? "Thank you for your business." : "Prices are valid until the date shown above.",
-  );
+  const [notes, setNotes] = useState(text.notes);
+  const [reason, setReason] = useState(CHALLAN_REASONS[0].label);
+  const [vehicle, setVehicle] = useState("");
+  const [ewayBill, setEwayBill] = useState("");
+  const [deliverTo, setDeliverTo] = useState("");
+  const [paymentTerms, setPaymentTerms] = useState("");
   const [upiId, setUpiId] = useState("");
   const [upiQr, setUpiQr] = useState("");
   const [remember, setRemember] = useState(false);
-  const [printRoot, setPrintRoot] = useState<HTMLElement | null>(null);
 
   // Dates and saved details depend on the visitor's device, so they load after the page does
   useEffect(() => {
@@ -87,11 +180,6 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
     } catch {
       // Storage is blocked or unreadable; start with an empty form
     }
-    const root = document.createElement("div");
-    root.id = "dv-print-root";
-    document.body.appendChild(root);
-    setPrintRoot(root);
-    return () => root.remove();
   }, []);
 
   const saveDetails = (keep: boolean, nextSeller = seller, nextUpi = upiId) => {
@@ -115,8 +203,14 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
     return check.valid ? undefined : check.error;
   };
 
-  const registered = Boolean(seller.gstin.trim());
-  const interState = registered && Boolean(seller.state && buyer.state) && seller.state !== buyer.state;
+  // The party that sells the goods is the one that charges GST
+  const registered = isOrder
+    ? Boolean(buyer.gstin.trim())
+    : isChallan
+      ? Boolean(seller.gstin.trim()) && CHALLAN_REASONS.some((r) => r.label === reason && r.isSale)
+      : Boolean(seller.gstin.trim());
+  const statesDiffer = Boolean(seller.state && buyer.state) && seller.state !== buyer.state;
+  const interState = registered && statesDiffer;
 
   const totals = useMemo(() => {
     const lines = items.map((item) => {
@@ -141,7 +235,7 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
 
   useEffect(() => {
     let active = true;
-    if (!isValidUpiId(upiId) || !seller.name.trim() || !totals.payable) {
+    if (isChallan || isOrder || !isValidUpiId(upiId) || !seller.name.trim() || !totals.payable) {
       setUpiQr("");
       return;
     }
@@ -154,12 +248,12 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
     return () => {
       active = false;
     };
-  }, [upiId, seller.name, totals.payable, number]);
+  }, [isChallan, isOrder, upiId, seller.name, totals.payable, number]);
 
   const updateItem = (id: number, patch: Partial<Item>) =>
     setItems(items.map((item) => (item.id === id ? { ...item, ...patch } : item)));
 
-  const numberError = !isInvoice
+  const numberError = !(isInvoice || isChallan)
     ? undefined
     : number.trim().length > 16
       ? "GST rules allow at most 16 characters."
@@ -167,53 +261,78 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
         ? "Use only letters, numbers, - and /."
         : undefined;
 
-  const ready = Boolean(seller.name.trim() && buyer.name.trim() && totals.payable > 0 && !numberError);
+  // A shop that is not registered may send goods with a challan that shows no prices
+  const showPrices = !isChallan || totals.payable > 0;
+  const ready = Boolean(
+    seller.name.trim() &&
+      buyer.name.trim() &&
+      !numberError &&
+      (totals.payable > 0 || (isChallan && items.some((item) => item.description.trim()))),
+  );
 
-  const print = () => {
-    const original = document.title;
-    document.title = `${number.trim() || kind} ${buyer.name.trim()}`.trim();
-    window.print();
-    document.title = original;
-  };
+  const heading = isInvoice && registered ? "Tax Invoice" : text.heading;
+  const details: [string, string][] = [
+    ...(secondDate && text.secondDate
+      ? [[text.secondDate === "Due date" ? "Due" : text.secondDate, formatDate(secondDate)] as [string, string]]
+      : []),
+    ...(isChallan
+      ? ([
+          ["Vehicle no", vehicle.trim().toUpperCase()],
+          ["E-way bill no", ewayBill.trim()],
+        ] as [string, string][])
+      : []),
+  ].filter(([, value]) => value) as [string, string][];
 
-  const heading = isInvoice ? (registered ? "Tax Invoice" : "Invoice") : "Quotation";
-
-  const sheet = (
+  const sheet = (mark?: string) => (
     <div className="bg-white p-6 text-[13px] leading-relaxed text-black sm:p-8">
+      {mark && <p className="mb-2 text-right text-xs font-bold uppercase">{mark}</p>}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-black pb-4">
         <div className="min-w-0 max-w-md">
           <p className="break-words text-xl font-bold">{seller.name || "Your business name"}</p>
           <p className="whitespace-pre-line break-words">{seller.address}</p>
           {seller.phone && <p>Phone: {seller.phone}</p>}
-          {registered && <p className="font-semibold">GSTIN: {seller.gstin.toUpperCase()}</p>}
+          {seller.gstin && <p className="font-semibold">GSTIN: {seller.gstin.toUpperCase()}</p>}
         </div>
         <div className="text-right">
           <p className="text-2xl font-bold">{heading}</p>
           <p>
-            {isInvoice ? "Invoice" : "Quotation"} no: <strong>{number}</strong>
+            {text.shortName} no: <strong>{number}</strong>
           </p>
           <p>Date: {formatDate(date)}</p>
-          {secondDate && (
-            <p>
-              {isInvoice ? "Due" : "Valid until"}: {formatDate(secondDate)}
+          {details.map(([label, value]) => (
+            <p key={label}>
+              {label}: {value}
             </p>
-          )}
+          ))}
         </div>
       </div>
       <div className="flex flex-wrap justify-between gap-4 py-4">
         <div className="min-w-0 max-w-md">
-          <p className="text-xs font-bold">{isInvoice ? "Bill to" : "Prepared for"}</p>
-          <p className="break-words font-bold">{buyer.name || "Customer name"}</p>
+          <p className="text-xs font-bold">{text.other.onPaper}</p>
+          <p className="break-words font-bold">{buyer.name || text.other.placeholder}</p>
           <p className="whitespace-pre-line break-words">{buyer.address}</p>
           {buyer.phone && <p>Phone: {buyer.phone}</p>}
           {buyer.gstin && <p>GSTIN: {buyer.gstin.toUpperCase()}</p>}
         </div>
-        {registered && buyer.state && (
+        {isOrder ? (
+          <div className="min-w-0 max-w-xs">
+            <p className="text-xs font-bold">Deliver to</p>
+            <p className="whitespace-pre-line break-words">{deliverTo.trim() || seller.address}</p>
+            {paymentTerms.trim() && <p className="mt-1.5">Payment: {paymentTerms}</p>}
+          </div>
+        ) : (
           <div className="text-right">
-            <p>
-              Place of supply: {GST_STATES[buyer.state]} ({buyer.state})
-            </p>
-            {isInvoice && <p>Reverse charge: No</p>}
+            {isChallan && (
+              <p>
+                Reason: <strong>{reason}</strong>
+              </p>
+            )}
+            {(registered || (isChallan && statesDiffer)) && buyer.state && (
+              <p>
+                Place of supply: {GST_STATES[buyer.state]} ({buyer.state})
+              </p>
+            )}
+            {isInvoice && registered && <p>Reverse charge: No</p>}
           </div>
         )}
       </div>
@@ -221,9 +340,17 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-y border-black">
-              {["#", "Description", "HSN/SAC", "Qty", "Rate", "Taxable value"].map((h, i) => (
+              {[
+                "#",
+                "Description",
+                isChallan ? "HSN" : "HSN/SAC",
+                "Qty",
+                ...(showPrices
+                  ? [text.itemRate, registered || isChallan ? "Taxable value" : "Amount"]
+                  : []),
+              ].map((h, i) => (
                 <th key={h} className={`px-1.5 py-2 font-bold ${i > 2 ? "text-right" : ""}`}>
-                  {h === "Taxable value" && !registered ? "Amount" : h}
+                  {h}
                 </th>
               ))}
               {registered && (
@@ -243,8 +370,14 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
                 <td className="whitespace-nowrap px-1.5 py-2 text-right">
                   {line.item.quantity} {line.item.unit}
                 </td>
-                <td className="whitespace-nowrap px-1.5 py-2 text-right">{formatPaise(toPaise(line.item.rate))}</td>
-                <td className="whitespace-nowrap px-1.5 py-2 text-right">{formatPaise(line.taxable)}</td>
+                {showPrices && (
+                  <>
+                    <td className="whitespace-nowrap px-1.5 py-2 text-right">
+                      {formatPaise(toPaise(line.item.rate))}
+                    </td>
+                    <td className="whitespace-nowrap px-1.5 py-2 text-right">{formatPaise(line.taxable)}</td>
+                  </>
+                )}
                 {registered && (
                   <>
                     <td className="whitespace-nowrap px-1.5 py-2 text-right">
@@ -262,9 +395,11 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
           </tbody>
         </table>
       </div>
-      <div className="flex break-inside-avoid flex-wrap justify-between gap-6 pt-4">
+      <div
+        className={`break-inside-avoid flex-wrap justify-between gap-6 pt-4 ${showPrices ? "flex" : "hidden"}`}
+      >
         <div className="min-w-0 max-w-xs flex-1">
-          <p className="text-xs font-bold">Amount in words</p>
+          <p className="text-xs font-bold">{isChallan ? "Value in words" : "Amount in words"}</p>
           <p className="mb-3">{totals.payable ? amountInWords(totals.payable, "en") : "—"}</p>
           {upiQr && (
             <div className="flex items-center gap-3">
@@ -280,7 +415,7 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
         </div>
         <dl className="w-full max-w-[260px] space-y-1 tabular-nums">
           {[
-            [registered ? "Taxable value" : "Subtotal", totals.taxable],
+            [registered || isChallan ? "Taxable value" : "Subtotal", totals.taxable],
             ...(registered
               ? interState
                 ? [["IGST", totals.igst]]
@@ -297,16 +432,21 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
             </div>
           ))}
           <div className="flex justify-between gap-4 border-t-2 border-black pt-1 text-base font-bold">
-            <dt>Total</dt>
+            <dt>{isChallan ? "Total value" : "Total"}</dt>
             <dd>{formatPaise(totals.payable)}</dd>
           </div>
         </dl>
       </div>
       <div className="flex break-inside-avoid flex-wrap items-end justify-between gap-6 pt-6">
-        <p className="min-w-0 max-w-xs whitespace-pre-line break-words">{notes}</p>
+        <div className="min-w-0 max-w-xs">
+          <p className="whitespace-pre-line break-words">{notes}</p>
+          {isChallan && (
+            <p className="mt-12 border-t border-black pt-1">Received by: name, date and signature</p>
+          )}
+        </div>
         <div className="text-center">
           <p className="mb-12">For {seller.name || "your business"}</p>
-          <p className="border-t border-black pt-1">Authorised signatory</p>
+          <p className="border-t border-black pt-1">{text.signature}</p>
         </div>
       </div>
     </div>
@@ -316,29 +456,31 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
     <div className="space-y-8">
       <div className="grid gap-8 md:grid-cols-2">
         <fieldset className="min-w-0 space-y-4">
-          <legend className="mb-3 text-lg font-bold text-[#141210]">Your business</legend>
+          <legend className="mb-3 text-lg font-bold text-[#141210]">{text.own.title}</legend>
           <PartyFields
             party={seller}
             onChange={updateSeller}
             gstinError={gstinError(seller)}
-            gstinHint="Leave empty if you are not registered. No GST is then added."
+            gstinHint={text.own.gstinHint}
           />
-          <Field
-            label="UPI ID, optional"
-            hint="Adds a QR code with the exact amount."
-            error={upiId && !isValidUpiId(upiId) ? "A UPI ID looks like yourname@bank." : undefined}
-          >
-            <input
-              className={inputClass}
-              value={upiId}
-              onChange={(e) => {
-                setUpiId(e.target.value);
-                if (remember) saveDetails(true, seller, e.target.value);
-              }}
-              autoCapitalize="none"
-              spellCheck={false}
-            />
-          </Field>
+          {!isChallan && !isOrder && (
+            <Field
+              label="UPI ID, optional"
+              hint="Adds a QR code with the exact amount."
+              error={upiId && !isValidUpiId(upiId) ? "A UPI ID looks like yourname@bank." : undefined}
+            >
+              <input
+                className={inputClass}
+                value={upiId}
+                onChange={(e) => {
+                  setUpiId(e.target.value);
+                  if (remember) saveDetails(true, seller, e.target.value);
+                }}
+                autoCapitalize="none"
+                spellCheck={false}
+              />
+            </Field>
+          )}
           <label className="flex items-start gap-2.5 text-sm text-stone-700">
             <input
               type="checkbox"
@@ -353,35 +495,94 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
           </label>
         </fieldset>
         <fieldset className="min-w-0 space-y-4">
-          <legend className="mb-3 text-lg font-bold text-[#141210]">Customer</legend>
+          <legend className="mb-3 text-lg font-bold text-[#141210]">{text.other.title}</legend>
           <PartyFields
             party={buyer}
             onChange={(patch) => setBuyer(withStateFromGstin({ ...buyer, ...patch }))}
             gstinError={gstinError(buyer)}
-            gstinHint="Only for a business customer."
+            gstinHint={text.other.gstinHint}
           />
+          {isOrder && (
+            <Field label="Deliver to, optional" hint="Leave empty to use your business address.">
+              <textarea
+                className={`${inputClass} min-h-20`}
+                value={deliverTo}
+                onChange={(e) => setDeliverTo(e.target.value)}
+              />
+            </Field>
+          )}
         </fieldset>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field label={isInvoice ? "Invoice number" : "Quotation number"} error={numberError}>
+        <Field label={`${isOrder ? "Order" : text.shortName} number`} error={numberError}>
           <input className={inputClass} value={number} onChange={(e) => setNumber(e.target.value)} />
         </Field>
         <Field label="Date">
           <input type="date" className={inputClass} value={date} onChange={(e) => setDate(e.target.value)} />
         </Field>
-        <Field label={isInvoice ? "Due date" : "Valid until"}>
-          <input
-            type="date"
-            className={inputClass}
-            value={secondDate}
-            onChange={(e) => setSecondDate(e.target.value)}
-          />
-        </Field>
+        {text.secondDate && (
+          <Field label={text.secondDate}>
+            <input
+              type="date"
+              className={inputClass}
+              value={secondDate}
+              onChange={(e) => setSecondDate(e.target.value)}
+            />
+          </Field>
+        )}
+        {isOrder && (
+          <Field label="Payment terms, optional" className="sm:col-span-3">
+            <input
+              className={inputClass}
+              value={paymentTerms}
+              onChange={(e) => setPaymentTerms(e.target.value)}
+              placeholder="50% advance, 50% within 15 days of delivery"
+              maxLength={120}
+            />
+          </Field>
+        )}
+        {isChallan && (
+          <>
+            <Field label="Why are the goods moving?">
+              <select className={inputClass} value={reason} onChange={(e) => setReason(e.target.value)}>
+                {CHALLAN_REASONS.map((r) => (
+                  <option key={r.label}>{r.label}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Vehicle number, optional">
+              <input
+                className={`${inputClass} uppercase`}
+                value={vehicle}
+                onChange={(e) => setVehicle(e.target.value)}
+                placeholder="MH 09 AB 1234"
+                maxLength={15}
+              />
+            </Field>
+            <Field label="E-way bill number, optional">
+              <input
+                className={inputClass}
+                inputMode="numeric"
+                value={ewayBill}
+                onChange={(e) => setEwayBill(e.target.value)}
+                maxLength={15}
+              />
+            </Field>
+          </>
+        )}
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-lg font-bold text-[#141210]">Items</h2>
+        <div>
+          <h2 className="text-lg font-bold text-[#141210]">Items</h2>
+          {isChallan && (
+            <p className="mt-1 text-sm text-stone-600">
+              GST rules ask for the value of the goods. If you are not registered, you can leave it
+              empty and the challan shows quantities only.
+            </p>
+          )}
+        </div>
         {items.map((item, index) => (
           <div
             key={item.id}
@@ -396,7 +597,7 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
                 onChange={(e) => updateItem(item.id, { description: e.target.value })}
               />
             </Field>
-            <Field label="HSN/SAC" className="sm:col-span-3 lg:col-span-2">
+            <Field label={isChallan ? "HSN" : "HSN/SAC"} className="sm:col-span-3 lg:col-span-2">
               <input
                 className={inputClass}
                 inputMode="numeric"
@@ -422,7 +623,7 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
                 maxLength={8}
               />
             </Field>
-            <Field label="Rate (₹)" className="sm:col-span-2 lg:col-span-2">
+            <Field label={`${text.itemRate} (₹)`} className="sm:col-span-2 lg:col-span-2">
               <input
                 className={inputClass}
                 inputMode="decimal"
@@ -463,22 +664,25 @@ export function DocumentMaker({ kind }: { kind: DocumentKind }) {
         <textarea className={`${inputClass} min-h-20`} value={notes} onChange={(e) => setNotes(e.target.value)} />
       </Field>
 
-      <div>
-        <h2 className="mb-3 text-lg font-bold text-[#141210]">Preview</h2>
-        <div className="overflow-hidden rounded-2xl border border-stone-300 shadow-sm">{sheet}</div>
-        <div className="mt-5 flex flex-wrap items-center gap-4">
-          <button type="button" disabled={!ready} onClick={print} className={primaryButtonClass}>
-            <Printer className="h-4 w-4" /> Print or save as PDF
-          </button>
-          <p className="text-sm text-stone-600">
-            {ready
-              ? "In the print window, choose “Save as PDF” to get a file."
-              : "Add your business name, the customer and at least one priced item."}
-          </p>
-        </div>
-      </div>
-      {printRoot && createPortal(sheet, printRoot)}
-      <style>{`#dv-print-root{display:none}@media print{body>*{display:none!important}body>#dv-print-root{display:block!important}@page{size:A4;margin:10mm}}`}</style>
+      <PrintSheet
+        copies={isChallan ? CHALLAN_COPIES.map((mark) => sheet(mark)) : undefined}
+        fileName={`${number.trim() || kind} ${buyer.name.trim()}`.trim()}
+        ready={ready}
+        notReadyText={
+          isChallan
+            ? "Add the sender, the receiver and at least one item."
+            : isOrder
+              ? "Add your business name, the supplier and at least one priced item."
+              : "Add your business name, the customer and at least one priced item."
+        }
+      >
+        {sheet(isChallan ? CHALLAN_COPIES[0] : undefined)}
+      </PrintSheet>
+      {isChallan && (
+        <p className="text-sm text-stone-600">
+          Three pages are printed: one for the receiver, one for the transporter and one for you.
+        </p>
+      )}
     </div>
   );
 }

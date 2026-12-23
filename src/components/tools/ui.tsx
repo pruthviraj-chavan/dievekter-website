@@ -129,7 +129,7 @@ export function ResultRow({
         strong ? "border-t-2 border-[#141210] text-lg font-bold text-[#141210]" : "text-stone-700",
       )}
     >
-      <dt className={strong ? "" : "text-sm"}>{label}</dt>
+      <dt className={cn("min-w-0", !strong && "text-sm")}>{label}</dt>
       <dd className="max-w-[65%] shrink-0 break-words text-right font-semibold tabular-nums">{value}</dd>
     </div>
   );

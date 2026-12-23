@@ -9,6 +9,7 @@ import { SiteNav } from "@/components/dv/SiteNav";
 import { SiteFooter } from "@/components/dv/SiteFooter";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ShareTool } from "@/components/tools/ShareTool";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolRunner } from "@/components/tools/ToolRunner";
 import { ADSENSE_BLOG_SLOT_ID } from "@/config/ads";
@@ -20,6 +21,12 @@ import {
   buildWebApplicationSchema,
   buildWebPageSchema,
 } from "@/lib/seo/schema";
+
+const APPLICATION_CATEGORIES = {
+  business: "BusinessApplication",
+  land: "UtilitiesApplication",
+  developer: "DeveloperApplication",
+} as const;
 
 export const dynamicParams = false;
 
@@ -38,6 +45,8 @@ export async function generateMetadata({
     path: `/tools/${tool.slug}`,
     title: tool.title,
     description: tool.description,
+    image: `/og/tools/${tool.slug}`,
+    imageAlt: `${tool.name}, a free tool by dieVekter`,
   });
 }
 
@@ -64,7 +73,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             name: tool.name,
             description: tool.description,
             path,
-            category: tool.category === "business" ? "BusinessApplication" : "DeveloperApplication",
+            category: APPLICATION_CATEGORIES[tool.category],
           }),
           buildFaqSchema(tool.faqs),
         ]}
@@ -98,6 +107,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <div className="mt-8 rounded-3xl border border-stone-200 bg-white p-5 shadow-[0_12px_40px_-20px_rgba(20,18,16,0.18)] sm:p-8">
               <ToolRunner slug={tool.slug} />
             </div>
+            <ShareTool slug={tool.slug} name={tool.name} />
           </div>
         </section>
 
