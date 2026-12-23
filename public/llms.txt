@@ -21,6 +21,14 @@ Services:
 - [All free tools](https://www.dievekter.com/tools): No sign-up; input is processed in the browser
 - [GST Calculator](https://www.dievekter.com/tools/gst-calculator): Add or remove GST with the CGST, SGST and IGST split
 - [GST Invoice Generator](https://www.dievekter.com/tools/gst-invoice-generator): Tax invoice as a PDF, with a UPI QR code
+- [Salary Slip Generator](https://www.dievekter.com/tools/salary-slip-generator): Wage slip with the Form V details of the 2026 wage rules, as a PDF
+- [Delivery Challan Generator](https://www.dievekter.com/tools/delivery-challan-generator): Challan under GST rule 55 in three marked copies
+- [Purchase Order Generator](https://www.dievekter.com/tools/purchase-order-generator): Order with GST, delivery date and payment terms, as a PDF
+- [Google Review QR Code Generator](https://www.dievekter.com/tools/google-review-qr-code-generator): Printable review poster in English, Marathi or Hindi
+- [Guntha and Land Area Converter](https://www.dievekter.com/tools/land-area-converter): Guntha, acre, hectare, are, square feet and square metres
+- [7/12 Area Calculator](https://www.dievekter.com/tools/7-12-area-calculator): Hectare, are and square metre on a Maharashtra 7/12 extract to guntha and acre
+- [Brass Calculator](https://www.dievekter.com/tools/brass-calculator): Sand and stone in brass, cubic feet and cubic metres
+- [Concrete Calculator](https://www.dievekter.com/tools/concrete-calculator): Cement bags, sand and stone for slabs and columns
 - [UPI QR Code Generator](https://www.dievekter.com/tools/upi-qr-code-generator): QR code with an optional fixed amount
 - [WhatsApp API Cost Calculator](https://www.dievekter.com/tools/whatsapp-api-cost-calculator): Monthly cost with Meta's India rates
 - [Payment Gateway Charges Calculator](https://www.dievekter.com/tools/payment-gateway-charges-calculator): Fees, GST and settlement amount

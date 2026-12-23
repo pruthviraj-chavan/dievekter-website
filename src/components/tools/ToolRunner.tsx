@@ -10,6 +10,22 @@ const COMPONENTS: Record<string, ComponentType> = {
   "gst-calculator": dynamic(() => import("./GstCalculator").then((m) => m.GstCalculator)),
   "gst-invoice-generator": () => <DocumentMaker kind="invoice" />,
   "quotation-maker": () => <DocumentMaker kind="quotation" />,
+  "delivery-challan-generator": () => <DocumentMaker kind="challan" />,
+  "purchase-order-generator": () => <DocumentMaker kind="purchase-order" />,
+  "salary-slip-generator": dynamic(() => import("./SalarySlipMaker").then((m) => m.SalarySlipMaker)),
+  "google-review-qr-code-generator": dynamic(() =>
+    import("./GoogleReviewQr").then((m) => m.GoogleReviewQr),
+  ),
+  "land-area-converter": dynamic(() =>
+    import("./LandAreaConverter").then((m) => m.LandAreaConverter),
+  ),
+  "7-12-area-calculator": dynamic(() =>
+    import("./SatbaraCalculator").then((m) => m.SatbaraCalculator),
+  ),
+  "brass-calculator": dynamic(() => import("./BrassCalculator").then((m) => m.BrassCalculator)),
+  "concrete-calculator": dynamic(() =>
+    import("./ConcreteCalculator").then((m) => m.ConcreteCalculator),
+  ),
   "upi-qr-code-generator": dynamic(() => import("./UpiQrGenerator").then((m) => m.UpiQrGenerator)),
   "whatsapp-link-generator": dynamic(() =>
     import("./WhatsAppLinkGenerator").then((m) => m.WhatsAppLinkGenerator),

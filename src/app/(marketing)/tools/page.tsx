@@ -10,7 +10,7 @@ import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
 const TITLE = "Free Business & Developer Tools";
 const DESC =
-  "Free online tools for Indian businesses and developers: GST calculator, invoice generator, UPI QR code, WhatsApp link, JSON formatter and more.";
+  "Free tools for Indian businesses: GST invoice, salary slip, delivery challan, UPI QR code, guntha and 7/12 area, brass and concrete, and developer tools.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/tools",
@@ -38,8 +38,8 @@ export default function ToolsPage() {
               Free tools for your business
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">
-              Make a GST invoice, a UPI QR code or a WhatsApp link in a minute. No sign-up and no
-              watermark. What you type is processed in your browser.
+              Make a GST invoice, a salary slip or a UPI QR code in a minute, or convert guntha to
+              square feet. No sign-up and no watermark. What you type is processed in your browser.
             </p>
           </div>
         </section>

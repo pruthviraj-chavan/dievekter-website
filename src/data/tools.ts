@@ -1,4 +1,7 @@
-export type ToolCategory = "business" | "developer";
+import { LAND_TOOLS } from "./toolsLand";
+import { PAPERWORK_TOOLS } from "./toolsPaperwork";
+
+export type ToolCategory = "business" | "land" | "developer";
 
 export interface ToolInfo {
   slug: string;
@@ -28,6 +31,8 @@ export interface ToolInfo {
 const UPDATED = "2026-12-23";
 
 export const TOOLS: ToolInfo[] = [
+  ...PAPERWORK_TOOLS,
+  ...LAND_TOOLS,
   {
     slug: "gst-calculator",
     name: "GST Calculator",
@@ -98,7 +103,7 @@ Need a complete bill? The [GST invoice generator](/tools/gst-invoice-generator) 
           "They were removed for most items from 22 September 2025. You may still need them for corrections to older invoices, so the calculator accepts any rate you type.",
       },
     ],
-    related: ["gst-invoice-generator", "gst-number-validator", "profit-margin-calculator", "amount-in-words"],
+    related: ["gst-invoice-generator", "gst-number-validator", "profit-margin-calculator", "purchase-order-generator"],
     services: [
       { label: "Billing and Stock Software", path: "/services/custom-software-development" },
       { label: "E-commerce Stores", path: "/services/ecommerce-development" },
@@ -179,7 +184,7 @@ The invoice is made in your browser. The details you type are not sent to dieVek
           "Rule 46 asks for a signature or digital signature of the supplier or an authorised person. It is not needed on an electronic invoice issued under the Information Technology Act. On a printed copy, sign above the Authorised signatory line.",
       },
     ],
-    related: ["quotation-maker", "gst-calculator", "gst-number-validator", "upi-qr-code-generator"],
+    related: ["quotation-maker", "delivery-challan-generator", "gst-calculator", "upi-qr-code-generator"],
     services: [
       { label: "Custom Billing Software", path: "/services/custom-software-development" },
       { label: "Business Automation", path: "/services/business-automation" },
@@ -253,7 +258,7 @@ Send the PDF with a short message, and ask one question that is easy to answer, 
           "PDF is the safest choice. It looks the same on every phone and cannot be changed by accident. Press Print or save as PDF, then choose Save as PDF.",
       },
     ],
-    related: ["gst-invoice-generator", "profit-margin-calculator", "amount-in-words", "whatsapp-link-generator"],
+    related: ["gst-invoice-generator", "purchase-order-generator", "profit-margin-calculator", "whatsapp-link-generator"],
     services: [
       { label: "CRM Automation", path: "/services/crm-automation" },
       { label: "Custom Software", path: "/services/custom-software-development" },
@@ -328,7 +333,7 @@ If you sell on a website, do not rely on a static QR code and screenshots. Scree
         answer: "No. The UPI ID stays in your browser and is not sent to our server.",
       },
     ],
-    related: ["payment-gateway-charges-calculator", "gst-invoice-generator", "whatsapp-link-generator", "barcode-generator"],
+    related: ["payment-gateway-charges-calculator", "gst-invoice-generator", "google-review-qr-code-generator", "whatsapp-link-generator"],
     services: [
       { label: "Online Stores with UPI Checkout", path: "/services/ecommerce-development" },
       { label: "Website Development", path: "/services/website-development" },
@@ -404,7 +409,7 @@ The API is paid per message. Our [WhatsApp API pricing guide for India](/blog/wh
           "No. It contains only the link, so it works for as long as your number is on WhatsApp.",
       },
     ],
-    related: ["whatsapp-api-cost-calculator", "upi-qr-code-generator", "utm-link-builder", "quotation-maker"],
+    related: ["whatsapp-api-cost-calculator", "google-review-qr-code-generator", "upi-qr-code-generator", "utm-link-builder"],
     services: [
       { label: "WhatsApp and CRM Automation", path: "/services/crm-automation" },
       { label: "AI Chatbots", path: "/services/ai-chatbots" },
@@ -542,7 +547,7 @@ Amounts in words are usual on cheques, demand drafts, rent agreements, sale deed
         answer: "Any amount below ₹10,000 crore, with paise.",
       },
     ],
-    related: ["gst-invoice-generator", "quotation-maker", "gst-calculator", "profit-margin-calculator"],
+    related: ["gst-invoice-generator", "salary-slip-generator", "quotation-maker", "land-area-converter"],
     services: [
       { label: "Custom Billing Software", path: "/services/custom-software-development" },
       { label: "Marathi Website and WhatsApp Setup", path: "/mr/website-whatsapp" },
@@ -618,7 +623,7 @@ If you build software that accepts GST numbers, run this check while the user ty
           "Yes. A business needs a separate registration in each state where it supplies from, and it can have several in one state. The 13th character counts them.",
       },
     ],
-    related: ["gst-invoice-generator", "gst-calculator", "quotation-maker", "amount-in-words"],
+    related: ["gst-invoice-generator", "purchase-order-generator", "gst-calculator", "delivery-challan-generator"],
     services: [
       { label: "API Integration", path: "/services/api-integration" },
       { label: "Custom Billing Software", path: "/services/custom-software-development" },
@@ -848,7 +853,7 @@ A barcode is only useful if something records the scan. A spreadsheet works for 
           "A barcode holds a short number or text that your software looks up. A QR code can hold a full link or payment request, and a phone camera can open it directly.",
       },
     ],
-    related: ["upi-qr-code-generator", "profit-margin-calculator", "gst-invoice-generator", "gst-calculator"],
+    related: ["delivery-challan-generator", "upi-qr-code-generator", "profit-margin-calculator", "gst-invoice-generator"],
     services: [
       { label: "Billing and Stock Software", path: "/services/custom-software-development" },
       { label: "Android Apps for Shops", path: "/services/mobile-app-development" },
@@ -1307,6 +1312,11 @@ export const TOOL_GROUPS: { category: ToolCategory; heading: string; text: strin
     category: "business",
     heading: "For your business",
     text: "Billing, GST, payments and marketing, made for shops and small businesses in India.",
+  },
+  {
+    category: "land",
+    heading: "For land and construction",
+    text: "Guntha, 7/12, brass and concrete, in the units used in Maharashtra.",
   },
   {
     category: "developer",

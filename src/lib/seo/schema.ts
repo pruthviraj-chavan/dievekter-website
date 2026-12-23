@@ -309,7 +309,7 @@ export function buildWebApplicationSchema({
   name: string;
   description: string;
   path: string;
-  category: "BusinessApplication" | "DeveloperApplication";
+  category: "BusinessApplication" | "UtilitiesApplication" | "DeveloperApplication";
 }) {
   return {
     "@type": "WebApplication",
