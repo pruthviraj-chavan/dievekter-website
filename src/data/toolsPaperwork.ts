@@ -74,7 +74,7 @@ Deductions may not take more than half of the wages in one month. If an advance 
 
 ## Records to keep
 
-The slip is only one part. Maharashtra also asks for an employee register (Form I), a wage register (Form IV) and an attendance register (Form IX), kept for five years after the last entry. They can be electronic.
+The slip is only one part. Maharashtra also asks for an employee register (Form I), a wage register (Form IV) and an attendance register (Form IX), kept for five years after the last entry. They can be electronic. Our guide to the [wage slip format](/blog/wage-slip-format-form-v-2026) has a filled Form V, the payment dates and the fines.
 
 Sources: [Maharashtra Wage Rules, 2026 (PDF, Labour Department)](https://labour.maharashtra.gov.in/sites/default/files/2026-11/maharashtra-wage-rules-2026-final.pdf), rules 11, 40 and 41 and Form V, and the [Code on Wages, 2019 (India Code)](https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf), section 50. This page is general information and not legal advice.
 `,
