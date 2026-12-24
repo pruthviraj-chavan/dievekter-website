@@ -39,6 +39,7 @@ Services:
 - [WhatsApp Business API pricing in India](https://www.dievekter.com/blog/whatsapp-business-api-pricing-india): Meta's rates, free messages and worked examples
 - [Website development cost in India](https://www.dievekter.com/blog/website-development-cost-india): Published price ranges and how to compare quotes
 - [GST invoice format and rules](https://www.dievekter.com/blog/gst-invoice-format-rules-india): What every GST bill must contain
+- [Wage slip format in 2026](https://www.dievekter.com/blog/wage-slip-format-form-v-2026): Form V with a filled example, payment dates, registers and fines
 
 ## Office Locations
 

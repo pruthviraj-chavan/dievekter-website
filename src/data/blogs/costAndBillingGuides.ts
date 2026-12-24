@@ -412,4 +412,160 @@ An online form is fine for a few invoices a week. When you repeat the same custo
       { name: "GST portal", url: "https://www.gst.gov.in/" },
     ],
   },
+  {
+    id: 27,
+    title: "Wage Slip Format in 2026: Form V With a Filled Example",
+    slug: "wage-slip-format-form-v-2026",
+    category: "business-automation",
+    excerpt:
+      "What a wage slip must show in 2026, a filled Form V example, payment dates, the registers to keep and the fines for small employers.",
+    content: `
+A wage slip now has a fixed list of details. In Maharashtra and under the central rules it is called **Form V**, and nearly every employer has to give one, on or before the day the wages are paid. There is no exception for a small shop.
+
+The design is up to you. Paper, PDF and email are all fine, as long as every detail is there. To make one now, use the free [salary slip generator](/tools/salary-slip-generator).
+
+## What changed, and when
+
+- **21 November 2025:** the Code on Wages, 2019 came into force across India. Section 50 says that every employer must issue wage slips.
+- **8 May 2026:** the central government published its final rules with Form V. They apply to central government bodies, railways, mines, banks, insurance, telecom and similar work.
+- **5 November 2026:** Maharashtra published its own rules, in force from the same day. They apply to most private shops, offices and factories in the state.
+
+If your business is in another state, look up the wage rules of that state. The duty to give a slip comes from the Code and applies everywhere, but the form can differ.
+
+## A filled Form V
+
+This example is a full month. The employee has a basic wage of ₹14,000, DA of ₹2,000 and HRA of ₹4,000, and worked 6 hours of overtime.
+
+| No. | Detail | Example |
+| --- | --- | --- |
+| | Date of issue | 5 December 2026 |
+| | Establishment and address | Your business name and address |
+| | Period | November 2026 |
+| 1 | Name of employee | Name as in the bank account |
+| 2 | Father's, mother's or spouse's name | Name |
+| 3 | Designation | Sales assistant |
+| 4 | UAN | 12 digits, if the employee is in PF |
+| 5 | Bank account number | Account the wages go to |
+| 6 | Wage period | 1 to 30 November 2026 |
+| 7 | Rate of wages | Basic ₹14,000, DA ₹2,000, HRA ₹4,000 |
+| 8 | Attendance or units of work | 30 paid days |
+| 9 | Overtime wages | ₹923 |
+| 10 | **Gross wages** | **₹20,923** |
+| 11 | Deductions | PF ₹1,920, ESI ₹120, professional tax ₹200 |
+| 12 | **Net wages paid** | **₹18,683** |
+
+**How the numbers are made**
+
+- **Overtime:** ₹16,000 ÷ 26 days ÷ 8 hours = ₹76.92 for an hour. Twice that, for 6 hours, is ₹923. The example uses basic and DA as the normal rate.
+- **PF:** 12% of basic and DA, ₹16,000.
+- **ESI:** 0.75% of ₹16,000.
+- **Professional tax:** ₹200 is the usual monthly amount in Maharashtra for men who earn above ₹10,000. For women it starts above ₹25,000.
+
+The employer pays a share of PF and ESI too. That share is never taken from the wages.
+
+**Two details people miss**
+
+- **Unpaid leave:** write the paid days and the wages for those days. Do not write the full salary and then a big deduction.
+- **Signature:** a slip on paper needs the signature of the employer or the person in charge of pay. Form V asks for it when the records are kept on paper.
+
+## When must wages be paid?
+
+| Paid by the | Last moment |
+| --- | --- |
+| Day | End of the shift |
+| Week | Last working day of the week |
+| Fortnight | Second day after the fortnight |
+| Month | 7th day of the next month |
+
+When somebody resigns or is dismissed, the wages due must be paid **within two working days**. Many small employers still wait for the next salary day. That is too late now, so prepare the final slip before the last working day.
+
+## What you may take off the wages
+
+Only the deductions named in section 18 of the Code are allowed. The common ones are absence, advances, PF, ESI, professional tax, income tax and housing given by the employer.
+
+- **All deductions together may not be more than half of the wages** in one month. A bigger advance has to be spread over more months.
+- **For damage or lost money** you must first write to the employee, explain the amount and give 7 days to answer. Without that, you may not take it off.
+
+## Overtime, hours and the weekly day off
+
+- A normal working day is 8 hours for daily wages. For monthly wages the week may not be longer than 48 hours.
+- Overtime is paid at no less than **twice** the normal rate, for employees whose minimum wage is fixed under the Code.
+- Everybody gets one day of rest a week, normally Sunday. Nobody may work more than 10 days in a row without a full day off.
+
+## Registers and papers to keep in Maharashtra
+
+| Paper | What it is |
+| --- | --- |
+| Form I | Employee register |
+| Form IV | Register of wages, overtime, fines and deductions |
+| Form V | The wage slip for each employee |
+| Form VII | Nomination: who gets unpaid wages if the employee dies |
+| Form IX | Attendance register |
+| Notice | Wage rates, wage period, and the day and time of payment, on the notice board |
+
+Registers can be electronic. Keep them for 5 years after the last entry.
+
+## What are the fines?
+
+| What went wrong | First time |
+| --- | --- |
+| Paying less than is due | Fine up to ₹50,000 |
+| Breaking another rule, such as giving no wage slip | Fine up to ₹20,000 |
+| Missing or poor records | Fine up to ₹10,000 |
+
+For a missing slip or poor records, the inspector must first give you a written direction and time to put it right. If you do, there is no court case. This chance does not come again when the same thing is repeated within 5 years.
+
+## A simple routine for a small employer
+
+1. Write down attendance every day. A shared sheet is enough to start.
+2. On the last day of the month, count paid days, overtime hours and advances.
+3. Make the slips, for example with the [salary slip generator](/tools/salary-slip-generator).
+4. Pay by bank transfer before the 7th and send each slip as a PDF.
+5. Save the slips and the register in one folder for each month.
+
+With more than about ten employees, this takes hours every month and mistakes creep in. Then a small [attendance and payroll system](/services/custom-software-development) is worth a look.
+
+## Who does not need to give a slip?
+
+Only an employer with up to five people for farm work or for work in the home. The Code still asks for proof that the wages were paid.
+
+> This guide gives general information and is not legal advice. We read the official texts on 24 December 2026. For your own case, ask a labour law consultant or your accountant.
+`,
+    author: TEAM,
+    date: "December 24, 2026",
+    tags: ["Wage Slip", "Payroll", "Labour Codes", "Small Business"],
+    coverImage: "/images/blog/wage-slip-format-form-v-2026.jpg",
+    relatedPosts: [26, 21, 25],
+    relatedServices: [
+      { label: "Free Salary Slip Generator", path: "/tools/salary-slip-generator" },
+      { label: "Amount in Words Converter", path: "/tools/amount-in-words" },
+      { label: "Custom Payroll Software", path: "/services/custom-software-development" },
+    ],
+    officialReferences: [
+      {
+        name: "Maharashtra Wage Rules, 2026 (Gazette, PDF)",
+        url: "https://labour.maharashtra.gov.in/sites/default/files/2026-11/maharashtra-wage-rules-2026-final.pdf",
+      },
+      {
+        name: "PRS Legislative Research: central wage rules, 2026 (PDF)",
+        url: "https://prsindia.org/files/bills_acts/bills_parliament/2026/Wages_Rules_2026.pdf",
+      },
+      {
+        name: "Code on Wages, section 17: time of payment",
+        url: "https://www.advocatekhoj.com/library/bareacts/codeonwages/17.php",
+      },
+      {
+        name: "Code on Wages, section 18: deductions",
+        url: "https://www.advocatekhoj.com/library/bareacts/codeonwages/18.php",
+      },
+      {
+        name: "Code on Wages, section 50: records and wage slips",
+        url: "https://www.advocatekhoj.com/library/bareacts/codeonwages/50.php",
+      },
+      {
+        name: "Code on Wages, section 54: penalties",
+        url: "https://www.advocatekhoj.com/library/bareacts/codeonwages/54.php",
+      },
+    ],
+  },
 ];

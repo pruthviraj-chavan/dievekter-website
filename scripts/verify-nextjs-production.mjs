@@ -75,6 +75,7 @@ async function main() {
       { path: "/blog/whatsapp-business-api-pricing-india", noindex: false },
       { path: "/blog/website-development-cost-india", noindex: false },
       { path: "/blog/gst-invoice-format-rules-india", noindex: false },
+      { path: "/blog/wage-slip-format-form-v-2026", noindex: false },
       { path: "/tools", noindex: false },
       { path: "/contact", noindex: false },
       { path: "/locations", noindex: false },
